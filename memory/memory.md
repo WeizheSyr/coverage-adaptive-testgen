@@ -7,3 +7,4 @@
 - Context, runner, model/budget/checkpoint and benchmark modules are being integrated separately; do not treat uncommitted work as milestones. Root Bubblewrap integration: 18 cases passed. Context: 22 cases passed. Engine replay: 5 cases passed before latest review fixes.
 - Known resolved setup issue: pip freeze included a Conda local build URL; scripts/lock-env.py normalizes version pins. Initial shell write used duplicated relative prefix and created no files; corrected before environment creation.
 - Next: verified commits, remaining runtime/engine crash tests, actual benchmark environments, variants/reporting/pilot and complete requirement audit.
+- Execution milestone: runner and 20 actual Bubblewrap tests verified; see 2026-09-23_execution.md. M1 full gate additionally requires pure aggregation.
