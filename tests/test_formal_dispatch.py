@@ -218,3 +218,31 @@ def test_campaign_lock_and_binding_prevent_cross_output_duplicates(tmp_path):
         assert not (tmp_path / 'two').exists()
     asyncio.run(scenario())
     assert len(seen) == 1
+
+
+@pytest.mark.parametrize('filename', ['analysis.json', 'protocol.json'])
+def test_freeze_evidence_hashes_rechecked(tmp_path, filename):
+    m, c, runtime = fixture(tmp_path)
+    evidence = tmp_path / filename
+    evidence.write_text('{"frozen":true}')
+    freeze_path = tmp_path / 'freeze.json'
+    freeze = json.loads(freeze_path.read_text())
+    freeze['evidence_files'] = {str(evidence): file_hash(evidence)}
+    freeze_path.write_text(json.dumps(freeze))
+    m['freeze_receipt']['sha256'] = file_hash(freeze_path)
+    kwargs = {'environment_reader': lambda p: 'env', 'runtime_reader': lambda: runtime}
+    assert validate(m, c, **kwargs)['expected_count'] == 1
+    evidence.write_text('{"changed":true}')
+    with pytest.raises(ValueError, match='analysis/protocol evidence changed'):
+        validate(m, c, **kwargs)
+
+
+def test_present_empty_freeze_evidence_rejected(tmp_path):
+    m, c, runtime = fixture(tmp_path)
+    freeze_path = tmp_path / 'freeze.json'
+    freeze = json.loads(freeze_path.read_text())
+    freeze['evidence_files'] = {}
+    freeze_path.write_text(json.dumps(freeze))
+    m['freeze_receipt']['sha256'] = file_hash(freeze_path)
+    with pytest.raises(ValueError, match='nonempty mapping'):
+        validate(m, c, environment_reader=lambda p: 'env', runtime_reader=lambda: runtime)

@@ -95,7 +95,7 @@ def descriptive(rows: list[dict[str, Any]]) -> dict[str, Any]:
                            'mean_module_branch_coverage': mean([row['branch']['mean'] for row in members if row['branch']['mean'] is not None]) if any(row['branch']['mean'] is not None for row in members) else None})
     return {'module_repeat_descriptives': module_rows, 'strategy_module_means': strategies,
             'paired_full_differences': pairs,
-            'inference_scope': 'Descriptive development evidence on three projects; no causal or statistically significant superiority claim.'}
+            'inference_scope': 'Descriptive evidence on the fixed protocol sample; study role comes from the named protocol. These summaries alone do not establish statistical superiority.'}
 
 
 def module_reduction_summary(rows: list[dict[str, Any]], modules: list[str]) -> dict[str, Any]:
@@ -247,6 +247,7 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
     }
     summary = {'protocol_path': str(protocol_path), 'protocol_sha256': sha256(protocol_path.read_bytes()).hexdigest(),
                'generation_results': str(generation_results), 'measurement_results': str(results),
+               'protocol_scope': json.loads(protocol_path.read_text()).get('scope'),
                'measurement_schemas': sorted(measurement_schemas),
                'expected_runs': len(expected), 'observed_results': len(report['runs']),
                'evaluated_context_implementation': str(Path(inspect.getfile(build_context)).resolve()),
@@ -281,7 +282,7 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
         }
         complete = complete_request_counterfactual(sent)
         (output / 'complete-request-counterfactual.json').write_text(json.dumps(complete, indent=2, sort_keys=True) + '\n')
-        summary['complete_request_counterfactual_scope'] = 'Complete serialized request JSON with only active source view substituted; all other messages and tool schema preserved. Local encoding deltas are not provider usage or billing. Exploratory gate weight definitions clarified after launch.'
+        summary['complete_request_counterfactual_scope'] = 'Complete serialized request JSON with only active source view substituted; all other messages and tool schema preserved. Local encoding deltas are not provider usage or billing. Weight definitions follow the named protocol; the historical v2 post-launch clarification remains documented separately.'
         summary['complete_request_ratios'] = []
         for strategy in ('full', 'cfg', 'legacy_backward', 'adaptive'):
             for phase in ('all', 'after_gain'):

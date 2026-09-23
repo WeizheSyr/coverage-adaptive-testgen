@@ -56,6 +56,13 @@ def validate(manifest: dict[str, Any], campaign: Path, *,
     if file_hash(freeze_path) != freeze_ref['sha256']:
         raise ValueError('External freeze receipt changed')
     freeze = read(freeze_path)
+    if 'evidence_files' in freeze:
+        evidence = freeze['evidence_files']
+        if not isinstance(evidence, dict) or not evidence:
+            raise ValueError('Freeze evidence_files must be a nonempty mapping')
+        for path, expected in evidence.items():
+            if not isinstance(path, str) or not isinstance(expected, str) or file_hash(Path(path)) != expected:
+                raise ValueError('Frozen analysis/protocol evidence changed')
     if not campaign.is_absolute() or campaign.resolve() != Path(manifest['campaign']).resolve():
         raise ValueError('Canonical campaign path mismatch')
     if file_hash(campaign) != freeze['campaign_sha256']:

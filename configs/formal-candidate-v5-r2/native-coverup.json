@@ -1,0 +1,398 @@
+{
+  "dry_run_only": true,
+  "method_lock_required": true,
+  "protocol_finalization_required": true,
+  "status": "draft_not_method_locked_not_launchable",
+  "scope": "Planning guard requires prospective protocol finalization within existing authorization; no new approval requirement is inferred.",
+  "candidate_runtime": "91845ac",
+  "campaign": "/root/SANER-2027/coverage-adaptive-testgen/configs/campaign.json",
+  "runner_kind": "native_coverup",
+  "configs": [
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/typesystem",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/typesystem",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "typesystem/tokenize/positional_validation.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/docstring_parser",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/docstring_parser",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "docstring_parser/numpydoc.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/thonny",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/thonny",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "thonny/jedi_utils.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pytutils",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pytutils",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "pytutils/rand.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/typesystem",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/typesystem",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "typesystem/tokenize/positional_validation.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/youtube-dl",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/youtube-dl",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "youtube_dl/extractor/ufctv.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/youtube-dl",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/youtube-dl",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "youtube_dl/extractor/ufctv.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/tornado",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/tornado",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "tornado/util.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/youtube-dl",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/youtube-dl",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "youtube_dl/extractor/ufctv.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pytutils",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pytutils",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "pytutils/rand.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/typesystem",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/typesystem",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "typesystem/tokenize/positional_validation.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pytutils",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pytutils",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "pytutils/rand.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/py-backwards",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/py-backwards",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "py_backwards/transformers/formatted_values.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/thonny",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/thonny",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "thonny/jedi_utils.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/py-backwards",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/py-backwards",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "py_backwards/transformers/formatted_values.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/thonny",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/thonny",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "thonny/jedi_utils.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/py-backwards",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/py-backwards",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "py_backwards/transformers/formatted_values.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/tornado",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/tornado",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "tornado/util.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/sty",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/sty",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "sty/register.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/docstring_parser",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/docstring_parser",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "docstring_parser/numpydoc.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 2,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/docstring_parser",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/docstring_parser",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "docstring_parser/numpydoc.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/tornado",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/tornado",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "tornado/util.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/sty",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/sty",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "sty/register.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 1,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    },
+    {
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/sty",
+      "source_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/sty",
+      "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+      "module_files": [
+        "sty/register.py"
+      ],
+      "source_receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json",
+      "repeat": 0,
+      "passes": 3,
+      "timeout": 1800,
+      "max_concurrency": 1,
+      "max_usd": 0.15,
+      "max_calls": 12,
+      "max_tokens": 125000
+    }
+  ],
+  "guard_warning": "Native CLI consumes flags; use guard-aware runtime.formal dispatcher only after external freeze finalization. Never unwrap draft automatically.",
+  "canonical_replay_bridge": "implemented_separate_poststep; final-runtime readiness attestation pending"
+}

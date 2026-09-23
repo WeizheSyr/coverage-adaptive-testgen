@@ -124,7 +124,7 @@ def main() -> int:
             if kind == 'engine':
                 runner = execution.Runner(root, python, timeout=90, backend='bubblewrap')
                 empty = runner.run({}, [target])
-                code = import_fixture(module, Path('/project') / target, source_hash)
+                code = import_fixture(module, Path('/project') / target, source_hash, deferred=module == 'thonny.jedi_utils')
                 (work / 'test_import.py').write_text(code)
                 raw_evidence[str(work / 'test_import.py')] = file_hash(work / 'test_import.py')
                 imported = runner.run({'test_import.py': code}, [target])

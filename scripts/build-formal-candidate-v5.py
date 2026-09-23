@@ -25,7 +25,9 @@ def write(path, value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=Path('configs/formal-candidate-v5'))
+    parser.add_argument('--output', type=Path, default=Path('configs/formal-candidate-v5-r2'))
+    parser.add_argument('--native-python', default='/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python')
+    parser.add_argument('--thonny-python', default='/root/miniconda3/envs/adaptive-sut-thonny-formal-v5/bin/python')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
@@ -60,6 +62,8 @@ def main():
     engine, native, expected, reused = [], [], [], []
     core_ids = {}
     identities = {}
+    adaptations_path = root / 'artifacts/formal-thonny-compatibility/environment-records.json'
+    adaptations = read(adaptations_path)
     for t in targets:
         source = root / t['source_path']
         assert sha256(source.read_bytes()).hexdigest() == t['source_sha256']
@@ -70,6 +74,11 @@ def main():
                                      'target_file': str(source.relative_to(project_root)),
                                      'python': pf['python'], 'environment': manifest['environments'][t['project']],
                                      'canonical_preflight_checks': pf['checks']}
+        if t['project'] == 'thonny':
+            identities[t['target_id']].update(
+                python=args.thonny_python, environment=adaptations[args.thonny_python],
+                prior_environment=manifest['environments'][t['project']],
+                canonical_preflight_status='historical pre-adaptation checks; fresh runtime-bound canonical attestation required')
 
     def add_engine(t, repeat, treatment, strategy, history='reset', support='shared_full', deps='prefetch'):
         identity = identities[t['target_id']]
@@ -109,7 +118,7 @@ def main():
             add_engine(t, repeat, 'llmlingua2', 'llmlingua2')
             identity = identities[t['target_id']]
             config = CoverUpConfig(project_root=identity['project_root'], source_dir=identity['project_root'],
-                                   python=str(Path('/root/miniconda3/envs/adaptive-coverup-formal-v5/bin/python')),
+                                   python=args.native_python,
                                    module_files=(identity['target_file'],),
                                    source_receipt=str(root / 'artifacts/baselines/coverup-historical/source-receipt.json'),
                                    repeat=repeat, passes=3, timeout=1800, max_concurrency=1,
@@ -125,7 +134,8 @@ def main():
                              'project': t['project'], 'suite': t['suite'], 'stratum': t['stratum'],
                              'repeat': repeat, 'treatment': 'native_coverup', 'config': values,
                              'native_project_files': hashes,
-                             'environment_readiness': 'verified native clone: artifacts/formal-coverup-env-preflight-v5/results-clone.json; final runtime-bound per-cell attestations still required'})
+                             'environment_readiness': 'common Jedi/Parso adaptation validated; fresh runtime-bound native attestations required',
+                             'environment': adaptations[args.native_python]})
             reused.append({'analysis': 'auxiliary_same-budget_reference', 'target_id': t['target_id'], 'repeat': repeat,
                            'full_run_id': core_ids[t['target_id'], repeat, 'full'],
                            'adaptive_run_id': core_ids[t['target_id'], repeat, 'adaptive']})
@@ -148,7 +158,7 @@ def main():
                                      'order_rule': 'SHA256(formal-order-v5:+target_id+:+repeat) block; then SHA256(block_string+:+treatment)',
                                      'runs': expected, 'reuse': reused, 'target_metadata': identities,
                                      'provenance': {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest() for p in
-                                                    [selection_path, manifest_path, preflight_path, Path(__file__), root/'configs/pilot-extensions-v1.json']}})
+                                                    [selection_path, manifest_path, preflight_path, adaptations_path, Path(__file__), root/'configs/pilot-extensions-v1.json']}})
     print(json.dumps({'output': str(output), 'engine': len(engine), 'native': len(native), 'unique_ids': len(expected),
                       'auxiliary': [t['target_id'] for t in auxiliary]}, indent=2))
 

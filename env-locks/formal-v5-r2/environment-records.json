@@ -1,0 +1,66 @@
+{
+  "/root/miniconda3/envs/adaptive-sut-thonny-formal-v5/bin/python": {
+    "python": "/root/miniconda3/envs/adaptive-sut-thonny-formal-v5/bin/python",
+    "environment": "adaptive-sut-thonny-formal-v5",
+    "cloned_from": "adaptive-sut-thonny-full-v1",
+    "compatibility_deviation": "Common SUT/native Jedi0.19.2+Parso0.8.4 for Python3.11; original SUT unchanged",
+    "package_changes": {
+      "parso": {
+        "old": "0.7.1",
+        "new": "0.8.4"
+      },
+      "jedi": {
+        "old": "0.17.2",
+        "new": "0.19.2"
+      }
+    },
+    "package_count": 30,
+    "environment_fingerprint": "b4348089a0e6d166975a010d2bf202ca44b9aefd56330aee229ff200d07d8862",
+    "locks": {
+      "conda-linux-64-explicit.txt": {
+        "path": "artifacts/formal-thonny-compatibility/env-locks/adaptive-sut-thonny-formal-v5/conda-linux-64-explicit.txt",
+        "sha256": "a2d1d8994875bd03f7e80caac3e772a9674d2f8c8aad960618c775807eb5b0e4"
+      },
+      "pip-freeze.txt": {
+        "path": "artifacts/formal-thonny-compatibility/env-locks/adaptive-sut-thonny-formal-v5/pip-freeze.txt",
+        "sha256": "d0e4743e5d436cb2e85fc1d6fd9356d934a655d90e8b5216b59f105042c029d5"
+      },
+      "pip-check.txt": {
+        "path": "artifacts/formal-thonny-compatibility/env-locks/adaptive-sut-thonny-formal-v5/pip-check.txt",
+        "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      }
+    }
+  },
+  "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python": {
+    "python": "/root/miniconda3/envs/adaptive-coverup-formal-v5-r2/bin/python",
+    "environment": "adaptive-coverup-formal-v5-r2",
+    "cloned_from": "adaptive-coverup-formal-v5",
+    "compatibility_deviation": "Common SUT/native Jedi0.19.2+Parso0.8.4 for Python3.11; original SUT unchanged",
+    "package_changes": {
+      "parso": {
+        "old": "0.7.1",
+        "new": "0.8.4"
+      },
+      "jedi": {
+        "old": "0.17.2",
+        "new": "0.19.2"
+      }
+    },
+    "package_count": 70,
+    "environment_fingerprint": "51e6c95fb095f1337b7b31104f4413ff349f63679d5bbf753e669103cbbd95f6",
+    "locks": {
+      "conda-linux-64-explicit.txt": {
+        "path": "artifacts/formal-thonny-compatibility/env-locks/adaptive-coverup-formal-v5-r2/conda-linux-64-explicit.txt",
+        "sha256": "dbf95baad1eb3e9682452f7b0afd5da9d71b01ec5aa25340cf7faefa176caded"
+      },
+      "pip-freeze.txt": {
+        "path": "artifacts/formal-thonny-compatibility/env-locks/adaptive-coverup-formal-v5-r2/pip-freeze.txt",
+        "sha256": "76b183b80265f7b904060861731370c5861aef3b1c86a63da88244b2e8c44baf"
+      },
+      "pip-check.txt": {
+        "path": "artifacts/formal-thonny-compatibility/env-locks/adaptive-coverup-formal-v5-r2/pip-check.txt",
+        "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+      }
+    }
+  }
+}

@@ -55,3 +55,20 @@ The final freeze builder should copy the index's `projects`, `environments`, and
 ## Validation performed here
 
 Three offline tests check exact imported-source/deferred fixture construction, refusal to overwrite evidence, and dirty-runtime refusal before reading the manifest or executing SUTs. Scoped pytest and Ruff pass. The actual56 sandbox executions remain a separate root-run validation step; this builder does not claim they have already passed.
+
+
+## Actual root execution
+
+Tooling runtimeacf2fa9 passes341tests/3artifact-only skips, Ruff/mypy; native
+CoverUp integration passes4tests again in the corrected r2native environment.
+The first fresh56execution attempt preserved a real common Thonny Parso/Python
+compatibility failure (31/32cells passed); see formal-thonny-compatibility.md.
+The same two dependency versions were corrected in new SUT/native Conda clones.
+
+Fresh `artifacts/formal-preflight-v5-r2/preflight-index.json` now passes all32cells:
+24engine×empty/import plus8native executions (56invocations), with all480run IDs
+mapped to passing attestation files. Exact source/project/environment/runtime
+identities remained stable. Both harnesses exercise Thonny's parser; native
+coverage JSON and fixtures are hashed into evidence, not merely checked for existence.
+The exact external preflight script is copied into each attempt's artifact folder.
+These are readiness checks with no model calls or generated-test outcomes.
