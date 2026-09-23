@@ -1,3 +1,10 @@
+# Formal preparation advances alongside live validation
+
+576engine identities/controlgraph generatedguarded; complete648 buildertested,
+native24mapping/preflightpending. Administrative revision evidence verifier
+tested, noactualledgerchange.37focusedtests/Ruff/mypy pass. See
+memory/2026-09-23_formal_paired_preparation.md. Onlypaidbatch74279 remainslive.
+
 # Current: fresh paired validation30 launched
 
 Frozenef76822,protocol5e23be2; oneFIFO4 generation74279 andofflinewatcher98949

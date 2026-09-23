@@ -1,0 +1,33 @@
+# Formal paired scope and revision evidence tooling
+
+Currentfreshvalidation30 remainslive74279/98949; operationalsnapshot7complete,
+4running,19queued. No comparativeinterimoutcomes read. Prior turn progressed
+byinstalling9Vault notes; thisturn advancesformal tooling withoutlaunchingAPI.
+
+New scripts/build-formal-paired-matrix.py andtests preserve24modules12projects,
+8auxiliarymodules and3repeats. Completeconstructormode648=576engine+72native,
+7776calls/81Mtokens/USD97.20. Native mappingmustcoverall24, officialreceiptcommit
+andtargetinsidesource_dir. Dedicatedhistoryreset/retain useall_remaining; core
+andothercontrolledarms usebranch_focus. Allcontrolsinglevariabledeltas checked.
+
+Actualguardedengineproposal artifacts/formal-paired-preparation/engine-matrix-v1
+contains576realIDs and24native requirementswithoutIDs; identity_complete=false.
+Thisisnotcompleted648 orlaunchablematrix. Native environment is beingprepared
+separatelybybenchmarkagent; preserveolderenvs andallhistoricalmatrices.
+
+New scripts/verify-campaign-limit-revision.py andtests verifyonesameledger
+revisionfromcaller-boundoriginalcampaign; onlycall/tokenceilingsincrease, all
+USD/model/prices/start/history/unknownreservationspreserved. Reconstructsafter
+ledgerhashfrompreservedbeforebytes, acceptsnewrunspending, rejectsrewrittenold
+requests/runs. Independentreviewcaughtmutableliveledgerintheimmutablehashmap;
+fixedtosinglelive_ledger_observation withtest. No actualmigrationperformed.
+
+Verification:37tests acrossmatrix14/revision11/migration12 pass; Ruff/mypy2 pass.
+Root independentlycounted576rows and456control edges; historycontrols bind
+dedicatedall_remaining reset. Newdocs/formal-paired-freeze-contract.mdrecords
+newfresh30rawgate/648/control/native24preflight/completeanalysis/sharedFIFO4/
+versionedbudgetrequirements. Thiscontractispreparation, notprotocolsealed.
+
+Next complete24nativeimports+handwrittenacceptance+canonicalpreflight, generate
+full648identities, migrateformal launcher/sealer+rawanalysis, awaitfresh30
+completeevidence. KeepUSD200canonicalledger; no spending reset orsample shrink.

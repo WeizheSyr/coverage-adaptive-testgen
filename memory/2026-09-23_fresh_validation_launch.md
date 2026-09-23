@@ -27,3 +27,13 @@ restart on watcher silence. Currentprocesses arelive andreceiptpresent.
 
 Next waitall30, independentlyreview fullreport, then formal648matrix/env/analysis
 freeze ifpredefined coverage+mechanism conditions hold. FormalAPI notlaunched.
+
+## Follow-up preparation
+
+Both live handles74279/98949 revalidated. Operational snapshot2/30complete,
+4running; no comparativeoutcomes inspected. Installed9Vault files from
+artifacts/ablation-completed-validation-launch-vault-stage andverifiedallhashes.
+Formal648 builder+unit tests,24native environment gap audit andnewfreezecontract
+are being prepared by agents withnon-overlapping ownership; noformalAPI.
+Oldsealer hardcodes480/60heldout/24native andserialmodel, so it cannot attest
+thenewscope without a new verifiedcontract. ExistingUSDledger unchanged.
