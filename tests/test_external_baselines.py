@@ -13,12 +13,40 @@ from adaptive_testgen.execution.external import PynguinRunner
 @pytest.fixture
 def pynguin_python():
     configured = os.environ.get("PYNGUIN_PYTHON")
-    python = Path(configured or "/root/miniconda3/envs/adaptive-pynguin/bin/python")
-    if not python.is_file():
+    python = Path(configured) if configured else Path(sys.prefix).parent / "adaptive-pynguin/bin/python"
+    try:
+        available = python.is_file()
+    except OSError:
+        available = False
+    if not available:
         if configured:
             pytest.fail("Explicit PYNGUIN_PYTHON is unavailable")
         pytest.skip("Optional Pynguin Conda environment has not been provisioned")
     return str(python)
+
+
+@pytest.mark.parametrize("configured", [False, True])
+@pytest.mark.parametrize("denied", [False, True])
+def test_pynguin_environment_unavailable(monkeypatch, configured, denied):
+    candidate = Path("/unavailable-pynguin/bin/python")
+    if configured:
+        monkeypatch.setenv("PYNGUIN_PYTHON", str(candidate))
+    else:
+        monkeypatch.delenv("PYNGUIN_PYTHON", raising=False)
+        candidate = Path(sys.prefix).parent / "adaptive-pynguin/bin/python"
+    original = Path.is_file
+
+    def is_file(path):
+        if path == candidate:
+            if denied:
+                raise PermissionError("inaccessible optional environment")
+            return False
+        return original(path)
+
+    monkeypatch.setattr(Path, "is_file", is_file)
+    expected = pytest.fail.Exception if configured else pytest.skip.Exception
+    with pytest.raises(expected):
+        pynguin_python.__wrapped__()
 
 
 @pytest.fixture

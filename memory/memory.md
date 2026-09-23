@@ -1,3 +1,7 @@
+CI failure identified/fixed fromuserlogs: optionalPynguin default/root path
+permissiondenied.13localtests/nonrootregressionpass; see2026-09-23_ci_optional_pynguin.md.
+RemoteCIverificationpending; paidV7frozenruntimeunchanged.
+
 # Current V7 scheduling: user-requested concurrency4
 
 After user asked parallel cases, original serialprocess31569 exited130 cleanly
