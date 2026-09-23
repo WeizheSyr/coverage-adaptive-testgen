@@ -117,6 +117,15 @@ class Usage:
     cache_write_tokens: int = 0
     reasoning_tokens: int = 0
 
+    def __post_init__(self) -> None:
+        values = asdict(self)
+        if any(type(value) is not int or value < 0 for value in values.values()):
+            raise ValueError("Usage counts must be nonnegative integers")
+        if self.cached_tokens + self.cache_write_tokens > self.input_tokens:
+            raise ValueError("Cached/write tokens exceed input tokens")
+        if self.reasoning_tokens > self.output_tokens:
+            raise ValueError("Reasoning tokens exceed output tokens")
+
 
 @dataclass
 class ModelReply:
