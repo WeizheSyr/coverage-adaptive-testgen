@@ -1,3 +1,7 @@
+Final offline audit watcher session16271 now waits finalgate; tools/hashreceipt in
+artifacts/v7-launch. Independent audit and structural source+anchor audit runonly
+afterall120; logs preserve failures. V7 liveVault status synchronized8notes.
+
 # Latest live state: V7 development120 launched
 
 Frozen adca60159f4ee09ad493f8dac06b46e248d7fc25, prospectiveprotocol723a95b.
