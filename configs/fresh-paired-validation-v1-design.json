@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "scope": "validation",
+  "mode": "fresh_paired_validation",
+  "repeat_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "modules": [
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara::pypara/exchange.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara",
+      "target_file": "pypara/exchange.py",
+      "module_name": "pypara.exchange",
+      "source_sha256": "0d2f5011785254ffef1435eab85e73a3181fc6e22b1da7ee64727c14ea4e1dbb",
+      "source_inventory": {
+        ".adaptive-source-receipt.json": "ddbf7c5b6e8ee082c3715413b3c7d1c6b3128243aac3289debe2a4e1a22816f5",
+        "CHANGELOG.md": "feb7b26317e30181d57eeeb48203ecf4f2ea7d4946ded2255b47f5a741a11179",
+        "LICENSE.txt": "cb4d17eb9719b43ed29adb1feb0d09ed9573f1e9a291f5e8521f81db465799c0",
+        "MANIFEST.in": "76620ab5e9ef467835de9c21571261f0662925c3102f067014c6ac956d8ab834",
+        "README.md": "014c9274a4da7c3f93ede22f957ce784296a0dfbec3af8fe1c31e38ca90e7e41",
+        "dev-requirements.txt": "6ac3e4bcf44c01912481f33a715a575c08eff4c118833c4ab797bcc909f0247f",
+        "package.txt": "87094858d35b48c6d8ccf81ec530e5be18d51e65e9cb1ea90ff6b3f12a30dbaa",
+        "package2.txt": "757267154c47ae0ef4741d44510f2142ae3b3c348af06c5c7f09a303d991ccae",
+        "pypara/__init__.py": "9f926eced17d1bb8bb790b25ae3f04881013b1fecb4f29baa7e5c0674fad88fb",
+        "pypara/accounting/__init__.py": "802f20d502355ec9a07fcd719b394a49ac760c44246f08f21615dd3341ff414b",
+        "pypara/accounting/accounts.py": "695ce40ff94f9988ca5c6ed9cb333bb0c84e1db6b3851f900b6b451ad3824704",
+        "pypara/accounting/generic.py": "a87ce051be622ff8c06f644e4f5f0ca013de22140351840bf9577032d04ffb6c",
+        "pypara/accounting/journaling.py": "4ca594eeafc680d2b708bb89e4e62d38e453caee8421442512774dbfaa7221b7",
+        "pypara/accounting/ledger.py": "c4245d6a913006bd48921b785d7c64d47c94ef66e7ef04fd329dd46267aedefb",
+        "pypara/commons/__init__.py": "41fce7f932b4b7869d15061bd59a753be794cb626867190beeed1134110f5a0d",
+        "pypara/commons/errors.py": "75296a7ec1f4c4d3f34041b04943a85094c68a056d55921cce5b77666418f15b",
+        "pypara/commons/numbers.py": "e3a51c27cef17e4806fe6cc5f11020c80f6e61f44f209e238ea5c2086c0f3ded",
+        "pypara/commons/others.py": "d062ed8d5170d8fe02f605b41d6f62d8bdff45a7b7c1329ccace2944766b5cb4",
+        "pypara/commons/zeitgeist.py": "de073a6602b300b1c19dd0b75f34b2f083d3307838dd4f4b8d7cc3fc041cb758",
+        "pypara/currencies.py": "7d412577f0c4e8c4f3081bd14247e27804926cc3cda9f74905f9b0b6adc0a679",
+        "pypara/dcc.py": "57677f9c8f5cb773a4b04662beec340807abee3b79447593cbc0b335fd46fc4e",
+        "pypara/exchange.py": "0d2f5011785254ffef1435eab85e73a3181fc6e22b1da7ee64727c14ea4e1dbb",
+        "pypara/monetary.py": "88d309957f403c65c0fd8e055fc077934533b9e96fc0d3ff07b2b046049762a5",
+        "pypara/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pyproject.toml": "70ea53e0598edaeaf7f4bc4355df918181a73df7e1215fabbbc35ce71c48b5de",
+        "setup.cfg": "a0298388c0d50ebc85eaa4610384fca49cfce884552cc4446f39091582f94659",
+        "setup.py": "27ecf07409b1e15ee83e8083de2c405b0e604d68f98c932d35b48ff93b9f5292",
+        "tox.ini": "3905610f3fc7ea2b08f18ff34bc22266fc2636a3cb00b84586960c14c601c333"
+      },
+      "canonical_python": "/root/miniconda3/envs/adaptive-sut-pypara-full-v1/bin/python",
+      "canonical_environment_fingerprint": "7d5e250f51b7789fed2656ed65343ecea1c36383c281f4b54ba401521624ee82",
+      "universe_sha256": "91b3334b1c4a2813faf4aaf580c81edc91706f4c9eacab41ef8d176f9c1549d5",
+      "original_line_count": 48,
+      "original_branch_count": 12,
+      "source_only_universe_proof": {
+        "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/validation-v6-preflight/frozen-v1/results.json",
+        "sha256": "16715b8ddc691336069414adcd69e6d92a8cdc039927d61edfc9a40a345a387d"
+      }
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort::isort/format.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort",
+      "target_file": "isort/format.py",
+      "module_name": "isort.format",
+      "source_sha256": "b10afd3f24ae9d4de7eddbbcfefea9a9d751521fb709b56df01153d5ad043c9b",
+      "source_inventory": {
+        ".adaptive-source-receipt.json": "1d68c34c5fff02056837960e9b7eab964fa76894436895f0cc15a0d3e16d86f7",
+        ".codecov.yml": "ed38b63e53d7d35ac483a2e7efdbe2eb841547af6ff2da473cf14f59887f92ad",
+        ".coveragerc": "7419df19b9f9e160de420a21d316528d7907c89f4870d016d30892ebaf6dac87",
+        ".cruft.json": "0b87c0774589adabb732f94cf5f107a16ca6f3fbd1eff8aa3e65c98023e0dce7",
+        ".deepsource.toml": "ed93bf3195676214a834fe1dd5772c56f6bb668b228b7af9101aed01a3d99084",
+        ".dockerignore": "870c7a3d4f1c8cc233ba2343978523eff2b9cae581b7a1d4b56b9d48b7811c40",
+        ".editorconfig": "ec1de65ff558aa57bf52ae0d5950ea4dac2d4b157f4e198cf2001e0cc4e1e234",
+        ".isort.cfg": "78aafe07b9499a3063eb6c8d5b2cf7d53e9bcdc5db935e793fd1ce02454a9911",
+        ".pre-commit-config.yaml": "191633302b08d6d258d3e10fd96305a66d8b94ee8c2b94cac1464c2577d9f3b0",
+        ".pre-commit-hooks.yaml": "0940fb1ef0fc7c05b6b8d3048873bda51736a7977ecfec92b433655ab883acad",
+        "CHANGELOG.md": "9507cb1c054243e410013eaa37ecce8ff6c65089d4c4db273d8a2c8a3b332ad6",
+        "Dockerfile": "732a532588258f3192423b6effb6feb4a075032d5fb2d8d00564d23d598069ce",
+        "LICENSE": "063294001c3d523dbacbab9dd54ac229982756ccaf592ca53240b2b0cdd82065",
+        "MANIFEST.in": "c4b2c1d3c096dfb5802a595103884dca6ca31e8b38dc441c042bbdd3f59290fc",
+        "README.md": "3633c88cf58ad41c9d268c4748be38b6ca5fcc4db46e0e873b08e32266c6ec7e",
+        "art/isort_loves_black.png": "e850f6346f94d97da4e3cd3e44fdb4e18ea20d142bbb64da97a4ef1024dd390d",
+        "art/logo.png": "ed0a917e0e1309134226018ab5a54fbb48c87bc4d85676b94347d59b8e164de1",
+        "art/logo.xcf": "06c05e9b258f3665f47836cb1ec42d22ddd172c5bc47ff02639a3804ece2f86b",
+        "art/logo_5.png": "1207b5efa1c1bae0c9c6570901a1540d2ae98aca4f8fd14d1093affeacadafe2",
+        "art/logo_large.png": "8d0fe4e5e7e04ecd974ce6e70ed054abd90c6678e474c2ab7badac0ad9780a00",
+        "art/logo_large.xcf": "3840530c956b60f3e215dc64214f87894dbfc1a3d06aab443b1e68944b785085",
+        "art/stylesheets/extra.css": "efc0c05db2060d93914ede1c16ee0e4f7a21291b4b9be99d3fba791a2bdf94e2",
+        "example.gif": "3744fdf8ba1656b7f60baea987e774204c7f8a0017f9a7386f2798f1bedc09b3",
+        "example_isort_formatting_plugin/example_isort_formatting_plugin.py": "1123988b81c3c99750fcab440e0e129523629cef07c53500dc9c74eedd91bf4f",
+        "example_isort_formatting_plugin/poetry.lock": "d49002471ba5646955090519ab350c076e8ead7716e9da79b41834876e463f28",
+        "example_isort_formatting_plugin/pyproject.toml": "8116c67eb14208e91bc2bfb8db816d29c20660e7ee32295bdbf822e3a0b6e15c",
+        "example_shared_isort_profile/example_shared_isort_profile.py": "995c3f824372a60907e1a7cd26f6248ade47a05c020bcf27f03d7c9576190051",
+        "example_shared_isort_profile/poetry.lock": "983188991b0aeb6d3588f9d9daf28805ddc04299dd3b196bab1e704f64fd8173",
+        "example_shared_isort_profile/pyproject.toml": "571123be290ef62f19e69e0882259adc0b49094a9ac61c192d038683e97a83f4",
+        "isort/__init__.py": "20cd662b413608b685dbe646f7d8927022ced61810dd748198d25605e8d5a98e",
+        "isort/__main__.py": "88ad2daf337d0825e9417f973d90d9f495649b62dcd2ad2888082c6ba16425be",
+        "isort/_future/__init__.py": "c27f806b80957b4cd97c0fd8053909a9be8b03d1d1f4d829029d2e6adccd44db",
+        "isort/_future/_dataclasses.py": "cebb2d2c014e2881d15898d7759b87246d843e2c93545490b8172c3e95c20a79",
+        "isort/_vendored/toml/LICENSE": "2d9294823df6c89357c8be4927fce79361d6561e5ee7532d5926e63939aaa536",
+        "isort/_vendored/toml/__init__.py": "80a3a4f8099cce2da3b89b0eb350fa5044e868f488220361f79628e4de609de1",
+        "isort/_vendored/toml/decoder.py": "e5eb4128dbd52c5011d2b84b089f5f9d14e5aa479b2386507a8262fe6c856dde",
+        "isort/_vendored/toml/encoder.py": "810397627016a36ec973fa6bcc0d45a8b5f9020c1b76037ea831d0b4a471df4d",
+        "isort/_vendored/toml/ordered.py": "696e70a1ae713aa478063233f6dd74fe5821c72845e78290ec5a94355bfb589d",
+        "isort/_vendored/toml/tz.py": "f130225eb4ea534f2c134aeecf64d71ffa45636ae5c0d284e3b312138ac3a3c6",
+        "isort/_version.py": "76e0d38afd6b2fc11ef7f8edcf3869abe8f8c6492954f9148760da6bf3aefb10",
+        "isort/api.py": "1bdbb1dc09a86b19608031e5a32aea561a6125f1178a7120518e799a451a6c2d",
+        "isort/comments.py": "ead2edd1046e490be8fada604d3338a092a4fa8a9a13c30e4c0f7997cf4bb504",
+        "isort/core.py": "4e7292529a1c311da40a2e87f89693123e0af9eea5a2c9d031e3bc4f60ca5896",
+        "isort/deprecated/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "isort/deprecated/finders.py": "26d86c0c6cc472fd9223e9e0af382019431f2dd9b7c251ca55643467a1b39044",
+        "isort/exceptions.py": "07576a7b2f5cfeaeb98e4acab0af3e1dcf7bd7b18b02d0bb0cea99dda8f81845",
+        "isort/files.py": "d330511a385754b1c1c1206fb6f1a6540bcf6d0afe4d7dd5edefb9b784c2d378",
+        "isort/format.py": "b10afd3f24ae9d4de7eddbbcfefea9a9d751521fb709b56df01153d5ad043c9b",
+        "isort/hooks.py": "e41f05ad1c2a38fa506576c3a00d8fb27ab41b818b95f0c1a61c2588fdc4a552",
+        "isort/identify.py": "2b3b49e0947a44b3f2485dcac670307f1f473e563380e9cab015e52c22701816",
+        "isort/io.py": "9c13f8a363f15bb5abe91a0b9a30320a73451bd8653f1bd162a06013a6563a8e",
+        "isort/literal.py": "0a7748add727e1498fa6edeaf3381d74ebe6debd633ed265f97a0af13aed148f",
+        "isort/logo.py": "70bdda97bf4eeced06daf8aa44c45f04fa74aad459989c369c7482670f1759d4",
+        "isort/main.py": "69f26f84547e22214ec3294ad4ea8feaa0d75df4983c177c2b2ac929b921ce5c",
+        "isort/output.py": "f67e116702997654a5ad16cf8eadce8c49f3d15d16f19f4b17e080ea16d50ee3",
+        "isort/parse.py": "cb6d02f4913bcfb80ca7c359a76346aea44fb3bb70930305b9831cb2103306fa",
+        "isort/place.py": "f20ce1df16e19614330a2655bfe67e062d975cc61050908e2e39492205e74fdd",
+        "isort/profiles.py": "4b0cc354a98e0472beec9df4135183d52ebe3144dbe89734c63850577afa28df",
+        "isort/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "isort/pylama_isort.py": "0a2d4ae813e0af14990b428ed8fe1d9f3faf4208d60db9e965efd1b7ed269752",
+        "isort/sections.py": "c46e5bc14e2d38829499e041859e391087e33fc1e00cec7bf7a6cfbc3e73582c",
+        "isort/settings.py": "6f156e0025ebb8b8891682aa51811e6804adaba07f2759e59a39356a76061713",
+        "isort/setuptools_commands.py": "9d534fc6673cb656d9236e303382d68ff0a11031c1a1c429f3f5f81897ef0bcc",
+        "isort/sorting.py": "50c02cb132fdc84285b8e0a1179afd5a6877b029b5782f0f45a2091d2c29f0d1",
+        "isort/stdlibs/__init__.py": "ac7c19dc76eed011a7daccd250e4639fa36b8dc7a0787eaac9b9abe48f0e56bd",
+        "isort/stdlibs/all.py": "9fc12cd562ba525ba963256f7f53c38c66e2a27aa2c7e69f0b72e463c9f34dcc",
+        "isort/stdlibs/py2.py": "7538164daee0833d5cc0df1fb88f5e22cf7ee674e6911c46fee3bad421b07d72",
+        "isort/stdlibs/py27.py": "f88778976a6300e31751fc03367201476a3c23f996fc6866b9e9366fcd817339",
+        "isort/stdlibs/py3.py": "f3df718b55074001f1918254e25c78e2a6e3e3531df3957d062d39bb3e7302db",
+        "isort/stdlibs/py35.py": "495669f6368256ae244a36ca715805f1d26db72142a9c976d3276876c987aea1",
+        "isort/stdlibs/py36.py": "b421960d95d6949248e3ff38e723a14e922f9d4d3e6b74e8b83ff1b0c108677b",
+        "isort/stdlibs/py37.py": "9d866637eb37a8c9801c775d7a042fe94d23e1c9c01f47b94a6a93886ea69a14",
+        "isort/stdlibs/py38.py": "284ffae6200783b89c3afdb148649c7495a3c01646b924187d8713488a28fddf",
+        "isort/stdlibs/py39.py": "807982db16ecbebaaac726d5f46eefaca46fed4999a60b7d3726c0851d4b00d9",
+        "isort/utils.py": "a21935541e56bf05f353c4d6dea4d606a41c1f540403ea941f8d59930fc45675",
+        "isort/wrap.py": "21bdc0f9ebb92299404ec93edcc55fae3f00ba4c75b59929532d451fce25e7a8",
+        "isort/wrap_modes.py": "747635d9d1a1bb5d7cdb46e55460fb3dc56488f13d1abd770e1bd28a319708fe",
+        "logo.png": "995d2c273e331e297078ebca2716aa57aa23caba7a0718b7a05a090ff8952a2a",
+        "mkdocs.yml": "a2b76a061c57dcd04c996667a93ab0b3238da456139ef9973a5353243adcccc9",
+        "package.txt": "e8fe9a03032c6e296c1e101f949311a7e0725d4a617f1b34519140025fc67565",
+        "package2.txt": "203f41b789f57ec2847cc378ba89d4ddc13acccd473dec1fccf941fac875e976",
+        "poetry.lock": "2ddba50beb1d2abcde0ef1fb834dca02839513ea67e3b7e9949782a675dda720",
+        "pyproject.toml": "44d42d98dd222985d9a29720085c289ba345bc8774c08c3ecf8530d7cbaa4909",
+        "rtd/index.md": "2d81ab21be6fd7a3a8bbadc324c4ccce316282ed49b75c3847bdceeed01c4bbf",
+        "scripts/build_config_option_docs.py": "c0ac528621aa2d60df3409bd946d2883de241b4d4039352da9cbce64caf8e811",
+        "scripts/build_profile_docs.py": "8fe9679c86f8add685acf853d110d11563ec5cf9ae50d4d82abad61cbf0a07a1",
+        "scripts/check_acknowledgments.py": "ea7559580aab944edcb3d71df684972f5e679192d4b98407309fe0876230972a",
+        "scripts/clean.sh": "948fc82b4533b137e85198d3da1d170c2b5789fdf74bebfd7a6ae9fd4dbeddcd",
+        "scripts/docker.sh": "1afd482664d0ab1c639cb41091855b43607f95f6a595ca02b211df867a2bfea3",
+        "scripts/done.sh": "2b5756e26a16ad0387c568ea5d0383e39e802993d514b8572cd93800b61950cc",
+        "scripts/lint.sh": "b1128f0134a94b329914cda63c53d9d05e7f957d5432d309ba4c2068764370ad",
+        "scripts/mkstdlibs.py": "1b6268cfa5aff4a67ce79d0f9a1c79e483d2e2fa330e8b9431944fe255416bb3",
+        "scripts/test.sh": "db7cab24a4a248f5db5db3a18d8d5c50694f9a0c52e030ad9b694313f9344523",
+        "scripts/test_integration.sh": "613c69ca70ea5680e4c5b6e31067b9abe9d45e1e9f7ba76a3223eeda75ec10e6",
+        "setup.cfg": "cb9b0d17914fd9843d4817a18ea40ebc9a3f8e0e505237de64d299cc8f212f3a"
+      },
+      "canonical_python": "/root/miniconda3/envs/adaptive-sut-isort-full-v1/bin/python",
+      "canonical_environment_fingerprint": "a90cd2681eeb30b25dbdd613c2fb32a9318917f48bcb73867ed37fc6a6ac0f07",
+      "universe_sha256": "bd1d6c8d61d3e251c3365d2c81b7c79f865aff93f5c4e394dee583a5f6a51fc5",
+      "original_line_count": 97,
+      "original_branch_count": 24,
+      "source_only_universe_proof": {
+        "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/validation-v6-preflight/frozen-v1/results.json",
+        "sha256": "16715b8ddc691336069414adcd69e6d92a8cdc039927d61edfc9a40a345a387d"
+      }
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json::dataclasses_json/core.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json",
+      "target_file": "dataclasses_json/core.py",
+      "module_name": "dataclasses_json.core",
+      "source_sha256": "1554a38be392ea53aada2c5e8438b0e0d5db884835c028936ec2e14a7dc3afc4",
+      "source_inventory": {
+        ".adaptive-source-receipt.json": "cb79ef44946b2e3b010e8d47b409dbd2eb1c33cafa0dd70a9bd07d111ce64d7b",
+        "LICENSE": "52321b55695e8919b7c654b1e8083c57cf212b885f42871bd6c3cdd2dd267f0f",
+        "Pipfile": "2496712514296e74bbb93f9be73468f706ac2536682c6faf1b5ca5d0f3297714",
+        "Pipfile.lock": "21b4d37c9269b05d41f776f59a60cbc0a243bb83fd155281a016925c075592f0",
+        "README.md": "32949c9f4dcdd2b5e52ca6761edd2cfb6c1b85f14deed076df579f77a6bfe0a8",
+        "dataclasses_json/__init__.py": "2dabfbdd960690a0da79f98e9ead603cd76effdf5ecc40f84794ea0e1cb14205",
+        "dataclasses_json/api.py": "83a9a3d0831ffa93937434601e99afdb98e0a9174cb42697bfa67a276fb42ca7",
+        "dataclasses_json/cfg.py": "eeb1ccf4916b1624df0a6ebbd8e36e9e7151b96a65684a98949f7e09d847c953",
+        "dataclasses_json/core.py": "1554a38be392ea53aada2c5e8438b0e0d5db884835c028936ec2e14a7dc3afc4",
+        "dataclasses_json/mm.py": "25a2a613fbd9e9c0b7a98013512414f5d3b9a80280822ff0b68bb3d33ebc0714",
+        "dataclasses_json/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "dataclasses_json/undefined.py": "b0aa10badeb01688b6baf48db975f29fc3d048bfffc987c39885006a8a48dc59",
+        "dataclasses_json/utils.py": "2a939c49dbb168d6b78f15d41670b31300f7456cb23b9efb932eecfcfa348177",
+        "package.txt": "2a43296ef5c4962e6960f5ffdf4571eb92379543cfd9af6c3597d32f84df5fb4",
+        "package2.txt": "cf9a6e9949f9254e3fd679c0b4320ffb4d6ea467b6973f4e5256a2898c9351e6",
+        "publish.py": "35928678d1e07eb56506045efdbd462d255f4d872642a1de31df6a7b65dfef25",
+        "publish.sh": "3d0121404b75e63ff30a90bac60716130e7f1c3f98001d575e77db55103720a6",
+        "pyproject.toml": "60a75bc1243a66f927753ab6c817d2d632ecf459168521ff3cd3dbbd200ef3b2",
+        "setup.py": "1aa8411676ea93f47915d2f30685e9d132c677c5fa4afb8e45a1d91dba3413ff"
+      },
+      "canonical_python": "/root/miniconda3/envs/adaptive-sut-dataclasses-json-full-v1/bin/python",
+      "canonical_environment_fingerprint": "09c0948ed3c0dea5ea4fd4de6a3bb2423f44024e6e1f420d44f08e87600e0100",
+      "universe_sha256": "280d4ab57d75e7f3b5d208657074ca19af18ba838be584d6daa47a2a05e77766",
+      "original_line_count": 226,
+      "original_branch_count": 111,
+      "source_only_universe_proof": {
+        "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/validation-v6-preflight/frozen-v1/results.json",
+        "sha256": "16715b8ddc691336069414adcd69e6d92a8cdc039927d61edfc9a40a345a387d"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json::dataclasses_json/core.py",
+      "repeat": 0,
+      "adaptive_run_id": "9b536430d6f660581907d5db",
+      "native_run_id": "coverup-a0a02cab05ccd36e39803342"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort::isort/format.py",
+      "repeat": 2,
+      "adaptive_run_id": "f3284e8dafe470875222e64e",
+      "native_run_id": "coverup-6abde9d67539b1ffe3d94744"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json::dataclasses_json/core.py",
+      "repeat": 4,
+      "adaptive_run_id": "1bdc93022de1c5fab486a5b3",
+      "native_run_id": "coverup-5849be91ecbf9a8b4d3dc4d0"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara::pypara/exchange.py",
+      "repeat": 0,
+      "adaptive_run_id": "64de8b09ba5c1392449b6e50",
+      "native_run_id": "coverup-87e487ce69606478124a3273"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort::isort/format.py",
+      "repeat": 3,
+      "adaptive_run_id": "c5d75357e85200bc1c5fe8a2",
+      "native_run_id": "coverup-e8aae8078ebc0fd953abaeaa"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort::isort/format.py",
+      "repeat": 4,
+      "adaptive_run_id": "6cedd282c6c48275484bb6ee",
+      "native_run_id": "coverup-e01206130866fd5d646436c2"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort::isort/format.py",
+      "repeat": 1,
+      "adaptive_run_id": "63a528df9b4589401661e3b1",
+      "native_run_id": "coverup-28d188ed0f1a5af878d8307d"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara::pypara/exchange.py",
+      "repeat": 1,
+      "adaptive_run_id": "2abaf813d855cb80c3aae3bd",
+      "native_run_id": "coverup-1e99645231a1d75c281db5de"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara::pypara/exchange.py",
+      "repeat": 4,
+      "adaptive_run_id": "86b3fb2ac6742fbcf6a6ffeb",
+      "native_run_id": "coverup-142a0cbc16a5e978f708fb1f"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json::dataclasses_json/core.py",
+      "repeat": 1,
+      "adaptive_run_id": "b5f9bc9e69ed58051bc2907f",
+      "native_run_id": "coverup-57bc4444259e1623116db0b2"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json::dataclasses_json/core.py",
+      "repeat": 3,
+      "adaptive_run_id": "528fe43d5f75cca0e869ca85",
+      "native_run_id": "coverup-04bce1ab63660aa9dd8f1dc7"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara::pypara/exchange.py",
+      "repeat": 2,
+      "adaptive_run_id": "673b2faf8b246a38c7353b31",
+      "native_run_id": "coverup-9a7899c3c5a49d475f1e170c"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/isort::isort/format.py",
+      "repeat": 0,
+      "adaptive_run_id": "9736530845e3436c64cbe6e7",
+      "native_run_id": "coverup-ace690e37ad3c6ebb7b38995"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/pypara::pypara/exchange.py",
+      "repeat": 3,
+      "adaptive_run_id": "fd25c760d5437a6bc2627451",
+      "native_run_id": "coverup-e047957a17477cbfcb739656"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/dataclasses-json::dataclasses_json/core.py",
+      "repeat": 2,
+      "adaptive_run_id": "ad9b72045f8ed7d62ce9411a",
+      "native_run_id": "coverup-2c96f66d4f22110afb8f31ad"
+    }
+  ],
+  "ordered_tasks": [
+    {
+      "arm": "native",
+      "run_id": "coverup-a0a02cab05ccd36e39803342"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "9b536430d6f660581907d5db"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-6abde9d67539b1ffe3d94744"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "f3284e8dafe470875222e64e"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "1bdc93022de1c5fab486a5b3"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-5849be91ecbf9a8b4d3dc4d0"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-87e487ce69606478124a3273"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "64de8b09ba5c1392449b6e50"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "c5d75357e85200bc1c5fe8a2"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-e8aae8078ebc0fd953abaeaa"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "6cedd282c6c48275484bb6ee"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-e01206130866fd5d646436c2"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-28d188ed0f1a5af878d8307d"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "63a528df9b4589401661e3b1"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-1e99645231a1d75c281db5de"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "2abaf813d855cb80c3aae3bd"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-142a0cbc16a5e978f708fb1f"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "86b3fb2ac6742fbcf6a6ffeb"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "b5f9bc9e69ed58051bc2907f"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-57bc4444259e1623116db0b2"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "528fe43d5f75cca0e869ca85"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-04bce1ab63660aa9dd8f1dc7"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "673b2faf8b246a38c7353b31"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-9a7899c3c5a49d475f1e170c"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "9736530845e3436c64cbe6e7"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-ace690e37ad3c6ebb7b38995"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-e047957a17477cbfcb739656"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "fd25c760d5437a6bc2627451"
+    },
+    {
+      "arm": "native",
+      "run_id": "coverup-2c96f66d4f22110afb8f31ad"
+    },
+    {
+      "arm": "adaptive",
+      "run_id": "ad9b72045f8ed7d62ce9411a"
+    }
+  ],
+  "empty_adaptive_policy": "checkpoint_empty_inventory_zero_v1",
+  "ordering": "Pairs ascending SHA256(fresh-paired-validation-v1:<module_id>:<repeat>); arms within pair ascending SHA256(fresh-paired-validation-v1:arm:<module_id>:<repeat>:<arm>)",
+  "selection": {
+    "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/module-elimination-validation-selection-v6.json",
+    "sha256": "adcf5559e018baa244aec666869d56ff0415297e0c2c2878b61d4e54d2b14b0e"
+  },
+  "native_environment_status": "compatibility verified on302a1de; final common-runtime refresh pending"
+}

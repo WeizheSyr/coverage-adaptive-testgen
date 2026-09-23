@@ -208,3 +208,11 @@ Only adaptive/shared_full supports this opt-in; default serialization unchanged.
 Use same-runtime fresh arms and report source+anchors+support original-coordinate
 union separately from source-only exposure. Existing Full focuses callable and is
 not whole-module prompt_only. See docs/code-elimination-ablation-v1-protocol.md.
+
+Fresh validation uses a single mixed Adaptive/native FIFO4 provider and one
+canonical paired-launch lock. Fixed three-module selection is immutable; do not
+launch until current development/ablation outcomes and final preflight are reviewed.
+See configs/fresh-paired-validation-v1-* and latestmemory. Formal scope expansion
+preserves all research questions; see docs/formal-paired-scope-plan.md. Any future
+administrative call/token revision must version the campaign with the same ledger,
+USD ceiling, prices, start times and full history; never apply during a livebatch.

@@ -1,3 +1,11 @@
+# Parallel preparation while ablation60 runs
+
+Fresh pairedvalidation30 guardedconfigs/mixedFIFOlauncher and3native compatibility
+proofs prepared; nofreshvalidationAPI. Expandedformal scope648 planned without
+sample/question reductions. Administrativeledgerrevision tool testedoffline only,
+currentledger/limits unchanged. Read memory/2026-09-23_fresh_validation_preparation.md.
+Ablation sessions94835/80922 remain the only livepaidbatch/analysis watcher.
+
 # Current: prompt-only ablation60 launched
 
 Frozen302a1de passes708tests/4optionalhistoryskips,Ruff/mypy49. Protocolbe7c677
