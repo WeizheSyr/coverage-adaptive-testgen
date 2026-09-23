@@ -54,3 +54,8 @@ Empty-inventory policy and exact-fraction threshold fixes settled: 41 core +16
 branch +20 loader tests pass. Explicit policy is now in the V9 design and protocol
 document, requiring final preflight hash refresh. No generation policy change
 and no candidate API. Final clean-worktree check uses explicit CoverUp receipt.
+
+Final sourcefreeze f0bcba4 passes662tests/4optionalhistoryskips108.02s, Ruff/mypy49.
+Root final-v3 preflight passes6cells/6payloads;1685analysis/evidence files sealed
+and --check-only passes. Actual launch is next; consult receipt/completed/live
+process, never infer active API from a plan. All source fixes are prospective.

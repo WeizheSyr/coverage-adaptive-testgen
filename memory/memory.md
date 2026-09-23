@@ -1,3 +1,16 @@
+# V9 prospective freeze verified; ready for single candidate launch
+
+Analysis f0bcba4a812b74d0c3525e87239c4f60c4258fd0 in paired-analysis-v9-r2 passed
+662 tests/4 optional historical skips, Ruff/mypy49. Root final-v3 preflight passed
+six canonical cells/6 initial payloads and unchanged identities/headroom. Sealed
+1685 analysis/evidence files before API; check-only launch passed. Generator stays
+frozen a2c8060; new paired bounds include real checkpoint-backed empty zero and
+exact-fraction branch threshold. Same30newIDs/samecanonicalUSD200ledger. Check
+artifacts/module-elimination-v9-launch for actual launch status; no duplicate.
+Historical V8/native strict result unchanged. Fresh validation/formal not sealed.
+Local CoverUp cost provenance and limited causal attribution are recorded in
+memory/2026-09-23_coverup_cost_attribution.md; savings primarily fewer requests.
+
 # V9 candidate comparison tooling prepared; no new API yet
 
 Read memory/2026-09-23_v9_preparation.md. Thirty new adaptive-only runs are guarded;

@@ -3,8 +3,8 @@
 - [x] User priority: exceed native CoverUp coverage; legacy remains deletion/efficiency reference.
 - [x] Paired conservative bounds core and manifest loader implemented; independent review in progress.
 - [x] Thirty adaptive candidate IDs frozen in guarded V9 design; reuse all thirty known native endpoints, development only.
-- [ ] General adaptive-only branch gate and independent tests.
-- [ ] Fresh candidate preflight, launch evidence and analysis freeze.
+- [x] General adaptive-only branch gate and independent tests.
+- [x] Fresh candidate preflight, launch evidence and analysis freeze.
 - [ ] Full offline verification and single FIFO4 candidate launch on canonical USD200 ledger.
 - [ ] Analyze all candidate outcomes, then untouched validation and formal protocol freeze.
 
