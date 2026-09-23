@@ -129,3 +129,13 @@ all4initialpayloads identical per module. Largestbytebound55253input+2048output,
 localpayload15393tokens,separatefrombilling. docs/formal-prompt-capacity-v4.md
 and artifacts/formal-prompt-capacity-v4 preserveexactpayloads/provenance. NoAPI,
 no samplechanges; latercumulativecapacity remains runtimechecked.
+
+V4completed60/60;249requests,243known/6unknown. Independentgateprimary
+modulemacroinputrobustFAIL[1.012663,1.026557],despitepooledknowninput-5.64%.
+CoveragePASS+.2557pp line/+.2052ppbranch. Ownpostgainoriginalheads126/388deleted;
+sourcegate19.06%contextweighted,2eligiblemodules. Secondaryadaptive/legacy
+bounds[.925481,.988711],notprimaryreplacement. artifacts/reports/module-elimination-dev-v4;
+docs/module-elimination-v4-decision.md. Alloriginalrunspreserved.
+V5diagnosis: staticprovider ignores symbols importedviawildcard; actualvalidation
+creditcardpromptomitsCREDIT_CARDSdefinition andtestsrepeatedlyassumeLuhnvalidation.
+Generalprojectlocalstaticdependencybindingfixinprogress,sharedbyallarms; noV5API.

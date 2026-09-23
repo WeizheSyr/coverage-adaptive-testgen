@@ -18,7 +18,9 @@ actualsourcegatepasses13.66%ownpostgain,butinputgatefails robustly(+1.634–4.56
 modulemacroinputbounds). V4renderer-only improvement keepsgraph/statementproposals
 fixed,selects55vs20of142historicalcontextswith genuinepruning. Protocol60runs,
 concurrency1,hashedmethodorder declaredbeforepaidgeneration. Clean20bbfb6verified:
-243tests/7optionalskips;v4paid60runpilotactive artifacts/module-elimination-dev-v4.
+243tests/7optionalskips;v4paid60runpilotcomplete artifacts/module-elimination-dev-v4.
+V4sourcegatepasses19.06%, inputgatefails[1.012663,1.026557], coveragepasses.
+V5commonstaticdependencybindingfixinprogress; auxiliaryopportunitiesofflinediagnosis.
 Heldoutgenerationnotlaunched;all3canonical/importpreflightspassed.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.

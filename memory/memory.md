@@ -16,7 +16,11 @@ V3adaptive59vsfull64requests,knownpooledinput+3.585%(oneunknownusageeach).
 Ownpostgain sent-source tokens -13.66%; noend-to-endefficiencyclaim. See
 artifacts/reports/module-elimination-dev-v3; gatebounds[1.016340,1.045634]confirm
 inputgatefailure. V4compact original-orderfragmentrendering frozen20bbfb6,
-243tests/7optionalskips,60paidrunsactiveconcurrency1 inartifacts/module-elimination-dev-v4.
+243tests/7optionalskips,60paidrunscompleteconcurrency1 inartifacts/module-elimination-dev-v4.
+V4sourcegatepasses19.06%ownpostgain; primaryinputgatefailsbounds[1.012663,1.026557].
+Coveragepasses(+.256pp line,+.205pp branch); legacysecondaryfavorable.
+Read docs/module-elimination-v4-decision.md. V5staticwildcarddependencycorrectness
+fixinprogress; retaineddependency/historycompressiononlyofflineinvestigation.
 Heldoutgenerationnotstarted. V4samecanonicalcampaign;neverresumefrommainmutablecode.
 Historical509module denominator verification below predates canonical-source-v2;
 do not assume it establishes the corrected universe for formal experiments.
