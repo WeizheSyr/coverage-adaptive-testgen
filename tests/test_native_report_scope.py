@@ -64,6 +64,7 @@ def test_regular_results_still_require_count_agreement(tmp_path):
     path = tmp_path / "result.json"
     result = native_result(path)
     del result["candidate_validity_scope"]
+    del result["baseline_kind"]
     result["accepted_count"] = 2
     path.write_text(json.dumps(result))
     with pytest.raises(ValueError, match="Accepted count"):

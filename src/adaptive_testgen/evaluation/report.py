@@ -218,8 +218,10 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
     if valid and execution is None and final.covered:
         raise ValueError("Nonempty valid final coverage lacks suite execution")
     native_scope = result.get("candidate_validity_scope")
+    native_observations = (native_scope == "unavailable_native_candidate_observations"
+                           or result.get("baseline_kind") == "coverup_native")
     accepted: int | None
-    if native_scope is not None:
+    if native_observations:
         if (native_scope != "unavailable_native_candidate_observations"
                 or result.get("baseline_kind") != "coverup_native"
                 or config.get("strategy") not in {"coverup", "coverup_native"}
@@ -318,6 +320,8 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
         ),
     }
     if native_scope is not None:
+        row["candidate_validity_scope"] = native_scope
+    if native_observations:
         assert isinstance(native_files, list)  # Validated before constructing the row.
         row.update(baseline_kind=result["baseline_kind"], candidate_validity_scope=native_scope,
                    native_accepted_test_files=list(native_files),
