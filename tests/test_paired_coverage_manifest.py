@@ -1,0 +1,147 @@
+"""Prospective pairing bindings; no provider or generated-test execution."""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+from adaptive_testgen.generation.engine import RunConfig, config_dict
+
+spec = importlib.util.spec_from_file_location('paired_comparison', Path(__file__).parents[1]/'scripts/compare-paired-coverage.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def save(path, value):
+    path.write_text(json.dumps(value))
+    return {'path': str(path), 'sha256': module.file_hash(path)}
+
+
+def fixture(tmp_path):
+    config = config_dict(RunConfig('/source', 'm.py', strategy='adaptive',
+                                  format_repair_policy='compact_on_truncation'))
+    rid = module.digest(config)[:24]
+    cell = {'module_id':'/source::m.py','repeat':0,'adaptive_run_id':rid,'native_run_id':'native-old',
+            'project_root':'/source','target_file':'m.py'}
+    design = {'schema_version':1,'scope':'development','mode':'development_known_native_baseline',
+              'repeat_ids':[0],'modules':[{'module_id':'/source::m.py','project_root':'/source',
+               'target_file':'m.py','universe_sha256':'u'}], 'pairs':[{k:cell[k] for k in
+                ('module_id','repeat','adaptive_run_id','native_run_id')}]}
+    design_ref = save(tmp_path/'design.json',design)
+    native_ref = save(tmp_path/'native.json', {'original_pair':'historical-adaptive'})
+    policy_ref = save(tmp_path/'policy.json', {'policy':'prospective'})
+    protocol = {'dry_run_only':False,'runs':[config], 'design':design_ref,
+                'native_protocol':native_ref,'comparison_policy':policy_ref}
+    protocol_ref = save(tmp_path/'candidate.json',protocol)
+    runtime = {'commit':'a'*40,'dirty':False,'source_files':{'engine.py':'hash'}}
+    ledger = str(tmp_path/'ledger.json')
+    launch = {'manifest':protocol_ref['path'],'manifest_sha256':protocol_ref['sha256'],
+              'runtime':runtime,'ledger':ledger,'ordered_run_ids':[rid]}
+    manifest = {'design':design_ref,'native_protocol':native_ref,'comparison_policy':policy_ref,
+                'adaptive_protocol':protocol_ref,'adaptive_runtime':runtime,'canonical_ledger':ledger,
+                'adaptive_launch_receipt':save(tmp_path/'launch.json',launch)}
+    return manifest,design,protocol,cell,launch
+
+
+def test_new_optin_plan_bound_to_historical_native_without_rewriting_it(tmp_path):
+    manifest,design,protocol,cell,_ = fixture(tmp_path)
+    original = Path(manifest['native_protocol']['path']).read_bytes()
+    module.validate_prospective_bindings(manifest,design,protocol)
+    module.validate_design_cells(design,[cell])
+    assert Path(manifest['native_protocol']['path']).read_bytes() == original
+
+
+@pytest.mark.parametrize('field', ['design','native_protocol','comparison_policy'])
+def test_candidate_protocol_must_bind_inputs_before_launch(tmp_path,field):
+    manifest,design,protocol,_,_ = fixture(tmp_path)
+    protocol[field] = {'path':'replacement','sha256':'other'}
+    with pytest.raises(ValueError,match='does not bind'):
+        module.validate_prospective_bindings(manifest,design,protocol)
+
+
+@pytest.mark.parametrize('field,value', [('manifest_sha256','other'),('ordered_run_ids',['old-id']),
+                                        ('ledger','/different-ledger'),('runtime',{'commit':'other'})])
+def test_launch_receipt_cannot_attest_different_plan_order_runtime_or_ledger(tmp_path,field,value):
+    manifest,design,protocol,_,launch = fixture(tmp_path)
+    launch[field] = value
+    manifest['adaptive_launch_receipt'] = save(tmp_path/'launch.json',launch)
+    with pytest.raises(ValueError):
+        module.validate_prospective_bindings(manifest,design,protocol)
+
+
+def test_design_rejects_dropped_pair_new_pair_or_wrong_source(tmp_path):
+    _,design,_,cell,_ = fixture(tmp_path)
+    for cells in ([], [cell,cell], [{**cell,'native_run_id':'different'}], [{**cell,'target_file':'other.py'}]):
+        with pytest.raises(ValueError):
+            module.validate_design_cells(design,cells)
+
+
+def test_hash_reference_rejects_postfreeze_design_mutation(tmp_path):
+    manifest,*_ = fixture(tmp_path)
+    Path(manifest['design']['path']).write_text('{}')
+    with pytest.raises(ValueError,match='Changed reference'):
+        module.reference(manifest['design'])
+
+
+def test_guarded_candidate_and_extra_arm_rejected(tmp_path):
+    manifest,design,protocol,_,_ = fixture(tmp_path)
+    changed = copy.deepcopy(protocol)
+    changed['dry_run_only'] = True
+    with pytest.raises(ValueError,match='guarded'):
+        module.validate_prospective_bindings(manifest,design,changed)
+    changed = copy.deepcopy(protocol)
+    changed['runs'][0]['strategy'] = 'full'
+    with pytest.raises(ValueError,match='adaptive cases only'):
+        module.validate_prospective_bindings(manifest,design,changed)
+
+
+def test_preserved_v8_artifacts_loader_and_bounds_regression(tmp_path, monkeypatch):
+    """Test-only receipt hydration in tmp_path; never a new prospective result."""
+    original = Path(__file__).parents[1]/'artifacts/coverup-matched-v8-canonical/comparison-manifest.json'
+    if not original.is_file():
+        pytest.skip('Optional preserved V8/native artifacts unavailable')
+    from adaptive_testgen.evaluation.paired_bounds import evaluate_bounds
+    old = module.read(original)
+    original_hash = module.file_hash(original)
+    native_path = Path(old['native_protocol']['path'])
+    native_hash = module.file_hash(native_path)
+    cells = old['cells']
+    adaptive_protocol = module.reference(old['adaptive_protocol'])
+    runs = [c for c in adaptive_protocol['runs'] if c['strategy'] == 'adaptive']
+    measured = {c['adaptive_run_id']:module.reference(c['adaptive_result']) for c in cells}
+    modules = {}
+    for cell in cells:
+        modules[cell['module_id']] = {k:cell[k] for k in ('module_id','project_root','target_file')}
+        modules[cell['module_id']]['universe_sha256'] = module.legacy.coverage_universe_hash(measured[cell['adaptive_run_id']])
+    design = {'schema_version':1, 'scope':'development', 'mode':'development_known_native_baseline',
+              'repeat_ids':list(range(5)), 'modules':list(modules.values()),
+              'pairs':[{k:c[k] for k in ('module_id','repeat','adaptive_run_id','native_run_id')} for c in cells],
+              'historical_adaptive_empty_run_ids':['43176bc2c85116a3320c1f6b']}
+    manifest = copy.deepcopy(old)
+    manifest['design'] = save(tmp_path/'regression-design.json',design)
+    protocol = {'dry_run_only':False, 'runtime_commit':old['adaptive_runtime']['commit'], 'runs':runs,
+                'design':manifest['design'], 'comparison_policy':old['comparison_policy'],
+                'native_protocol':old['native_protocol']}
+    manifest['adaptive_protocol'] = save(tmp_path/'regression-protocol.json',protocol)
+    launch = {'runtime':old['adaptive_runtime'], 'manifest':manifest['adaptive_protocol']['path'],
+              'manifest_sha256':manifest['adaptive_protocol']['sha256'], 'ledger':old['canonical_ledger'],
+              'ordered_run_ids':[module.digest(config_dict(RunConfig(**c)))[:24] for c in runs],
+              'scope':'synthetic unit-test attestation, not an actual launch'}
+    manifest['adaptive_launch_receipt'] = save(tmp_path/'regression-launch.json',launch)
+    gate = module.reference(old['adaptive_branch_gate'])
+    gate['provenance'][str(Path(manifest['adaptive_protocol']['path']).resolve())] = manifest['adaptive_protocol']['sha256']
+    manifest['adaptive_branch_gate'] = save(tmp_path/'regression-gate.json',gate)
+    loaded_design, loaded_cells, adaptive, native, branch, hashes = module.load_inputs(manifest)
+    result = evaluate_bounds(loaded_design, loaded_cells, adaptive, native, branch)
+    assert len(result['pairs']) == 30 and result['evidence_status'] == 'complete'
+    assert sum(r['native_classification'] == 'algorithmic_invalid_skip' for r in result['classifications']) == 3
+    assert result['bounds']['line']['difference_pp'][0] == pytest.approx(8.092, abs=.001)
+    assert result['bounds']['branch']['difference_pp'][0] == pytest.approx(5.329, abs=.001)
+    module.verify_hashes(hashes)
+    assert module.file_hash(original) == original_hash and module.file_hash(native_path) == native_hash
+    # Real measured coordinates cannot be silently replaced by a different preflight universe.
+    changed = copy.deepcopy(design)
+    changed['modules'][0]['universe_sha256'] = '0'*64
+    with pytest.raises(ValueError,match='universe'):
+        evaluate_bounds(changed,loaded_cells,adaptive,native,branch)

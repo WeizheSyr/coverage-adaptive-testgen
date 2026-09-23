@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "scope": "development",
+  "mode": "development_known_native_baseline",
+  "repeat_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "modules": [
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper::pysnooper/utils.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
+      "target_file": "pysnooper/utils.py",
+      "universe_sha256": "60bf4d20ea0fe6f3cfe32d5934c520b9fbb1dae6670273545fd04d41d15f276c",
+      "canonical_environment_fingerprint": "8cfff1a24cf752a2526e29ff38d1bccc8f5b54039551476c7cd161662c931872",
+      "source_sha256": "da054266ab14393c2c7864de4373d3b81dab3d6c257d78da12f78e07978e05bc"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib::ansible/utils/jsonrpc.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
+      "target_file": "ansible/utils/jsonrpc.py",
+      "universe_sha256": "368d6b55bf58b9d535f14c17f8882ead18f75cea83a786c6996f3d4a6c3bfeb4",
+      "canonical_environment_fingerprint": "23358c4177d4a72e61c35c2cf0281cadccd4c410d61778b3a21b929e34195dfa",
+      "source_sha256": "bf748878505faadc7de582350a9aac1b3235f535a74cf6448f390783b06b5048"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src::blib2to3/pgen2/parse.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
+      "target_file": "blib2to3/pgen2/parse.py",
+      "universe_sha256": "32a53b0a0f2f1961b9cb0860e44d6c197d8cd10d9b6f5538eed5f98fcb38080c",
+      "canonical_environment_fingerprint": "44e0311984d9462e3775e740621d9f8f0d35b4180b1032f3c219644236609cc8",
+      "source_sha256": "b1869a7c9c633c8d50b66cd0f266b913e69470a6aeeb6c4a3511f69718d71602"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming::codetiming/_timers.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
+      "target_file": "codetiming/_timers.py",
+      "universe_sha256": "d30d8b1b8d5e392306f27e9541d4e1d40201ef1a5480cf41477e0efd5d6816dc",
+      "canonical_environment_fingerprint": "b33d3f8a0e126433992460e6b8cd02750a9d59889dc683456529c346b351f494",
+      "source_sha256": "dddcb722feb108ef1285ec4b3e4c569780db5c5e79d292ea7983700bf5f7bbac"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils::flutils/packages.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
+      "target_file": "flutils/packages.py",
+      "universe_sha256": "670fb50617cb987d64a4fb69ba8d95daa52c4ceb0ab0274c43b1412780113958",
+      "canonical_environment_fingerprint": "b9caf8a3d3cddc63c7e73b40a4f06ce22888bf112ee968a710e5ea7647a314da",
+      "source_sha256": "e3046541d9785f5e7dcc794d70fad16f8b454094b9fabc30802cbf768a72b236"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils::string_utils/validation.py",
+      "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
+      "target_file": "string_utils/validation.py",
+      "universe_sha256": "935c278692c90f5ee93ddd6eb172838eb6e58ca195e53280e19bba84df661fc9",
+      "canonical_environment_fingerprint": "025b4e8332e8a5476c788de7b285dbeaf4b9d9af6008e249327dc9ffef91bb65",
+      "source_sha256": "d625c7caffd81143c0c4fd866ee604b519f646d365993835b6bb24203df368bc"
+    }
+  ],
+  "pairs": [
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper::pysnooper/utils.py",
+      "repeat": 3,
+      "adaptive_run_id": "c1e3ebe0bfa729359df4be6b",
+      "native_run_id": "coverup-fc3ae464a016f144ccc14e92"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib::ansible/utils/jsonrpc.py",
+      "repeat": 2,
+      "adaptive_run_id": "c6701b4253caddc6f0c1c6e7",
+      "native_run_id": "coverup-935966ec3177d27ec25711ac"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming::codetiming/_timers.py",
+      "repeat": 0,
+      "adaptive_run_id": "1bbf9b7c4f302a0ca9810c75",
+      "native_run_id": "coverup-ad639230c78d27f944961ce8"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src::blib2to3/pgen2/parse.py",
+      "repeat": 1,
+      "adaptive_run_id": "1d7725e562f545827ab6ef0b",
+      "native_run_id": "coverup-124ebb08a4a1e7b3d3595bb1"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming::codetiming/_timers.py",
+      "repeat": 1,
+      "adaptive_run_id": "899985d54d6a01084e613405",
+      "native_run_id": "coverup-27ea60fee760fd6b10474510"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src::blib2to3/pgen2/parse.py",
+      "repeat": 0,
+      "adaptive_run_id": "1f822747a019a67eab181dff",
+      "native_run_id": "coverup-221d82e7bbbc64d36ed980df"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper::pysnooper/utils.py",
+      "repeat": 1,
+      "adaptive_run_id": "a07068dea329bc3d47fcb7a3",
+      "native_run_id": "coverup-7282a5b3b9e3a2c1a5fbda80"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils::string_utils/validation.py",
+      "repeat": 3,
+      "adaptive_run_id": "619aff667e14b17853ca7e28",
+      "native_run_id": "coverup-7fdd3346d11b916662252838"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper::pysnooper/utils.py",
+      "repeat": 2,
+      "adaptive_run_id": "76af811a9dab234cc0d1a69d",
+      "native_run_id": "coverup-064e200f13ce707171b18575"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming::codetiming/_timers.py",
+      "repeat": 2,
+      "adaptive_run_id": "3e5a4258ba7653e0ce96d3ca",
+      "native_run_id": "coverup-2c2c86e0a6e25e736c94b134"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils::flutils/packages.py",
+      "repeat": 1,
+      "adaptive_run_id": "e56e126c451dd15a6301c1b3",
+      "native_run_id": "coverup-41c75c0702476fe0bbf6bba8"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils::flutils/packages.py",
+      "repeat": 0,
+      "adaptive_run_id": "103773904b30050e2e4116c1",
+      "native_run_id": "coverup-a0e9b9f4001df27f50dfeaf1"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib::ansible/utils/jsonrpc.py",
+      "repeat": 0,
+      "adaptive_run_id": "38b89595a91c647ef44a14c1",
+      "native_run_id": "coverup-bde496f5b1e393c1d31f4ef2"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils::string_utils/validation.py",
+      "repeat": 1,
+      "adaptive_run_id": "d5f89f1808135f6c5171a217",
+      "native_run_id": "coverup-2255f3694c964b18f455836f"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils::string_utils/validation.py",
+      "repeat": 4,
+      "adaptive_run_id": "41004a74f91c5ab56567047d",
+      "native_run_id": "coverup-ab7167de153a26204dac8c4d"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils::flutils/packages.py",
+      "repeat": 3,
+      "adaptive_run_id": "a822dea934597e576d2fae62",
+      "native_run_id": "coverup-a0d93d909300a0343fac063a"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils::string_utils/validation.py",
+      "repeat": 0,
+      "adaptive_run_id": "199d474c53e028e5d7a320e7",
+      "native_run_id": "coverup-aee7fc59ff67e2fd394388ff"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming::codetiming/_timers.py",
+      "repeat": 3,
+      "adaptive_run_id": "0c793378759b5d3fd98cae88",
+      "native_run_id": "coverup-000ca05b877765d1d23e3d23"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src::blib2to3/pgen2/parse.py",
+      "repeat": 4,
+      "adaptive_run_id": "3a5b498761b4002130466ca5",
+      "native_run_id": "coverup-64f4f728149fac7424122bc4"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib::ansible/utils/jsonrpc.py",
+      "repeat": 4,
+      "adaptive_run_id": "ac6a28a32d8c32d453475e24",
+      "native_run_id": "coverup-1916c51eaf74b669b54ee8fa"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src::blib2to3/pgen2/parse.py",
+      "repeat": 2,
+      "adaptive_run_id": "cd75c15b29adb39cad04c788",
+      "native_run_id": "coverup-c020e09a42be751ca7f8b022"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils::string_utils/validation.py",
+      "repeat": 2,
+      "adaptive_run_id": "82f1ed5e87c0fd04d0c5b20f",
+      "native_run_id": "coverup-8b7c5e1b95b365f1386d00bb"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src::blib2to3/pgen2/parse.py",
+      "repeat": 3,
+      "adaptive_run_id": "7f58ab940ae4a0b491717106",
+      "native_run_id": "coverup-8393012d1b604e03a9e49065"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib::ansible/utils/jsonrpc.py",
+      "repeat": 3,
+      "adaptive_run_id": "954f1fa781cafb446bfb9442",
+      "native_run_id": "coverup-5c4bb781e3a7f2df83a01e8a"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils::flutils/packages.py",
+      "repeat": 4,
+      "adaptive_run_id": "bebea13e3f072f518f0fbd61",
+      "native_run_id": "coverup-695939a0033f2f1a1970c812"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib::ansible/utils/jsonrpc.py",
+      "repeat": 1,
+      "adaptive_run_id": "7f2d359f6b63270ad9042528",
+      "native_run_id": "coverup-18cfef7107d91466429dcffa"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper::pysnooper/utils.py",
+      "repeat": 4,
+      "adaptive_run_id": "5376c51eed04e4e8222e8309",
+      "native_run_id": "coverup-b49d439b0d7c321ff55c1f5b"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils::flutils/packages.py",
+      "repeat": 2,
+      "adaptive_run_id": "5d8348b56655c5e8b714d4fa",
+      "native_run_id": "coverup-2cd5b891114e7f6e19db5b25"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper::pysnooper/utils.py",
+      "repeat": 0,
+      "adaptive_run_id": "50623ca39e683ee6a27418f2",
+      "native_run_id": "coverup-445462a40539c925e12da4ba"
+    },
+    {
+      "module_id": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming::codetiming/_timers.py",
+      "repeat": 4,
+      "adaptive_run_id": "8b1c10bbcf891daa49afa0ee",
+      "native_run_id": "coverup-756802aaf472af38cbeb6f19"
+    }
+  ],
+  "ordering": "ascending SHA256 UTF-8(v9:<module_id>:<repeat>), fixed before new candidate outcomes",
+  "original_v8_protocol": {
+    "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/module-elimination-dev-v8.json",
+    "sha256": "e4e4675e6aae1403afeb46f6a6e796fa52827e3dbb1d61cbf94cdd3c7bb58642"
+  },
+  "baseline_comparison_manifest": {
+    "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/coverup-matched-v8-canonical/comparison-manifest.json",
+    "sha256": "c75d794e872f875cec091f3386fc04ec64a991f945d0b7a54220c233dc727223"
+  },
+  "previous_adaptive_run_ids": {
+    "c1e3ebe0bfa729359df4be6b": "e53307b1c2622905b728aeca",
+    "c6701b4253caddc6f0c1c6e7": "20aeb42dfdb016e0aec1c529",
+    "1bbf9b7c4f302a0ca9810c75": "47f3a4bb0add766503933c68",
+    "1d7725e562f545827ab6ef0b": "d7cdba09c2b434070ddf57ab",
+    "899985d54d6a01084e613405": "56f49a6402401925cf650e97",
+    "1f822747a019a67eab181dff": "43fbb33cb5f8719bda85e1c9",
+    "a07068dea329bc3d47fcb7a3": "d034d72e01373678c052d24e",
+    "619aff667e14b17853ca7e28": "c4579bd295cf0b178613ddd3",
+    "76af811a9dab234cc0d1a69d": "83a024706556c6949da29c95",
+    "3e5a4258ba7653e0ce96d3ca": "2905c674ccf975e473e17389",
+    "e56e126c451dd15a6301c1b3": "8c48535b716bf61db4229192",
+    "103773904b30050e2e4116c1": "fee3f2f4627cd1dcd32a038b",
+    "38b89595a91c647ef44a14c1": "d27e79ed0801f2fe26e04762",
+    "d5f89f1808135f6c5171a217": "7bb46d70954ed3b05914c22b",
+    "41004a74f91c5ab56567047d": "6eac3f422d340d34183c1321",
+    "a822dea934597e576d2fae62": "0bbfbd1c1453c4555d2b8a8b",
+    "199d474c53e028e5d7a320e7": "43176bc2c85116a3320c1f6b",
+    "0c793378759b5d3fd98cae88": "b49bc1840f1e52ddcd4419ef",
+    "3a5b498761b4002130466ca5": "3e909c52cd3e5f299256bc42",
+    "ac6a28a32d8c32d453475e24": "44deeb65c806c70223756f19",
+    "cd75c15b29adb39cad04c788": "6eba0ec9b4ebd7ecfba903d8",
+    "82f1ed5e87c0fd04d0c5b20f": "89ee4057175d0a7c2905659e",
+    "7f58ab940ae4a0b491717106": "77c0e70207ccd0358431d100",
+    "954f1fa781cafb446bfb9442": "1e2b4b5050070c87d0bcb59f",
+    "bebea13e3f072f518f0fbd61": "d6a4e0fa8b84a3518be3dc45",
+    "7f2d359f6b63270ad9042528": "7c3a20c2ec1229a535b78e53",
+    "5376c51eed04e4e8222e8309": "24525b8d27952a4c22ec7a8d",
+    "5d8348b56655c5e8b714d4fa": "762b6a7e34704ec565af4b3a",
+    "50623ca39e683ee6a27418f2": "4dab68c8db1fdb9fe7218d7f",
+    "8b1c10bbcf891daa49afa0ee": "49212909ad305602ac79dce4"
+  }
+}

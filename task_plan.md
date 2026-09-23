@@ -1,3 +1,18 @@
+# Current: V9 prospective candidate verification
+
+- [x] User priority: exceed native CoverUp coverage; legacy remains deletion/efficiency reference.
+- [x] Paired conservative bounds core and manifest loader implemented; independent review in progress.
+- [x] Thirty adaptive candidate IDs frozen in guarded V9 design; reuse all thirty known native endpoints, development only.
+- [ ] General adaptive-only branch gate and independent tests.
+- [ ] Fresh candidate preflight, launch evidence and analysis freeze.
+- [ ] Full offline verification and single FIFO4 candidate launch on canonical USD200 ledger.
+- [ ] Analyze all candidate outcomes, then untouched validation and formal protocol freeze.
+
+No V9 API launched. Preserve all historical outcomes and original strict decisions.
+Root owns launcher/analysis orchestration; benchmark agent branch gate; code agent
+paired manifest integration review; paper agent offline preflight. New analysis
+cannot use fabricated Full/legacy cases to satisfy the historical four-arm gate.
+
 # Current: audited CoverUp evidence, prospective contract and candidate next
 
 Native30 complete and independentlyaudited; originalstrictgateunresolvedfrom3

@@ -195,3 +195,9 @@ Future native-coverage comparison contract selected for implementation is
 endpoints valid, conservatively bounded typed native algorithmic invalids; source/
 environment/infrastructure defects still block. Requires new tested prospective
 freeze; never reinterpret the historical V8 complete-validity gate as passed.
+
+V9 candidate is adaptive-only against the known complete native30 baseline; its
+prospective contract, matrix, new branch gate and launcher are separate from old
+four-arm gates. Use scripts/run-paired-adaptive.py with a verified analysis freeze
+and same canonical ledger. Do not fabricate Full/legacy rows or rewrite historical
+native pair references. See memory/2026-09-23_v9_preparation.md for launch status.

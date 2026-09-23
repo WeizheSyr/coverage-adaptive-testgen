@@ -1,0 +1,40 @@
+# V9 prospective candidate and CoverUp comparison preparation
+
+User objective remains coverage superiority over native CoverUp; coverage superiority
+against legacy is not required. Legacy remains an original-code/branch reduction
+and efficiency comparator. Keep >=10% original branch exposure reduction.
+
+New opt-in candidate a2c8060 already passed 559 tests/3 optional historical skips.
+V9 fixes the six existing development modules and five repeats, changing only
+format_repair_policy=compact_on_truncation. Thirty NEW adaptive IDs; all thirty
+historical native endpoints reused explicitly as known development data. No
+fresh-confirmation claim. Generation IDs, caps and source/environment identities
+are fixed in configs/module-elimination-dev-v9{-design,}.json.
+
+New pure paired_bounds.py and scripts/compare-paired-coverage.py implement the
+prospective conservative validity contract. Both coverage lower bounds must be
+strictly positive, all adaptive endpoints valid; only structured native skips
+with complete evidence currently qualify for [0,1]. Infrastructure/missing data
+remain unresolved. Old V8/native all-valid gate remains unresolved unchanged.
+
+New scripts/evaluate-adaptive-branch-gates.py evaluates the actual adaptive-only
+sample without fabricating Full/legacy runs. It checks raw request attribution,
+original branch coordinates, source+anchor union and full target retention, with
+zero-opportunity modules contributing zero to the fixed module mean.
+
+New scripts/run-paired-adaptive.py verifies a clean generation runtime, fresh
+source/environment fingerprints, prospective evidence hashes, canonical existing
+ledger/signature/prices/headroom, no prior candidate usage, and holds a launch lock
+through one FIFO4 subprocess. It writes full manifest/runtime/order/ledger receipt
+before any request. --check-only is offline. The separately frozen watcher is
+artifacts/module-elimination-v9-launch/analyze_when_done.py.
+
+Root preflight root-final passed six original-source canonical cells (24 empty/import
+executions), six initial payloads and unchanged environments, source and budget.
+A pair metadata schema normalization was then made; root-final-v2 reruns the same
+preflight on the exact final draft. Child blocked Bubblewrap and initial API-name
+typo logs are retained; neither called the model.
+
+Status: no V9 API yet; final analysis review, full clean-worktree checks and analysis
+freeze remain before launch. All old outputs/paper data preserved. Fresh validation
+and formal protocol not sealed. Use the same USD200 ledger; no campaign migration.

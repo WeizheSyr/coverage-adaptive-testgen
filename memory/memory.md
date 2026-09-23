@@ -1,3 +1,12 @@
+# V9 candidate comparison tooling prepared; no new API yet
+
+Read memory/2026-09-23_v9_preparation.md. Thirty new adaptive-only runs are guarded;
+only opt-in compact truncation repair changes generation. All thirty known native
+endpoints will be reused as development evidence. New paired-bounds, adaptive-only
+branch gate and strict canonical-ledger launcher are being reviewed/verified.
+Root initial six-cell/six-payload preflight passed; final draft normalization
+preflight pending. Historical V8/native strict decision remains unresolved.
+
 # Matched CoverUp comparison audited; candidate repair fully verified
 
 Native30 generation/replay completed, source/identities/1030pairedAPIrecords and
