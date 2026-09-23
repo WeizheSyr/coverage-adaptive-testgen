@@ -60,3 +60,25 @@ async def test_received_response_reused_after_crash_window(tmp_path, monkeypatch
         second = await restored.generate(messages, run_id="same-logical-run")
     assert first.text == second.text == "OK"
     assert len(calls) == ledger.snapshot()["totals"]["calls"] == 1
+
+
+@pytest.mark.asyncio
+async def test_terminal_rejection_is_not_resent_on_resume(tmp_path, monkeypatch):
+    from adaptive_testgen.generation.models import ProviderFailure
+
+    monkeypatch.setenv("OPENAI_API_KEY", "fake-offline-test")
+    calls = []
+
+    def reject(request):
+        calls.append(request)
+        return httpx.Response(400, json={"error": {"code": "invalid_prompt"}})
+
+    ledger = BudgetLedger(tmp_path / "budget.json", 1)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(reject)) as client:
+        model = OpenAIResponsesModel(ledger, tmp_path / "calls", client=client)
+        for _ in range(2):
+            with pytest.raises(ProviderFailure) as caught:
+                await model.generate([{"role": "user", "content": "test"}], run_id="rejected")
+            assert caught.value.code == "invalid_prompt"
+    assert len(calls) == 1
+    assert ledger.snapshot()["totals"]["unknown_calls"] == 1

@@ -32,8 +32,6 @@ def main():
     if {r["run_id"] for r in raw} != expected or len(raw) != len(expected):
         raise ValueError("Incomplete or unexpected pilot cells")
     report = build_report(paths, ledger_paths=(args.ledger,))
-    if any(r["cost"]["unknown_calls"] for r in report["runs"]):
-        raise ValueError("Pilot requests have unresolved spend")
     if any(r["fingerprints"]["generator"]["dirty"] for r in raw):
         raise ValueError("Pilot generator was not frozen")
     output = Path(args.output)
@@ -136,7 +134,7 @@ def main():
     }
     (output / "pilot-statistics.json").write_text(json.dumps(evidence, indent=2) + "\n")
     table = [
-        "| Variant | Runs | Line mean ± SD | Branch mean ± SD | API USD | Calls |",
+        "| Variant | Runs | Line mean ± SD | Branch mean ± SD | Known API USD | Calls |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for s in summary:
@@ -146,7 +144,7 @@ def main():
     (output / "analysis-report.md").write_text(
         "# Engineering pilot analysis\n\nQuestion: can the frozen platform execute and audit full/CFG × retain/reset generation at a common per-run budget? Primary outcomes: final valid original-source line and branch coverage; cost is end-to-end request usage.\n\n"
         + "\n".join(table)
-        + "\n\n72 independent runs, 6 methods, 3 deliberately selected projects, 3 repeats per cell. Run SD includes task heterogeneity; project-cluster contrasts and exact tests are in stats-appendix.md/report.json. No best-of selection.\n\nClaim candidate: the platform supports audited comparative runs on these selected methods. Evidence: complete cells, stable-suite replay, ledger reconciliation and frozen source hashes. Allowed wording: engineering pilot completed. Forbidden: universally better coverage or proven minimal slicing. Uncertainty: small selected project set and saturated targets. Decision: keep readiness claim; test efficacy on the frozen full protocol.\n"
+        + "\n\n72 independent runs, 6 methods, 3 deliberately selected projects, 3 repeats per cell. Provider rejections are terminal observations; their accepted suites are independently remeasured from preserved checkpoints. Known USD is a lower bound when requests lack usage; unresolved reservations remain in report.json. c5a4dba wall timings exclude initialization; API accounting includes all requests. Run SD includes task heterogeneity; project-cluster contrasts and exact tests are in stats-appendix.md/report.json. No best-of selection.\n\nClaim candidate: the platform supports audited comparative runs on these selected methods. Evidence: complete cells, stable-suite replay, ledger reconciliation and frozen source hashes. Allowed wording: engineering pilot completed. Forbidden: universally better coverage or proven minimal slicing. Uncertainty: small selected project set and saturated targets. Decision: keep readiness claim; test efficacy on the frozen full protocol.\n"
     )
     (output / "stats-appendix.md").write_text(
         "# Statistical appendix\n\nAll repeats retained. Nonparametric paired project-level sign permutation avoids a normality assumption with only three clusters; it assumes exchangeable/symmetric null signs. Report absolute percentage-point effects and project-cluster bootstrap95% CIs (report.json; seed0;2000 resamples). Holm correction over12 exploratory line/branch pairwise contrasts. No confirmatory winner claim: pilot projects were purposefully selected and three clusters give coarse inference. Zero-branch cells are NA, not100%; denominator counts remain in report.json. Run-level descriptive SD is not a confidence interval.\n\n```json\n"

@@ -19,7 +19,7 @@ from adaptive_testgen.context import LLMLingua2Compressor, LLMLingua2Config, bui
 from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
 from adaptive_testgen.context.dependencies import StaticDependencyProvider
 from adaptive_testgen.execution import Runner
-from adaptive_testgen.generation.models import Model, ReplayModel
+from adaptive_testgen.generation.models import Model, ProviderFailure, ReplayModel
 from adaptive_testgen.runtime.budget import BudgetExhausted
 from adaptive_testgen.runtime.storage import RunStore, atomic_json
 from adaptive_testgen.schema import Coverage, ExecutionResult, Target, stable_hash
@@ -448,6 +448,19 @@ class GenerationRun:
                     except BudgetExhausted:
                         stop = "budget"
                         break
+                    except ProviderFailure as error:
+                        stop = (
+                            "prompt_rejected"
+                            if error.code == "invalid_prompt"
+                            else "provider_error"
+                        )
+                        state["provider_failure"] = {
+                            "http_status": error.status,
+                            "request_id": error.request_id,
+                            "code": error.code,
+                        }
+                        self.save(store, state)
+                        break
                     state["pending"] = {
                         "text": reply.text,
                         "tool_calls": reply.tool_calls,
@@ -499,9 +512,12 @@ class GenerationRun:
                     feedback = f"Formatting failure: {error}. Return complete pytest Python code."
                 else:
                     state["format_errors"] = 0
-                    name = f"test_generated_{round_id:04d}.py"
-                    if name in state["suite"]:
-                        raise ValueError("Generated filename collides with initial suite")
+                    file_index = round_id
+                    name = f"test_generated_{file_index:04d}.py"
+                    while name in state["suite"]:
+                        file_index += 1
+                        name = f"test_generated_{file_index:04d}.py"
+                    candidate["filename"] = name
                     proposed = {**state["suite"], name: code}
                     candidate["code"] = code
                     candidate["assertion_count"] = sum(
@@ -586,6 +602,7 @@ class GenerationRun:
                 "config": asdict(self.config),
                 "fingerprints": fingerprints,
                 "stop_reason": stop,
+                "provider_failure": state.get("provider_failure"),
                 "valid": final_ok,
                 "coverage": final_coverage.to_dict(),
                 "initial_coverage": state["initial_coverage"],

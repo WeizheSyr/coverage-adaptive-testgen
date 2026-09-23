@@ -15,6 +15,20 @@ from adaptive_testgen.runtime.storage import atomic_json
 from adaptive_testgen.schema import ModelReply, Usage, stable_hash
 
 
+class ProviderFailure(RuntimeError):
+    """Audited provider failure; credentials and provider prose stay out of task errors."""
+
+    def __init__(self, status: int, request_id: str, code: str | None = None):
+        self.status, self.request_id, self.code = status, request_id, code
+        super().__init__(f"OpenAI HTTP {status}; request {request_id}")
+
+
+def provider_failure(record: dict[str, Any]) -> ProviderFailure:
+    error = record.get("provider_error", {}).get("error", {})
+    code = error.get("code") if isinstance(error, dict) else None
+    return ProviderFailure(record["http_status"], record["request_id"], code)
+
+
 def decode_usage(raw: dict[str, Any]) -> Usage:
     usage = raw.get("usage")
     if not isinstance(usage, dict):
@@ -141,6 +155,14 @@ class OpenAIResponsesModel:
         # This does not retry unknown requests for free or claim exactly-once network delivery.
         for file in sorted(self.audit_dir.glob("*.json")):
             saved = json.loads(file.read_text())
+            if saved.get("operation_id") == operation_id and saved.get("http_status") in (
+                400,
+                401,
+                403,
+                404,
+                422,
+            ):
+                raise provider_failure(saved)
             if saved.get("operation_id") == operation_id and "response" in saved:
                 try:
                     recovered_usage = decode_usage(saved["response"])
@@ -220,9 +242,7 @@ class OpenAIResponsesModel:
                         ):
                             await asyncio.sleep(min(2**attempt, 8))
                             continue
-                        raise RuntimeError(
-                            f"OpenAI HTTP {response.status_code}; request {request_id}"
-                        )
+                        raise provider_failure(record)
                     raw = response.json()
                     record.update(status="received_usage_unverified", response=raw)
                     atomic_json(log, record)

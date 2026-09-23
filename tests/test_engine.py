@@ -122,3 +122,21 @@ async def test_initialization_consumes_wall_budget(subject, tmp_path, monkeypatc
     assert result["initialization_seconds"] >= 0.03
     assert result["wall_seconds"] >= result["initialization_seconds"]
     assert model.index == 0
+
+
+@pytest.mark.asyncio
+async def test_provider_rejection_preserves_verified_partial_suite(subject, tmp_path):
+    from adaptive_testgen.generation.models import ProviderFailure
+
+    class RejectAfterGain(ReplayModel):
+        async def generate(self, messages, **kwargs):
+            if self.index:
+                raise ProviderFailure(400, "offline-request", "invalid_prompt")
+            return await super().generate(messages, **kwargs)
+
+    config = RunConfig(str(subject), "subject.py", "classify", python=sys.executable)
+    result = await GenerationRun(config, RejectAfterGain([POSITIVE]), tmp_path / "rejection").run()
+    assert result["stop_reason"] == "prompt_rejected"
+    assert result["valid"] and result["accepted_count"] == 1
+    assert result["coverage"]["covered"]
+    assert result["provider_failure"]["request_id"] == "offline-request"
