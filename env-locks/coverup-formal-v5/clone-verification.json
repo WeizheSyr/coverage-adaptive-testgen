@@ -1,0 +1,25 @@
+{
+  "preserved_original_package_versions": 61,
+  "added_packages": {
+    "autopep8": "1.7.0",
+    "colorama": "0.4.6",
+    "jedi": "0.17.2",
+    "parso": "0.7.1",
+    "py-backwards-astunparse": "1.5.0.post3",
+    "pycodestyle": "2.15.0",
+    "six": "1.16.0",
+    "toml": "0.10.2",
+    "typed-ast": "1.5.5"
+  },
+  "native_import_preflight": "artifacts/formal-coverup-env-preflight-v5/results-clone.json",
+  "api_calls": 0,
+  "source_commit": "130238ebedff38c7671a4a7d47fbea942f13b527",
+  "pip_check": "passed",
+  "locks": {
+    "pip-linux-64.txt": "a04ebcbb06b5d768facea62838554377ce04e2abed4a4db271b825ff6d46a008",
+    "conda-linux-64.explicit": "dbf95baad1eb3e9682452f7b0afd5da9d71b01ec5aa25340cf7faefa176caded",
+    "environment.yml": "a1f0c332cf05e376fdfb433190aa06d16269a3c9934695fef4926abd820f0c8d",
+    "pip-freeze.raw.txt": "e3ae3fadb7a134856b82bfee8a84df7b9f9a766732a6ea6ca66fed4ab1085120",
+    "pip-check.txt": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+  }
+}

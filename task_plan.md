@@ -20,7 +20,8 @@ fixed,selects55vs20of142historicalcontextswith genuinepruning. Protocol60runs,
 concurrency1,hashedmethodorder declaredbeforepaidgeneration. Clean20bbfb6verified:
 243tests/7optionalskips;v4paid60runpilotcomplete artifacts/module-elimination-dev-v4.
 V4sourcegatepasses19.06%, inputgatefails[1.012663,1.026557], coveragepasses.
-V5commonstaticdependencybindingfixinprogress; auxiliaryopportunitiesofflinediagnosis.
+V5commonstaticdependencybindingfix frozen91845ac,280tests/7optionalskips;
+108initialcapacitycheckspass;60paidrunsactive(serial). No history/scopefilter changes.
 Heldoutgenerationnotlaunched;all3canonical/importpreflightspassed.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
@@ -72,3 +73,9 @@ Second development check199passed/4skipped; finalizer correctly rejected a concu
 - [x] Offlinecanonical remeasurement ofall36 withoutrewritinggenerationevents.
 - [x] Boundedoutput prerequisites +no-token-expansion gate +commonauxiliaryfixes.
 - [x] Freezev3 pilotbeforepaidgeneration; oldheldoutplan preservedunlaunched.
+
+
+V5 complete and independentlyverified: all development engineering gates pass.
+Heldout60launched unchanged91845ac, protocol1ea7f02 afterfresh6/12preflights.
+Remaining: heldoutcompleteanalysis; finalformaldispatcher/preflight/statistics
+verification; protocolfreeze; evidence/Vaultsyncandverifiedbranchpush.

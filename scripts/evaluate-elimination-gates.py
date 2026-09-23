@@ -65,7 +65,8 @@ def decision(lower: float, upper: float) -> str:
 
 def evaluate(planned: list[dict[str, Any]], results: list[dict[str, Any]],
              analysis: dict[str, Any], ledger: dict[str, Any], audit_dir: Path,
-             tolerance_pp: float = 5, source_threshold: float = .10) -> dict[str, Any]:
+             tolerance_pp: float = 5, source_threshold: float = .10,
+             rows_only: bool = False) -> dict[str, Any]:
     validate_matrix(planned, results)
     if tolerance_pp < 0 or not 0 <= source_threshold <= 1:
         raise ValueError('Invalid gate thresholds')
@@ -125,6 +126,8 @@ def evaluate(planned: list[dict[str, Any]], results: list[dict[str, Any]],
                      'valid': result['valid'], 'coverage': rates,
                      'coverage_denominators': denominators, 'coverage_status': statuses,
                      'coverage_universe_sha256': canonical})
+    if rows_only:
+        return {'runs': rows, 'unknown_requests': unknown}
     modules = []
     for key in sorted(universes, key=str):
         arms = {}

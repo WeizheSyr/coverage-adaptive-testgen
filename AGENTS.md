@@ -57,3 +57,10 @@ new source-elimination algorithm. Keep all arms on the same provider. Neither
 retained-reference filtering nor last-repair-only history is part of v5; offline
 audits found no useful removal or loss of earlier observed behavior. Freeze and
 verify new runtime before running configs/module-elimination-dev-v5.json.
+
+V5 frozen91845ac completed60 development runs; independent audit passes input,
+coverage tolerance and actual-source gates. See docs/module-elimination-v5-decision.md.
+Held-out validation now runs unchanged91845ac using the new heldout-v5 protocol
+(commit1ea7f02); never tune on it and still call it untouched confirmation. Keep
+the original three source-selected modules, all60cells and thresholds. Formal480
+proposal remains guarded pending final protocol/runtime/analysis freeze.

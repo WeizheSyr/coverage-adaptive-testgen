@@ -19,9 +19,17 @@ inputgatefailure. V4compact original-orderfragmentrendering frozen20bbfb6,
 243tests/7optionalskips,60paidrunscompleteconcurrency1 inartifacts/module-elimination-dev-v4.
 V4sourcegatepasses19.06%ownpostgain; primaryinputgatefailsbounds[1.012663,1.026557].
 Coveragepasses(+.256pp line,+.205pp branch); legacysecondaryfavorable.
-Read docs/module-elimination-v4-decision.md. V5staticwildcarddependencycorrectness
-fixinprogress; retaineddependency/historycompressiononlyofflineinvestigation.
-Heldoutgenerationnotstarted. V4samecanonicalcampaign;neverresumefrommainmutablecode.
+Read docs/module-elimination-v4-decision.md. V5commonstaticwildcard/assignment
+evidencefix frozen91845ac (280tests passed/7optional skips) and60paidrunscomplete
+in artifacts/module-elimination-dev-v5. Independent227request audit passes;
+primaryinputbounds[.857538,.867098], coverage-0.0501pp/-0.1073pp, source13.5039%
+context-weighted(14.8335%request-weighted);9/9shorterviewsdeleteoriginalheads.
+Strictbundle artifacts/reports/module-elimination-dev-v5-strict is reproducible. UsefrozenPYTHONPATHandmainabsolute
+campaign. All108initialpromptcapacitychecks passed; addedcontextcostiscommon
+auxiliaryevidence, notelimination. Retaineddependency/historypruningrejectedoffline.
+Heldout60generationlaunchedfrozen91845ac under protocol1ea7f02; samepreselected
+3modules/fourarms/5repeats/thresholds. See docs/module-elimination-heldout-v5-protocol.md
+and artifacts/heldout-v5-launch/receipt.json. Formal480draftnotlaunched. V4samecanonicalcampaign;neverresumefrommainmutablecode.
 Historical509module denominator verification below predates canonical-source-v2;
 do not assume it establishes the corrected universe for formal experiments.
 

@@ -148,3 +148,57 @@ actualv3/v4 oldnumbers/decisions reproducedinmemory, historicalreportsunchanged.
 V4Vault8notes synchronizedandbyteverified; strictbundle2figures+rebuildverified.
 Beforev5canonicalledger:972calls/945known/27unknown/0pending,knownUSD.392207535,
 unknownreservedUSD.041322125. V5protocol60runsdeclared; providerfixnotyetfrozen.
+
+V5runtime91845ac frozen artifacts/worktrees/elimination-dev-v5;280tests passed,
+7optional skips,Ruff/mypy42files;realcanonicalintegrationenabled, receipt
+artifacts/verification/elimination-dev-v5.json. Independentproviderreviewfixed
+5concretebinding/mutationcounterexamples; exactassignmentprovenanceisnotruntime
+value/soundnessproof. All108initialprompts(dev12+formal96)capacitypass,4armsidentical
+permodule; formalmax60917totalreservedtokens,devmax43447. validationlocalpayload
+7974->12605 duecommoncorrectnessfix,notcodeeliminationoverheadclaim. Evidence
+artifacts/prompt-capacity-v5 anddocs/prompt-capacity-v5.md. V5paid60matrixlaunched
+seriallyfromfrozen91845ac usingcanonicalmaincampaign;noheldout/formalAPI.
+
+Frozen91845ac optionalrealupstreamCoverUpintegration4tests passed7.57s(fakebroker,
+noAPI), receiptartifacts/verification/elimination-v5-coverup-integration.json.
+Reallocal-onlyLLMLingua2fixedrevisioncompressionsmoke46->28compressortokens;
+receiptartifacts/verification/elimination-v5-real-compression.json. Thesearenot
+formalproject-specificenvironmentproof oralgorithmperformanceevidence.
+
+Formaltools270b3f7 addsCoverUpcanonicalreplay+nativecandidateNAreport; firstintegrated
+checkfoundhistoricalremeasurecandidate_scopecompatibilityregression, fixed470e09b.
+Cleanfreezeformal-tools-v5-r2 passed306tests/3artifactoptionalskips, Ruff/mypy,
+canonical+realupstreamfakebroker integrationsenabled. ActualhistoricalCoverUp
+8file suite replayunder270b3f7 valid42/46targets(line90.476%,branch100%), separate
+artifacts/coverup-canonical-v1; original24APIcalls/USD.002191235 joinedunchanged,
+candidate/acceptedcountsNA, nativefilecount8. NoAPIforevaluation.
+Native8modulepreflightfirstrootattemptwronglyusedcanonicalworkerinoldSlipCover
+env andfailedbeforeimports; kept. Correctnativecommand7/8passes,pybackwards
+missingtyped_ast. NEWCondaadaptive-coverup-formal-v5 clonesoldenv, preservesall61
+versions,adds9verifiedtarget-scopedruntimepins,pipcheckpasses. All8nativeimports
+nowpass(+deferredjedi/parsoimports);4actualnativeintegrationtests pass7.10s.
+Locks env-locks/coverup-formal-v5; artifacts/formal-coverup-env-preflight-v5;
+historicalenvunchanged. WholeIDE/applicationreadinessnotclaimed. Formal480draft
+materialized; serialdispatcherreviewfixesinprogress, noformalAPI/methodlockyet.
+
+
+## V5 complete; unchanged method locked for held-out validation
+
+Runtime91845ac completed60/60,227requests/4unknown. Independently verified matrix,
+source/evaluator hashes,227exact joins,4reservation bounds and actualstatementdeletion.
+Primaryadaptive/full modulemacroinputbounds[0.8575382722,0.8670984885] robustpass;
+line-0.0500918pp,branch-0.1073232pp within engineering tolerance. Sourcegate13.5039%
+context-weighted,14.8335%request-weighted,2eligibleof3modules.9shortenedviews all
+havepositiveoriginalstatementdeletion;56/234headscontext-occurrence,92/348request.
+Secondarylegacy favorableaggregate withpermodulereversals; no uniformsuperiority.
+See docs/module-elimination-v5-decision.md, artifacts/module-elimination-v5-independent-audit/
+and strictV5bundle with2figures+byte-identicalrebuild.
+
+Freshheldout6canonical/import executions+12initialcapacitychecks pass. Protocol
+1ea7f02 freezes60cells(newheldout-v5config) and91845method beforepaidlaunch; serial
+run active in artifacts/module-elimination-heldout-v5. Nooutcome-dependenttuning
+or sample/thresholdreplacement. Receipt artifacts/heldout-v5-launch/receipt.json.
+Beforelaunch ledger1199calls/31unknown/0pending; knownUSD.497287205,
+unknownreserve.046953625. Heldout+formalmaximum fits8639calls/80.027147Mtokens/
+USD87.54424083underexistingceiling. Formal480remainsdraft,notpaidlaunched.
+Vault8notes synchronized using /tmp/utg-v5-dev-sync-gmf5cqej/install.py, byteverified.

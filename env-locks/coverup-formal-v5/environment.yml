@@ -1,0 +1,8 @@
+name: adaptive-coverup-formal-v5
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+# Exact builds and pip versions: sibling platform lock files.
+# Install pinned upstream CoverUp source separately using prepare-coverup.py.

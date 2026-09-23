@@ -89,3 +89,20 @@ canonical schema/denominator checks, invalid final replay, environment mismatch,
 report integration, overwrite refusal and concurrent artifact mutation. They do
 not replace an actual Bubblewrap replay; root executes that integration after
 freezing source. No generated tests or API requests are produced by these tools.
+
+## Executed integration evidence
+
+Root replayed the preserved historical eight-file codetiming suite under frozen
+`270b3f7`: canonical final coverage is 42/46 targets, line 90.47619%, branch 100%,
+and stable replay passes. `artifacts/coverup-canonical-v1/` keeps the derived
+result, independent ledger snapshot and pure report. The original run ID still
+joins its 24 historical requests and USD0.002191235 known cost; replay added no
+API calls. Candidate/accepted counts are NA and native file count is eight.
+The recorded common evaluator fingerprint came from all matching v4 codetiming
+results, checked for agreement before replay.
+
+The first whole-tool check caught a report-scope regression affecting historical
+engine remeasurement, corrected in `470e09b`. Its clean worktree then passed
+306 tests with three artifact-only skips, plus Ruff/mypy; canonical and native
+fake-broker integration were enabled. Frozen generation pilot `91845ac` is
+unaffected by these separate evaluation changes.
