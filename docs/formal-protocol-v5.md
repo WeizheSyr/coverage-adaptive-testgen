@@ -39,12 +39,12 @@ development iterations and then held fixed for the predetermined held-out set.
 The full development record, including earlier input-gate failures, remains
 available. Original-paper numbers informed trends only.
 
-Complete execution tooling: `acf2fa90878bddb636a3e93026ed831608aba281`, clean
-`artifacts/worktrees/formal-runtime-v5`. The generation/context/original-SUT
+Complete execution tooling: `4b6709721ebb2e0e664b85468dcd6aa9947fd286`, clean
+`artifacts/worktrees/formal-runtime-v5-r2`. The generation/context/original-SUT
 execution files are byte-identical to the selected method. Subsequent additions
 are the native canonical replay bridge, candidate-count reporting compatibility
 and formal dispatcher; explicit file-equivalence evidence accompanies the seal.
-341 tests pass with three artifact-only skips, plus Ruff/mypy and actual canonical
+353 tests pass with three artifact-only skips, plus Ruff/mypy and actual canonical
 and native sandbox integration. The new native environment passes its four
 integration tests again.
 
@@ -158,7 +158,7 @@ weighting is distinct from the development context-instance gate.
 
 ## Readiness and archival boundary
 
-Fresh preflight `artifacts/formal-preflight-v5-r2/preflight-index.json` passes
+Fresh preflight `artifacts/formal-preflight-v5-r3/preflight-index.json` passes
 32target/harness cells through56executions and maps all480run IDs to verified
 source/environment/runtime attestations. Fresh core capacity passes96/96, and all
 96payloads exactly match the previously checked v5 prompts; maximum initial

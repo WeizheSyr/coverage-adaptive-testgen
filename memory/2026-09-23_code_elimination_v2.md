@@ -202,3 +202,35 @@ Beforelaunch ledger1199calls/31unknown/0pending; knownUSD.497287205,
 unknownreserve.046953625. Heldout+formalmaximum fits8639calls/80.027147Mtokens/
 USD87.54424083underexistingceiling. Formal480remainsdraft,notpaidlaunched.
 Vault8notes synchronized using /tmp/utg-v5-dev-sync-gmf5cqej/install.py, byteverified.
+
+
+## Final formal tooling and environment readiness (held-out still running)
+
+Complete tooling freeze4b6709721ebb2e0e664b85468dcd6aa9947fd286 in
+artifacts/worktrees/formal-runtime-v5-r2 passes353tests/3artifact-only skips,
+Ruff/mypy and actualcanonical/native integration. Source method91845 unchanged;
+onlyevaluation/coverup_replay.py,report.py,runtime/formal.py differ.
+Readiness/methodproof artifacts/formal-readiness-v5-seal-audit/; final96capacity
+payloads exactlymatchpriorv5 in artifacts/formal-capacity-v5-final/.
+
+Fresh initialformalpreflight exposedsharedJedi0.17.2/Parso0.7.1 Python3.11
+parse_source failure. BothSUT/native cloned andonlyJedi0.19.2/Parso0.8.4 changed;
+7original-sourcefunctionalchecks+pipcheck passboth, noSUTpatch. Oldenvs/failure
+preserved. Trackedlocks env-locks/formal-v5-r2 and docs/formal-thonny-compatibility.md.
+Newmatrix configs/formal-candidate-v5-r2 changes45Thonnyengine/24nativeIDs,
+411otherssame; exact24/8samples+order unchanged. Final56executions/32cells mapall
+480IDs andpass with4b67097 in artifacts/formal-preflight-v5-r3/preflight-index.json.
+
+Dispatcher verifies runtime/config/source/env/preflight/protocolfilehashes,
+ledger-adjacentglobal lock andpersistent run/outputbinding; no duplicatecrossoutput
+launches. Sealerwritesimmutableledgersnapshot, requiresall60originalheldout
+completionIDs butno favorableoutcomerequirement, publisheslaunch.jsonlastafter
+validation. Derivedmatricesremain dry_run_only. Noformalpaidgeneration/seal yet.
+
+Heldoutbatch sessionactive; logs artifacts/heldout-v5-launch/batch.log.
+Automaticanalysiswatcher analyze_when_done.py waitsforbatch-status thenruns
+analyze-elimination-pilot.py +evaluate-elimination-gates.py onfrozen91845,
+freshoutput artifacts/reports/module-elimination-heldout-v5. Do notrunanother
+analysisintothesameoutput orresumepaidrunswithmainmutablecode.
+V5actualcodeexample docs/code-elimination-v5-worked-example.md preserves
+actual39→31heads vscontrolledlegacycounterfactual39→19atsamestate.

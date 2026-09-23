@@ -29,7 +29,12 @@ campaign. All108initialpromptcapacitychecks passed; addedcontextcostiscommon
 auxiliaryevidence, notelimination. Retaineddependency/historypruningrejectedoffline.
 Heldout60generationlaunchedfrozen91845ac under protocol1ea7f02; samepreselected
 3modules/fourarms/5repeats/thresholds. See docs/module-elimination-heldout-v5-protocol.md
-and artifacts/heldout-v5-launch/receipt.json. Formal480draftnotlaunched. V4samecanonicalcampaign;neverresumefrommainmutablecode.
+and artifacts/heldout-v5-launch/receipt.json. Automatic offlineanalysiswillfollow
+batchcompletion using91845frozenPYTHONPATH; watcherloganalysis-watch.log.
+Formal480draftnotlaunched. Finaltooling4b67097 passes353tests/3skips;
+finalpreflight-v5-r3 all56exec andformal-capacity-v5-final96payloads pass.
+CorrectedThonnycommon/nativeclones keeporiginalSUTunchanged; configs/formal-candidate-v5-r2.
+Sealingutilityverified butnotinvoked untilall60heldout results+decision. V4samecanonicalcampaign;neverresumefrommainmutablecode.
 Historical509module denominator verification below predates canonical-source-v2;
 do not assume it establishes the corrected universe for formal experiments.
 

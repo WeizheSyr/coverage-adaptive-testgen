@@ -35,3 +35,15 @@ The earlier failed native Thonny functional preflight, prior environments and or
 Before paid formal generation, bind the agreed method and completed held-out decision, final statistical protocol, actual clean formal-runtime commit/file inventory, exact matrix/order, canonical campaign and fresh budget headroom into an external freeze receipt. Validate the guard-aware dispatcher against that receipt; do not simply clear draft flags. Preserve structural-NA counts, project clustering, all failures and unknown reservations. No additional user approval requirement is introduced: these are technical finalization requirements within the existing autonomous authorization.
 
 A sealing utility review will be recorded separately when its implementation is settled. This audit establishes source/sample/matrix/evidence consistency; it does not certify an unseen sealer, establish statistical power, or infer successful formal outcomes.
+
+## Final runtime closure: 4b67097
+
+A separate immutable audit now targets clean formal runtime `4b6709721ebb2e0e664b85468dcd6aa9947fd286`; the earlier acf2 audit remains untouched. Evidence is `artifacts/formal-readiness-v5-seal-audit/{audit.py,results.json,runtime-verification.json}`.
+
+The refreshed `artifacts/formal-preflight-v5-r3/preflight-index.json` passes all 32 target/runner cells and links all 480 candidate IDs. Independent rechecking again verifies the exact sample/subset/order/IDs, current source files, every linked readiness attestation and underlying evidence hash. The loaded clean runtime provenance equals the fresh preflight runtime exactly.
+
+Git-object comparison from the original generation commit `91845ac` to `4b67097` still finds only the same three non-method files changed: canonical CoverUp replay, reporting and formal dispatch. All generation/source-selection/dependency/model-transport files remain byte-identical. The 96 previously audited capacity payloads therefore retain identical prompt-construction implementation; the additional machine record verifies that the capacity runtime differs only in non-method files.
+
+The external sealing utility was independently reviewed together with the dispatcher: 21 focused tests passed, including immutable ledger snapshots, hash-linked evidence checks and publication of `launch.json` only after validation. This readiness closure does not execute sealing or clear draft guards. No held-out comparative outcomes were inspected, and no formal generation or API calls were performed.
+
+The final runtime verification receipt is now available: `artifacts/verification/formal-runtime-v5-r2.json` records **353 passing tests, three optional skips, Ruff/mypy success**, including canonical and native CoverUp integration. `artifacts/formal-capacity-v5-final/results.json` directly rechecks all 96 initial requests under `4b67097`, with all 96 matching prior payloads. Their runtime exactly matches the fresh r3 preflight. `artifacts/formal-readiness-v5-seal-audit/final-verification-links.json` binds and independently checks these final receipt hashes and capacity provenance. No inference from an earlier runtime is needed for this final capacity check.

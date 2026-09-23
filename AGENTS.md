@@ -41,7 +41,7 @@ Use canonical-source-v2 original-source compilation for new measurements. Legacy
 denominator migration is explicit via scripts/remeasure-canonical.py and preserves
 all raw generation records; never relax strict finalization or overwrite results.
 
-Latest development runtime:20bbfb6 (v4), frozen under artifacts/worktrees/elimination-dev-v4;
+Historical development runtime:20bbfb6 (v4), frozen under artifacts/worktrees/elimination-dev-v4;
 243tests pass/7optional skips. Its60-run matrix uses concurrency1 and fixed hashed
 module/repeat/method order. V3 input gate failed even with favorable unknown-usage
 bounds; preserve this result. Use scripts/evaluate-elimination-gates.py with the
@@ -64,3 +64,11 @@ Held-out validation now runs unchanged91845ac using the new heldout-v5 protocol
 (commit1ea7f02); never tune on it and still call it untouched confirmation. Keep
 the original three source-selected modules, all60cells and thresholds. Formal480
 proposal remains guarded pending final protocol/runtime/analysis freeze.
+
+Final formal tooling candidate is4b67097 in artifacts/worktrees/formal-runtime-v5-r2
+(353tests/3optional skips). Generation method files remain91845ac byte-for-byte.
+Use configs/formal-candidate-v5-r2 for the corrected common Thonny environments;
+all56execution and96initialpayload checks pass. Olddrafts/environments stay
+preserved. Seal only with all60originalheldout IDs and exactmethod/protocol/
+analysis/evidence hashes; use scripts/seal-formal-protocol.py. Formal paid work
+is not launched by preparatory checks or by protocol sealing.
