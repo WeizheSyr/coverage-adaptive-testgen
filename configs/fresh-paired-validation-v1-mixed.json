@@ -86,21 +86,19 @@
     "policy": "asyncio_lock_fifo_tpm_acquisition_v1",
     "single_mixed_launcher": true
   },
-  "dry_run_only": true,
-  "launch_hold_reasons": [
-    "Current ablation all60 completion and method review pending"
-  ],
+  "dry_run_only": false,
+  "launch_hold_reasons": [],
   "adaptive_protocol": {
     "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/fresh-paired-validation-v1-adaptive.json",
-    "sha256": "72374055d4556a57d50cab8aed8088847bb9b17c3b3551b19ca2203779742412"
+    "sha256": "f75340add823bdc32195a522e1c92f9b4d166dbb1e7067db47cba923b825ce6e"
   },
   "native_protocol": {
     "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/fresh-paired-validation-v1-native.json",
-    "sha256": "1bbe21c6f0e919ce7f4192a3dea864a17c0ec4a7632a0df5769b4a620ed128ad"
+    "sha256": "30f44833be95d43c9f001e77b9def332f025b7c56056a766eb8bcc557e15b198"
   },
   "protocol_document": {
     "path": "/root/SANER-2027/coverage-adaptive-testgen/docs/fresh-paired-validation-v1-protocol.md",
-    "sha256": "a80311d056eb2e32b49b1b7be8512bf1d63af693fa4551e64403069b29686793"
+    "sha256": "1d928da9c3708f357604c1b8b9a842185d200538ff7a624d7d862da48828e9fa"
   },
   "output_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/fresh-paired-validation-v1"
 }

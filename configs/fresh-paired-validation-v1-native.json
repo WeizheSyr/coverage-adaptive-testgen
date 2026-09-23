@@ -2,7 +2,7 @@
   "schema_version": 1,
   "scope": "validation",
   "mode": "fresh_paired_validation",
-  "dry_run_only": true,
+  "dry_run_only": false,
   "runtime_commit": "ef76822c535d2afb9361602a2d670f13cc5260a1",
   "runtime_path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/worktrees/fresh-paired-validation-v1",
   "runtime": {
@@ -91,9 +91,7 @@
     "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/fresh-paired-validation-preflight/assembled-v1/result.json",
     "sha256": "47ccacdb8c0122c97c8d097c961a4436572c532aeae478f18dd166b569e43915"
   },
-  "launch_hold_reasons": [
-    "Current ablation all60 completion and method review pending"
-  ],
+  "launch_hold_reasons": [],
   "evaluation_plan": {
     "line_branch_lower_bound": "both strictly greater than0, fixed3module mean of all5repeats",
     "all_adaptive_valid": true,
