@@ -8,3 +8,4 @@
 - Known resolved setup issue: pip freeze included a Conda local build URL; scripts/lock-env.py normalizes version pins. Initial shell write used duplicated relative prefix and created no files; corrected before environment creation.
 - Next: verified commits, remaining runtime/engine crash tests, actual benchmark environments, variants/reporting/pilot and complete requirement audit.
 - Execution milestone: runner and 20 actual Bubblewrap tests verified; see 2026-09-23_execution.md. M1 full gate additionally requires pure aggregation.
+- Context implementation: full/CFG/dependency and prefetch/demand/hybrid static provider, 22 scoped tests verified. Optional real LLMLingua environment validation is in progress; see 2026-09-23_context.md.
