@@ -154,3 +154,35 @@ Do not relabel old validation or formal evidence. No tracked runtime edits/API b
 
 Operational verification at93/120: allthree process PIDs live, four active checkpoints
 updated within12seconds. No intermediate comparative outcomes inspected.
+
+# V8 corrected analysis complete; next work is shared reliability and CoverUp comparison
+
+Corrected offline analysis finish.py session62305 exit0; independent
+artifacts/v8-independent-audit/final-corrected-v1 passes raw/hash/120-ID/metric checks.
+Fresh report artifacts/reports/module-elimination-dev-v8-corrected; originalreport
+preserved. Exactly5contextstatus-onlycorrections,957sameAPIrecords (requestpaths
+normalizedrelative->absolute), sameledger. Initial overstrictpath equalityassert
+failed; originalrun.py/run.log retained, finish.py/receipt documentrecovery.
+AttributionPASS, branch17.5180375%PASS, requested1128/1128; overallFAILbecause
+coverageunresolvedfromsame3invalidAnsiblefinals. No newAPI/validation/formal.
+
+V8 nativeCoverUp was NOT anarm. Full iscontrolled fullcontext, notnativeCoverUp.
+Existingnativeproof isonecodetimingpilot,24calls,canonicalreplay38/42line90.476%,
+4/4branch100%; V8codetiming5repeats100/100 hasdifferentbudget/repeats. No broad
+CoverUp superiorityclaim. Prioritizefairmatchednative comparison aftercommon
+reliability protocolisverified; preserveupstreamnativeacceptance separately.
+
+Useraskedcurrentvslegacycoverage: fivecomplete modulesdescriptive differences
+line-2.137733pp/branch-2.123167pp; fullsixcannotcompute(legacyAnsible1invalid).
+Black favorsadaptive +12.1569/+14.8387pp;PySnooper-3.3333/-6.6667pp;flutils
++.4878/+1.2121pp;codetimingequal. Validation80v100 is4adaptive100% plusonevalid
+emptyformat_limit run43176bc2c85116a3320c1f6b (3syntaxfailures/3calls/noaccepted),
+not proofeliminationcaused20ppregression. Alloutcomesretained.
+
+Ansible mechanism confirmed byoriginalsource/acceptedtest/identicalcollectionorder:
+unorderedregisteredobjectset choosesfirstmatchingmethod; two suitesduplicatefail()
+handlers(assertionflakiness), otherpassesbutedge38->36 varies. Detailedhash-bound
+artifacts/v8-final-validity-diagnosis/README.md. Prospective commonpolicy proposal
+only:fixed-K allpassingcoverageintersection,onefailure-union subsetrecoverythen
+freshwhole-suiteverify; preserveadmitted/delivered/failures,globalgoalsreopen,
+noSUTchanges/luckyreplayselection. Notimplemented; freeze/testbeforeanyV9API.

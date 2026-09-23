@@ -160,3 +160,12 @@ V8 all120 completed: originalbranch17.518% passes10%, but2full+1legacy Ansible
 invalidfinals leavecoverageunresolved; nofreshvalidation/formalseal. Fivefalse
 ambiguouscontexts haveaudit-onlyfix; correctedreport separatelyidentified. Read
 latestmemory forcompletion/correctionreceipt andnextcommonstabilitywork.
+
+V8 correctedanalysis verified: attributionPASS/branch17.518%PASS, overallcoverage
+unresolved. NativeCoverUp isNOT Full; onlyhistoricalsinglecodetimingnativepilot
+exists, notmatchedV8comparison. Diagnose commonreliability beforefreshvalidation;
+newmeasurement/recoverypolicies requireprospectivefreeze, retainhistoricalinvalids.
+
+Latestuserobjective: coverage shouldexceedCoverUp; beatinglegacycoverage isnot
+required. Prioritize matchednativeCoverUp comparison; Full≠CoverUp. Preserve10%
+branchgoal andhistoricalfailures. See newrepo memory/2026-09-23_coverup_primary_objective.md.
