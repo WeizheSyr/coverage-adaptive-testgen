@@ -107,3 +107,7 @@ paidpilot/freeze yet. Anchors count toward targetcode exposure and completeinput
 source+anchor headunion must deduplicate. Source-only savings are not fullcost.
 Repeated identical prompts require corroborating eventtime/callordinal attribution;
 resolved matches retain exact_unique with explicit match_resolution provenance.
+
+V7 prospective development protocol/config now prepared, frozen adca601; final
+12execution/24payload preflight passes. Follow memory current header for launch
+state. Unchanged gates and code+anchor union exposure required.
