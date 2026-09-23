@@ -117,12 +117,63 @@ def _skip_report(execution: dict[str, Any]) -> bool:
     )
 
 
+EMPTY_POLICY = "checkpoint_empty_inventory_zero_v1"
+
+
+def _checkpoint_empty(result: dict[str, Any], cell: dict[str, Any]) -> bool:
+    proof = cell.get("adaptive_empty_inventory_proof")
+    if proof is None:
+        return False
+    _require(
+        isinstance(proof, dict) and proof.get("policy") == EMPTY_POLICY,
+        "Wrong adaptive empty proof policy",
+    )
+    reference = proof.get("checkpoint", {})
+    _require(
+        isinstance(reference.get("path"), str)
+        and bool(reference["path"])
+        and isinstance(reference.get("sha256"), str)
+        and len(reference["sha256"]) == 64,
+        "Missing hash-bound empty checkpoint reference",
+    )
+    envelope = proof.get("envelope", {})
+    state = envelope.get("state")
+    _require(
+        isinstance(state, dict) and envelope.get("sha256") == _hash(state),
+        "Invalid empty checkpoint checksum",
+    )
+    _require(
+        state.get("run_id") == result["run_id"]
+        and state.get("result") == result
+        and state.get("config") == result["config"]
+        and state.get("fingerprints") == result["fingerprints"],
+        "Empty checkpoint/result identity mismatch",
+    )
+    candidates = result.get("candidates")
+    _require(
+        isinstance(candidates, list)
+        and state.get("candidates") == candidates
+        and not any(c.get("accepted") for c in candidates)
+        and state.get("suite") == {}
+        and not result["config"].get("initial_tests")
+        and result.get("accepted_count") == 0
+        and result.get("valid") is True
+        and result.get("final_execution") is None
+        and state.get("coverage") == state.get("initial_coverage") == result["coverage"]
+        and result["coverage"] == result["initial_coverage"]
+        and not result["coverage"]["covered"],
+        "Contradictory adaptive empty inventory proof",
+    )
+    return True
+
+
 def _classify(
     result: dict[str, Any],
     arm: str,
     cell: dict[str, Any],
     module: dict[str, Any],
     historical_empty: set[str],
+    empty_policy: str | None,
 ) -> str:
     _require(result.get("run_id") == cell[f"{arm}_run_id"], "Endpoint run identity mismatch")
     if result.get("comparison_unavailable") is True:
@@ -162,6 +213,12 @@ def _classify(
                 "Contradictory historical empty proof",
             )
             return "valid_empty_historical"
+        elif execution is None and empty_policy == EMPTY_POLICY:
+            return (
+                "valid_empty_checkpoint"
+                if _checkpoint_empty(result, cell)
+                else "evidence_incomplete"
+            )
     if not isinstance(execution, dict):
         return "evidence_incomplete"
     _canonical(execution, cell, universe)
@@ -210,13 +267,46 @@ def _mechanism(gate: dict[str, Any], module_ids: set[str]) -> dict[str, Any]:
         gate.get("fixed_module_denominator") == len(module_ids) and gate.get("threshold") == 0.1,
         "Branch mechanism definition/threshold mismatch",
     )
-    values = [Fraction(str(r["decision_contribution"])) for r in rows]
+
+    def exact_pair(value: Any) -> Fraction:
+        _require(
+            isinstance(value, list)
+            and len(value) == 2
+            and all(type(x) is int for x in value)
+            and value[1] > 0,
+            "Malformed exact branch fraction",
+        )
+        return Fraction(value[0], value[1])
+
+    values = []
+    for row in rows:
+        if "decision_contribution_fraction" in row:
+            value = exact_pair(row["decision_contribution_fraction"])
+        elif "postgain_context_instance" in row:
+            counts = row["postgain_context_instance"]
+            before, deleted = counts["before_alternatives"], counts["deleted_alternatives"]
+            _require(
+                type(before) is int and type(deleted) is int and 0 <= deleted <= before,
+                "Invalid original branch counts",
+            )
+            value = Fraction(deleted, before) if before else Fraction()
+        else:
+            value = Fraction(str(row["decision_contribution"]))
+        _require(
+            abs(float(value) - row["decision_contribution"]) < 1e-12,
+            "Branch contribution float/exact mismatch",
+        )
+        values.append(value)
     _require(all(0 <= v <= 1 for v in values), "Invalid branch mechanism contribution")
     macro = sum(values, Fraction()) / len(values)
     _require(
         abs(float(macro) - gate["macro_original_alternative_reduction"]) < 1e-12,
         "Branch mechanism aggregate mismatch",
     )
+    if "macro_fraction" in gate:
+        _require(
+            exact_pair(gate["macro_fraction"]) == macro, "Branch macro exact fraction mismatch"
+        )
     retention = gate.get("retention", {})
     passed = (
         gate.get("branch_gate") == "pass"
@@ -286,6 +376,8 @@ def evaluate_bounds(
     _require(not set(adaptive) & set(native), "Cross-arm run identity collision")
     historical_empty = set(design.get("historical_adaptive_empty_run_ids", []))
     _require(historical_empty <= set(adaptive), "Unknown historical empty exception ID")
+    empty_policy = design.get("empty_adaptive_policy")
+    _require(empty_policy in (None, EMPTY_POLICY), "Unknown adaptive empty policy")
     mechanism = _mechanism(branch_gate, module_ids)
     pairs = []
     classifications = []
@@ -300,8 +392,8 @@ def evaluate_bounds(
             "Cell source mismatch",
         )
         a, n = adaptive[cell["adaptive_run_id"]], native[cell["native_run_id"]]
-        ac = _classify(a, "adaptive", cell, module, historical_empty)
-        nc = _classify(n, "native", cell, module, historical_empty)
+        ac = _classify(a, "adaptive", cell, module, historical_empty, empty_policy)
+        nc = _classify(n, "native", cell, module, historical_empty, empty_policy)
         av = ac.startswith("valid")
         eligible = av and (nc.startswith("valid") or nc == "algorithmic_invalid_skip")
         all_valid &= av

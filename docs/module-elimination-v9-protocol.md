@@ -17,3 +17,9 @@
 完整报告保留全部30对的有效性/无效类别、有效空suite零覆盖、未知用量边界、source/tokens/calls/USD及不利模块；native候选级有效率未观测则NA。调度/计时只作描述，不宣称端到端wall-time公平。精确原始source、canonical环境、native launch/replay与策略引用均在配置/设计中绑定；正式推断仍需另行冻结项目级统计方案。
 
 启动阻塞项仍为：新候选初始prompt/source/env预检、前瞻分类/比较工具及branch分析冻结、唯一launcher的实际manifest/runtime/orderedIDs/ledger回执。`dry_run_only=true`，`preflight.status=pending`；不得用generic CLI直接绕过这些检查。root提供最终启动包装器与冻结分析，不在此协议内发起调用或宣布新方法通过。
+
+前瞻空集口径：design明确采用`checkpoint_empty_inventory_zero_v1`。冻结生成器
+对于没有接纳任何测试的有效空集不会执行最终非空suite回放；分析须验证实际
+checkpoint校验和、完整result/config/fingerprints一致、suite为空、没有接纳候选、
+没有初始测试、最终覆盖与原始零覆盖完全一致，才计真实零。不捏造回放或套用
+历史run ID豁免；缺少该证明仍为证据不完整。分支10%门槛使用精确分数。

@@ -281,5 +281,6 @@
     "5d8348b56655c5e8b714d4fa": "762b6a7e34704ec565af4b3a",
     "50623ca39e683ee6a27418f2": "4dab68c8db1fdb9fe7218d7f",
     "8b1c10bbcf891daa49afa0ee": "49212909ad305602ac79dce4"
-  }
+  },
+  "empty_adaptive_policy": "checkpoint_empty_inventory_zero_v1"
 }

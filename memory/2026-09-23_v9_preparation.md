@@ -38,3 +38,19 @@ typo logs are retained; neither called the model.
 Status: no V9 API yet; final analysis review, full clean-worktree checks and analysis
 freeze remain before launch. All old outputs/paper data preserved. Fresh validation
 and formal protocol not sealed. Use the same USD200 ledger; no campaign migration.
+
+Root-final-v2 preflight passed all six cells/6 payloads and all identities/headroom.
+Initial analysis freeze4b25087 fullcheck ran639passed/4optional skips/4setup errors:
+COVERUP_TEST_RECEIPT was omitted for the detached worktree. Evidence preserved
+in artifacts/verification/paired-analysis-v9/attempt-1.json. Final check must use
+absolute main artifacts/baselines/coverup-historical/source-receipt.json.
+
+Before API, review found prospective genuine adaptive-empty suites needed explicit
+checkpoint empty-inventory proof because frozen engine does not emit empty final
+replays. Core/loader policy is being completed without invented replay records.
+Exact fraction branch threshold checks are also retained at comparison level.
+
+Empty-inventory policy and exact-fraction threshold fixes settled: 41 core +16
+branch +20 loader tests pass. Explicit policy is now in the V9 design and protocol
+document, requiring final preflight hash refresh. No generation policy change
+and no candidate API. Final clean-worktree check uses explicit CoverUp receipt.

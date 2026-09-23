@@ -64,7 +64,7 @@
   "output_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/module-elimination-dev-v9",
   "design": {
     "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/module-elimination-dev-v9-design.json",
-    "sha256": "e7c910e3dd18ac94605059f356147e15f4963599a11f27b55c19dfa0de5ea904"
+    "sha256": "75c5cd9ddda2eb2afbc4047d015cfecc88a795fe2250e8977898c60c5acf4a06"
   },
   "comparison_policy": {
     "path": "/root/SANER-2027/coverage-adaptive-testgen/docs/coverage-validity-contract-proposal.md",

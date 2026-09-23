@@ -313,3 +313,103 @@ def test_invalid_native_assertion_is_not_automatically_algorithmic_interval():
     skip(n)
     n["final_execution"]["outcome"] = "assertion"
     assert evaluate_bounds(*args)["decision"] == "evidence_incomplete"
+
+
+def empty_checkpoint_fixture():
+    from adaptive_testgen.evaluation.paired_bounds import _hash
+
+    args = fixture()
+    args[0]["empty_adaptive_policy"] = "checkpoint_empty_inventory_zero_v1"
+    a = args[2]["a0-0"]
+    a.update(accepted_count=0, final_execution=None, candidates=[{"accepted": False}])
+    a["coverage"]["covered"] = []
+    state = {
+        "run_id": a["run_id"],
+        "config": a["config"],
+        "fingerprints": a["fingerprints"],
+        "result": a,
+        "suite": {},
+        "candidates": a["candidates"],
+        "coverage": a["coverage"],
+        "initial_coverage": a["initial_coverage"],
+    }
+    args[1][0]["adaptive_empty_inventory_proof"] = {
+        "policy": args[0]["empty_adaptive_policy"],
+        "checkpoint": {"path": "/proof/checkpoint.json", "sha256": "a" * 64},
+        "envelope": {"state": state, "sha256": _hash(state)},
+    }
+    return args
+
+
+def test_prospective_empty_checkpoint_is_zero_not_missing_or_fabricated_replay():
+    args = empty_checkpoint_fixture()
+    result = evaluate_bounds(*args)
+    assert result["decision"] == "conservative_directional_pass"
+    assert result["pairs"][0]["adaptive_classification"] == "valid_empty_checkpoint"
+    assert result["bounds"]["line"]["difference_pp"] == [50.0, 50.0]
+    assert args[2]["a0-0"]["final_execution"] is None
+    args[0].pop("empty_adaptive_policy")
+    assert evaluate_bounds(*args)["decision"] == "evidence_incomplete"
+
+
+def test_declared_empty_policy_does_not_replace_missing_checkpoint_proof():
+    args = empty_checkpoint_fixture()
+    args[1][0].pop("adaptive_empty_inventory_proof")
+    assert evaluate_bounds(*args)["decision"] == "evidence_incomplete"
+
+
+@pytest.mark.parametrize(
+    "mutation", ["checksum", "suite", "accepted", "initial", "result", "run_id", "reference"]
+)
+def test_empty_checkpoint_tampering_cannot_become_zero(mutation):
+    from adaptive_testgen.evaluation.paired_bounds import _hash
+
+    args = empty_checkpoint_fixture()
+    proof = args[1][0]["adaptive_empty_inventory_proof"]
+    state = proof["envelope"]["state"]
+    if mutation == "checksum":
+        proof["envelope"]["sha256"] = "0" * 64
+    elif mutation == "suite":
+        state["suite"] = {"test.py": "def test_x(): assert True"}
+    elif mutation == "accepted":
+        state["candidates"] = [{"accepted": True}]
+    elif mutation == "initial":
+        state["initial_coverage"] = {"universe": [], "covered": []}
+    elif mutation == "result":
+        state["result"] = deepcopy(state["result"])
+        state["result"]["valid"] = False
+    elif mutation == "run_id":
+        state["run_id"] = "another"
+    else:
+        proof["checkpoint"].pop("sha256")
+    if mutation != "checksum":
+        proof["envelope"]["sha256"] = _hash(state)
+    with pytest.raises(ValueError):
+        evaluate_bounds(*args)
+
+
+def test_exact_branch_boundary_does_not_fail_due_to_float_rounding():
+    args = fixture(modules=3)
+    # 1/7 + 11/70 + 0 == 3/10 exactly; decimal float spellings sum below it.
+    for row, exact in zip(args[4]["modules"], ([1, 7], [11, 70], [0, 1]), strict=True):
+        row["decision_contribution_fraction"] = exact
+        row["decision_contribution"] = exact[0] / exact[1]
+    args[4]["macro_fraction"] = [1, 10]
+    result = evaluate_bounds(*args)
+    assert result["decision"] == "conservative_directional_pass"
+    assert result["mechanism"]["macro"]["fraction"] == [1, 10]
+    args[4]["macro_fraction"] = [1, 9]
+    with pytest.raises(ValueError, match="macro exact"):
+        evaluate_bounds(*args)
+
+
+def test_historical_branch_counts_supply_exact_fraction_and_reject_inconsistent_display():
+    args = fixture()
+    args[4]["modules"][0]["postgain_context_instance"] = {
+        "before_alternatives": 10,
+        "deleted_alternatives": 1,
+    }
+    assert evaluate_bounds(*args)["mechanism"]["macro"]["fraction"] == [1, 10]
+    args[4]["modules"][0]["decision_contribution"] = 0.2
+    with pytest.raises(ValueError, match="float/exact"):
+        evaluate_bounds(*args)

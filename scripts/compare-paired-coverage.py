@@ -45,6 +45,35 @@ def validate_design_cells(design: dict[str, Any], cells: list[dict[str, Any]]) -
                 'Cell source or repeat differs from design')
 
 
+def attach_empty_inventory_proof(design: dict[str, Any], cell: dict[str, Any],
+                                 result: dict[str, Any], hashes: dict[str, str]) -> None:
+    """Bind actual empty-suite state; never manufacture execution evidence."""
+    if not (result.get('valid') is True and result.get('accepted_count') == 0
+            and result.get('final_execution') is None):
+        return
+    if design.get('empty_adaptive_policy') != 'checkpoint_empty_inventory_zero_v1':
+        return
+    path = Path(cell['adaptive_result']['path']).resolve().with_name('checkpoint.json')
+    envelope = read(path)
+    state = envelope['state']
+    require(envelope.get('sha256') == digest(state), 'Empty checkpoint checksum mismatch')
+    require(state.get('run_id') == result['run_id'] == cell['adaptive_run_id']
+            and state.get('result') == result and state.get('config') == result['config']
+            and state.get('fingerprints') == result['fingerprints'],
+            'Empty checkpoint result/config/fingerprint mismatch')
+    require(state.get('suite') == {} and not result['config'].get('initial_tests')
+            and state.get('candidates') == result['candidates']
+            and not any(c.get('accepted') for c in result['candidates']),
+            'Empty checkpoint contains admitted tests')
+    require(result['coverage'] == result['initial_coverage'] == state.get('coverage')
+            == state.get('initial_coverage') and result['coverage']['covered'] == [],
+            'Empty checkpoint coverage is not original zero')
+    proof = {'path': str(path), 'sha256': file_hash(path)}
+    hashes[str(path)] = proof['sha256']
+    cell['adaptive_empty_inventory_proof'] = {
+        'policy': 'checkpoint_empty_inventory_zero_v1', 'checkpoint': proof, 'envelope': envelope}
+
+
 def validate_prospective_bindings(manifest: dict[str, Any], design: dict[str, Any],
                                    protocol: dict[str, Any]) -> None:
     require(protocol.get('dry_run_only') is False, 'Candidate protocol remains guarded')
@@ -131,6 +160,7 @@ def load_inputs(manifest: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str
     for cell in cells:
         arid, nrid = cell['adaptive_run_id'], cell['native_run_id']
         a = reference(cell['adaptive_result'])
+        attach_empty_inventory_proof(design, cell, a, hashes)
         hashes[str(Path(cell['adaptive_result']['path']).resolve())] = cell['adaptive_result']['sha256']
         case = cases[nrid]
         require(case['repeat']==cell['repeat'], 'Native/new-candidate repeat pairing differs')

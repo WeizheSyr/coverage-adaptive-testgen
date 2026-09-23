@@ -145,3 +145,56 @@ def test_preserved_v8_artifacts_loader_and_bounds_regression(tmp_path, monkeypat
     changed['modules'][0]['universe_sha256'] = '0'*64
     with pytest.raises(ValueError,match='universe'):
         evaluate_bounds(changed,loaded_cells,adaptive,native,branch)
+
+
+def empty_fixture(tmp_path):
+    result = {'run_id':'new-empty','valid':True,'accepted_count':0,'final_execution':None,
+              'config':{'initial_tests':None},'fingerprints':{'config':'config','environment':'env'},
+              'candidates':[], 'coverage':{'universe':[{'path':'m.py','line':1,'end':None}], 'covered':[]}}
+    result['initial_coverage'] = copy.deepcopy(result['coverage'])
+    state = {'run_id':result['run_id'],'result':result,'config':result['config'],
+             'fingerprints':result['fingerprints'],'suite':{},'candidates':[],
+             'coverage':result['coverage'],'initial_coverage':result['initial_coverage']}
+    envelope = {'sha256':module.digest(state),'state':state}
+    cell = {'adaptive_run_id':'new-empty','adaptive_result':save(tmp_path/'result.json',result)}
+    save(tmp_path/'checkpoint.json',envelope)
+    design = {'empty_adaptive_policy':'checkpoint_empty_inventory_zero_v1'}
+    return design,cell,result,envelope
+
+
+def test_new_empty_requires_explicit_policy_and_real_checkpoint_proof(tmp_path):
+    design,cell,result,envelope = empty_fixture(tmp_path)
+    hashes = {}
+    module.attach_empty_inventory_proof({},cell,result,hashes)
+    assert not hashes and 'adaptive_empty_inventory_proof' not in cell
+    module.attach_empty_inventory_proof(design,cell,result,hashes)
+    proof = cell['adaptive_empty_inventory_proof']
+    assert proof['envelope'] == envelope and proof['checkpoint']['path'] == str(tmp_path/'checkpoint.json')
+    module.verify_hashes(hashes)
+    assert result['final_execution'] is None
+
+
+@pytest.mark.parametrize('change', ['checksum','result','fingerprints','suite','initial_tests','accepted','coverage'])
+def test_empty_inventory_contradictions_rejected_even_with_updated_envelope_hash(tmp_path,change):
+    design,cell,result,envelope = empty_fixture(tmp_path)
+    state = copy.deepcopy(envelope['state'])
+    if change == 'result':
+        state['result']['valid'] = False
+    elif change == 'fingerprints':
+        state['fingerprints']['environment'] = 'wrong'
+    elif change == 'suite':
+        state['suite']['test.py'] = 'def test_f(): pass'
+    elif change == 'initial_tests':
+        result['config']['initial_tests'] = {'test_seed.py':'test'}
+        state['config'] = result['config']
+        state['result'] = result
+    elif change == 'accepted':
+        result['candidates'] = [{'accepted':True}]
+        state['candidates'] = result['candidates']
+        state['result'] = result
+    elif change == 'coverage':
+        state['coverage']['covered'] = [{'path':'m.py','line':1,'end':None}]
+    envelope = {'state':state,'sha256':'wrong' if change == 'checksum' else module.digest(state)}
+    save(tmp_path/'checkpoint.json',envelope)
+    with pytest.raises(ValueError,match='Empty checkpoint'):
+        module.attach_empty_inventory_proof(design,cell,result,{})
