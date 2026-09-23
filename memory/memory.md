@@ -1,3 +1,11 @@
+# Latest formal preparation:648 identities and24native proofs complete
+
+Completeguarded648 matrix independentlyverified;24nativeimports/upstream
+handwrittenacceptance/canonical2 andinitialcapacity pass.360proofhashesverified.
+Frozenformal-tooling-e5dbab6 fullchecksPASS816/4skips,Ruff/mypy49; freshvalidationpaid74279
+andanalysis98949 stilllive,lastoperational28/30complete. NoformalAPI/seal.
+192enginepayloadpreflightpassed; primaryformalrawanalysisadapterinprogress.
+
 # Formal preparation advances alongside live validation
 
 576engine identities/controlgraph generatedguarded; complete648 buildertested,
