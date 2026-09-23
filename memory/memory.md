@@ -1,3 +1,15 @@
+# V7 current launcher: concurrency4 with FIFO TPM admission
+
+Weightedlimiter starved49,574tokenrequest while116smallerrequests passed; noAPIpending.
+Scheduling-only fix external scripts/run-fair-batch.py f6c0f09,6tests/Ruff/independent
+reviewpassed. Frozen generatoradca601 unchanged; launcherhash separatelyrequired.
+StoppedoldPID16010 atzeroAPIpending/40completed/4active,oldsession15335exit130.
+All40resultshashes preserved,locksreleased,>60seccooldown. SAME120IDs/output/ledger
+resumed viaexplicitFIFOlauncher session16209. Watchers47738/16271 remainactive.
+Receipts artifacts/v7-fifo-transition; docs/module-elimination-v7-fifo-amendment.md.
+Mixedserial/weighted/FIFOschedule mustbedisclosed; rawwait/restartwallretained.
+No walltimeefficacyclaim, no gate/sample changes. No more than onebatchlauncher.
+
 CI failure identified/fixed fromuserlogs: optionalPynguin default/root path
 permissiondenied.13localtests/nonrootregressionpass; see2026-09-23_ci_optional_pynguin.md.
 RemoteCIverificationpending; paidV7frozenruntimeunchanged.

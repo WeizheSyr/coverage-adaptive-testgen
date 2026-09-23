@@ -116,3 +116,7 @@ V7 user-requested scheduling amendment: samefrozenadca601/IDs/output resumed
 withconcurrency4 after12serialcompleted,1activeinterrupted atzero pendingAPI.
 See docs/module-elimination-v7-concurrency-amendment.md andtransitionreceipt.
 Disclosemixedschedule; no uniform-walltime claim. Use one sharedlauncher only.
+
+V7 latestlauncher is explicitFIFO TPMadapter scripts/run-fair-batch.py; frozen
+adca601 generation source alone doesnotidentify scheduling. Bindlauncherreceipt
+and bothschedulingtransitionrecords inreports; see latestmemoryheader.
