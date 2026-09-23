@@ -6,7 +6,7 @@ name = "coverage-adaptive-testgen"
 version = "0.1.0"
 description = "Auditable coverage-adaptive Python test generation"
 requires-python = ">=3.11,<3.12"
-dependencies = ["slipcover>=1.0,<2", "aiolimiter>=1.2,<2", "httpx>=0.28,<1", "networkx>=3.4,<4", "libcst>=1.5,<2", "pytest>=8,<9", "tiktoken>=0.9,<1"]
+dependencies = ["slipcover>=1.1,<2", "aiolimiter>=1.2,<2", "httpx>=0.28,<1", "networkx>=3.4,<4", "libcst>=1.5,<2", "pytest>=8,<9", "tiktoken>=0.9,<1"]
 [project.optional-dependencies]
 dev = ["ruff>=0.11", "mypy>=1.15", "pytest-asyncio>=0.25", "build>=1.2", "matplotlib>=3.9,<4"]
 [project.scripts]

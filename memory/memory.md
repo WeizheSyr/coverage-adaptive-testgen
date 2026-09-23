@@ -5,9 +5,13 @@
 docs/legacy-comparison-audit.md. User specifically prioritizes legacy code
 elimination. V2 completed36runs: adaptive actualinput +11.46% versusfull;
 no live efficiency improvement established. Canonical compiler-flag coverage fix
-and bounded output dependencies/no-expansion source selection are being verified.
+and bounded output dependencies/no-expansion source selection verified at4bc4196:
+241tests passed,7optional skips. All36v2runs/109acceptedprefixes canonically
+remeasured; full/adaptiveboth100%modulemacroline/branch. V2inputinefficiencyremains.
 V3 design docs/module-elimination-v3-protocol.md declares60developmentruns, USD15
-summed ceilings under the same cumulativeUSD200ledger; not yet launched.
+summed ceilings under the same cumulativeUSD200ledger; runningfromcleanfreeze
+artifacts/worktrees/elimination-dev-v3 into artifacts/module-elimination-dev-v3.
+Neverresumeusingmaineditablecode. Canonicalcampaignabsolute mainconfigrequired.
 Historical509module denominator verification below predates canonical-source-v2;
 do not assume it establishes the corrected universe for formal experiments.
 

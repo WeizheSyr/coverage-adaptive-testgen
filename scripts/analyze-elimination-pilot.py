@@ -258,6 +258,12 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
         comparison = module.build_comparison(output / 'sent-contexts/audit.json')
         module.write_comparison(comparison, output / 'same-state-comparison')
         summary['reduction_weightings'] = module_reduction_summary(comparison['rows'], sorted({config['target_file'] for config in configs.values()}))
+        summary['reduction_state_populations'] = {
+            origin: module_reduction_summary(
+                [row for row in comparison['rows'] if row['original_strategy'] == origin],
+                sorted({config['target_file'] for config in configs.values()}),
+            ) for origin in ('full', 'cfg', 'legacy_backward', 'adaptive')
+        }
         complete = complete_request_counterfactual(sent)
         (output / 'complete-request-counterfactual.json').write_text(json.dumps(complete, indent=2, sort_keys=True) + '\n')
         summary['complete_request_counterfactual_scope'] = 'Complete serialized request JSON with only active source view substituted; all other messages and tool schema preserved. Local encoding deltas are not provider usage or billing. Exploratory gate weight definitions clarified after launch.'

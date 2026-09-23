@@ -63,3 +63,18 @@ and evaluation thresholds must be frozen before generation. If development fails
 retain results, diagnose and explicitly version the next change. The formal
 protocol must fit the remaining canonical budget and disclose development versus
 held-out evidence; the old 12216-run draft remains unlaunched.
+
+## Analysis clarification during development execution
+
+After launch (8/60 terminal records observed, before aggregate usage analysis),
+clarify the source gate's state population: report adaptive's own actually sent
+post-gain states against full reconstructions at those exact states, alongside the
+all-arm pooled-state comparison used in earlier offline diagnosis. Neither may
+replace the other after results are seen. Gate conclusions must identify the
+population and weighting; a pass only on a favorable population is insufficient
+for a general live-source-reduction claim. This clarification is developmental,
+not a claim that this additional detail was preregistered before launch.
+
+The planned held-out v3 matrix has60runs with the same preselected modules and
+five repeats. It remains `dry_run_only` until the development decision and method
+lock. Its generation has not started.

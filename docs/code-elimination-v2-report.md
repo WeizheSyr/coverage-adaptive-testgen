@@ -1,8 +1,8 @@
 # Code-elimination development pilot v2
 
-Status: all 36 development tasks completed. Exact sent-context and spending
-analysis is available; original coverage aggregation is blocked by an identified
-universe mismatch and awaits separate corrected evaluation evidence.
+Status: all 36 development tasks completed. The original denominator mismatch
+was repaired through separate canonical remeasurement, with every one of the109
+accepted prefixes independently verified. Raw generation artifacts remain intact.
 The frozen runtime is `5fb88af`, using a separate `elimination-dev-v2` worktree.
 
 The executed 36-run matrix compares full, CFG, legacy backward and adaptive on
@@ -19,7 +19,8 @@ Once every expected scheduler task is terminal:
 PYTHONPATH="$PWD/artifacts/worktrees/elimination-dev-v2/src" \
 conda run -n adaptive-testgen python scripts/analyze-elimination-pilot.py \
   --protocol configs/module-elimination-dev-v2.json \
-  --results artifacts/module-elimination-dev-v2 \
+  --results artifacts/module-elimination-dev-v2-canonical-v3 \
+  --generation-results artifacts/module-elimination-dev-v2 \
   --ledger artifacts/api-budget.json --audit-dir artifacts/api-calls \
   --output artifacts/reports/elimination-dev-v2-new
 ```
@@ -52,8 +53,15 @@ This is descriptive development evidence on three projects. It supports method
 iteration and pilot planning; it does not establish causal or statistically
 significant superiority or replace a separately authorized formal benchmark.
 
-Coverage tables require corrected evaluation evidence before the strict reporting
-pipeline can complete; original artifacts remain preserved.
+Canonical report: `artifacts/reports/module-elimination-dev-v2-canonical-v3`.
+Evaluator4bc4196 uses canonical-source-v2, separately recorded from generator5fb88af.
+All36 results pass strict reporting after initial/prefix/final replay. Module-macro
+line/branch coverage is full100%/100%, adaptive100%/100%, CFG99.785%/99.826%,
+legacy_backward99.187%/98.990%. This establishes comparable final coverage for
+these development runs; adaptive still used11.46% more known input tokens than
+full (62 versus43 requests). The live efficiency objective was not achieved byv2.
+Historical candidate trajectories retain their old coordinates; only the separate
+remeasured accepted-prefix field is a canonical trajectory.
 
 The reduction analysis reports all context-instance, unique-source-state and
 active-request weightings, both across all states and after gains. Per-module

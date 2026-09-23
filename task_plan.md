@@ -9,11 +9,11 @@ Original paper numbers are trend references only. Prior release is preserved bel
 - [x] Implement named legacy_backward and adaptive strategies with original-coordinate tests.
 - [x] Compare full/cfg/legacy/adaptive at identical coverage states offline.
 - [x] Predeclare module pilot sample, budgets and acceptance criteria; freeze tested code.
-- [ ] Run independent module repeats, retain failures and analyze coverage/token tradeoffs.
+- [x] Run independent module repeats, retain failures and analyze coverage/token tradeoffs.
 - [ ] Improve if needed using development evidence, then validate held-out modules.
 - [ ] Freeze formal protocol; update project/Vault memory and verified Git handoff.
 
-Status: v2 all36 complete. Actualadaptiveinput +11.46%; fixed-denominator report blocked by upstream future-flag mismatch. Correcting canonical coverage, replaying accepted prefixes, and repairing output dependencies before v3 pilot.
+Status: v2 all36 canonically remeasured;109acceptedprefixesverified. Adaptive andfullboth100%modulemacroline/branch,butadaptiveinput+11.46%. V3 runtime4bc4196passes241tests/7optional skips; boundedoutputclosure +source-noexpansiongate andcommonauxcompression. New60run developmentpilot launched artifacts/module-elimination-dev-v3. Heldoutnotlaunched.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
 Code elimination means actual removal of original statements/regions. Callable selection,

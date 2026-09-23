@@ -71,3 +71,13 @@ These are local counterfactuals,NOTprovider/live savings. New60run/5repeat matri
 configs/module-elimination-dev-v3.json anddocs/module-elimination-v3-protocol.md
 declaredbeforev3generation. Canonicalreplayhelper audited36checkpoints/109accepted
 prefixes; requiresactualRunnermeasurement_schema andcleanfreezebefore362replays.
+
+Runtimefreeze4bc4196 cleanworktree artifacts/worktrees/elimination-dev-v3:
+241passed/7optionalskips,Ruff,mypy42files. RUN_CANONICAL_INTEGRATION=1 includes
+actualsandboxmigrationfixture. All24Runner tests passed, includingoriginalfuture
+semantics andcustomSlipCoverexclusions. Exclusionsneededread_config becauseCLI
+exportsresolvedpatterns onlyfor -m pytest,notourworker script. Receipt:
+artifacts/verification/elimination-dev-v3.json. Canonical36-run replay launched
+to artifacts/module-elimination-dev-v2-canonical-v3; no API/no rawartifactedits.
+Main packageconstraint raisedtoSlipCover>=1.1 (lockedinstalled1.1.0 unchanged)
+becausecanonicalworker usesits configAPI. Frozenruntimeusesverifiedlock.
