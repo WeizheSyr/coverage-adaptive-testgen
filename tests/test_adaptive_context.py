@@ -324,6 +324,18 @@ def test_actual_dev_v2_failure_snapshots_restore_output_definitions(run_id, roun
             assert required <= set(valid.retained_lines)
             assert 552 in valid.retained_lines
             check_public_maps(source, valid)
+    elif run_id == "33d38032db22d24d42e47ac6":
+        # V8 keeps the false-edge predicate even when its true suite is omitted.
+        # The regex oracle remains mandatory for the true edge and line-only case.
+        assert Target(row["module"], 329, 342) in missing
+        assert {329, 342} <= set(view.retained_lines)
+        assert not required & set(view.retained_lines)
+        assert 'omitted branch; original behavior unspecified' in view.text
+        for target in [Target(row["module"], 329, 330), Target(row["module"], 329)]:
+            valid = build_adaptive_context(source, row["context_qualname"], {target}, path=row["module"])
+            assert required <= set(valid.retained_lines)
+            assert 340 in valid.retained_lines
+            check_public_maps(source, valid)
     else:
         assert required <= set(view.retained_lines)
     check_public_maps(source, view)

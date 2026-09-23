@@ -1,3 +1,48 @@
+# V8 renderer verified; group-selection opportunity pending
+
+V7 final120 failed input/source gates; final audit/strict report and decision are
+complete. Eight Vault notes installed and hash-verified from
+artifacts/v7-final-vault-stage. Historical live-state entries below are snapshots.
+
+V8 adaptive.py preserves demanded empty If predicates with explicit synthetic
+omitted-branch annotation, never original-statement credit. Nine new regression
+cases plus stronger snake-case false/true/line-only checks. Full Conda check with
+RUN_CANONICAL_INTEGRATION=1 RUN_COVERUP_INTEGRATION=1:447passed/no skips in96.65s,
+Ruff and mypy46files pass; log artifacts/verification/v8/full-check.log.
+Independent code_status review passes. Eight historical fallback states fixed,
+56source tokens saved; no live efficiency claim. All-state replay active under
+artifacts/module-elimination-v8-offline; first helper failure retained because
+annotation tokens require explicit decomposition, not silent stripping.
+
+All791request history audit: exact lossless factoring only1.170%adaptive payload
+saving; unsafe truncation loses earlier assertion/setup evidence and isnotadopted.
+Next investigate coherent criterion groups with globaltargetaccounting/rotation,
+shared across arms; offline opportunity probe only. See docs/adaptive-v8-development.md.
+No V8 API, freshvalidation or formal launch; existingUSD200ledger unchanged.
+
+# V7 final gates fail; continue method development
+
+All120 completed. Fullanalysis47738exit0, gate report artifacts/reports/module-elimination-dev-v7.
+Adaptive/full inputbounds[1.07662565,1.09497075]robustFAIL; source9.401937%FAIL10%;
+coverage line−3.47366pp/branch−1.67563pp passes5ppmacro. No validation/formal launch.
+Independent r3 auditpassed791exactrequests/453sentcontexts andall120stableuniverses;
+118passedfinals+1validempty+1invalidunstableCFG Ansible (branch38→36 differs across
+replays); rawRunnerclearscoveredset butstrictanalyticalcoverageisNA, notvalidzero. Initialallvalidassumption inautoauditfailed;
+r2/r3 replacements preserve originalfailedlog.119valid/1invalid not120valid.
+Adaptive33shorterviews allgenuine;postgain102/1355originalheadsdeleted,anchorsrestore0.
+Black adversecoverage−15.882line/−8.387branchpp remainsincluded. Mixedschedulesdisclosed.
+Actualcomposition diagnostic artifacts/module-elimination-v7-request-diagnostic:
+Blackhistory179760vsfull114962localtokens;Ansible23766vs11491; localtokensnotprovider.
+Structural/strictagentsfinalizing reports; noV8methodchange orAPIlaunchyet.
+
+# V7 paid generation complete; final analysis active
+
+All120 scheduler recordscompleted/uniqueIDs and120resultfiles verified; FIFO
+batchsession16209exit0. Automaticanalysis47738 (PID25533 atcheck) active;
+auditwatch16271 follows finalgate. No newAPIbatch. All3agentsreviewfinalevidence,
+strictreport andindependentaudits; effects/gatesnotyetknown. Preserveall3schedule
+phases/receipts andrawtiming. Freshvalidation/formal stillunlaunched.
+
 # V7 current launcher: concurrency4 with FIFO TPM admission
 
 Weightedlimiter starved49,574tokenrequest while116smallerrequests passed; noAPIpending.

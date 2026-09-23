@@ -120,3 +120,14 @@ Disclosemixedschedule; no uniform-walltime claim. Use one sharedlauncher only.
 V7 latestlauncher is explicitFIFO TPMadapter scripts/run-fair-batch.py; frozen
 adca601 generation source alone doesnotidentify scheduling. Bindlauncherreceipt
 and bothschedulingtransitionrecords inreports; see latestmemoryheader.
+
+V7 final120 failsinput/source gates; read docs/module-elimination-v7-decision.md.
+119valid/1unstableCFG, strictCFGcoverageNA; no freshvalidation/formalseal.
+Keep failedresults andall3schedulephases. V8renderer repair andofflinehistory
+opportunity aredevelopment only until newfreeze/protocol/tests/liveevidence.
+
+V8 criterion-predicate renderer now verified447tests/no skips, Ruff/mypy; see
+memory/2026-09-23_v8_renderer.md. It is offline development, not a frozen paidmethod.
+Synthetic omittedbranch comments count in tokens and have no original-head credit.
+Criterion-group scheduling is still an offline hypothesis; preserve complete
+coverage universe, shared selection policy and rotation provenance if implemented.

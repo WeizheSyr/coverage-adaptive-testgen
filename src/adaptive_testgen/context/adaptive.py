@@ -347,7 +347,7 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
         # Its provenance remains in metadata, without duplicate rendering labels.
         text, mapping = _render(lines, retained, path)
     support_text, support_map = _render(lines, support, path)
-    metadata: dict[str, Any] = {"algorithm_version": "adaptive_criterion_edges_v7",
+    metadata: dict[str, Any] = {"algorithm_version": "adaptive_criterion_predicates_v8",
                         "renderer_version": "source_ordered_ranges_v4", "qualname": qualname,
                         "path": path, "line_map": mapping, "support_context": support_text,
                         "support_line_map": support_map, "support_retained_lines": sorted(support),
@@ -373,6 +373,34 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
     return ContextView(text, "adaptive", sorted(retained), sha256(source.encode()).hexdigest(), reason, metadata)
 
 
+class _CriterionPruner(_Pruner):
+    """Retain demanded predicates even when their selected suites disappear."""
+
+    def __init__(self, kept: set[int], predicates: set[int]):
+        super().__init__(kept)
+        self.predicates = predicates
+
+    def block(self, body: list[ast.stmt]) -> list[ast.stmt]:
+        result: list[ast.stmt] = []
+        for statement in body:
+            selected = super().block([statement])
+            if (not selected and isinstance(statement, ast.If)
+                    and statement.lineno in self.kept
+                    and statement.lineno in self.predicates):
+                # A placeholder records absence of evidence, not the behavior
+                # of the original branch. It never receives original-head credit.
+                node = copy.deepcopy(statement)
+                placeholder = ast.copy_location(ast.Pass(), node)
+                placeholder._legacy_synthetic = True  # type: ignore[attr-defined]
+                placeholder._adaptive_omitted_branch = True  # type: ignore[attr-defined]
+                node.body, node.orelse = [placeholder], []
+                selected = [node]
+                self.rewrites.append({'kind': 'empty_target_if_evidence',
+                                      'original_lines': [node.lineno]})
+            result.extend(selected)
+        return result
+
+
 def _structured_proposal(source: str, qualname: str | None, proposal: ContextView) -> ContextView:
     """Render the selected original statement regions with explicit rewrite origins."""
     original_target = select_target(ast.parse(source), qualname)
@@ -380,7 +408,10 @@ def _structured_proposal(source: str, qualname: str | None, proposal: ContextVie
     target = copy.deepcopy(original_target)
     if not isinstance(target, (ast.FunctionDef, ast.AsyncFunctionDef)) or proposal.fallback_reason:
         return proposal
-    pruner = _Pruner(set(proposal.metadata['retained_statement_lines']))
+    demanded = {line for item in proposal.metadata['resolved_targets']
+                for line in (item.get('statement'), item.get('destination_statement'))
+                if isinstance(line, int) and isinstance(original_nodes.get(line), ast.If)}
+    pruner = _CriterionPruner(set(proposal.metadata['retained_statement_lines']), demanded)
     target.body = pruner.block(target.body)
     if not target.body:
         proposal.fallback_reason = 'structured reconstruction removed every body statement'
@@ -393,6 +424,12 @@ def _structured_proposal(source: str, qualname: str | None, proposal: ContextVie
     origins = [{'rendered_line': new.lineno,
                 'original_line': None if getattr(old, '_legacy_synthetic', False) else old.lineno,
                 'kind': type(old).__name__} for old, new in zip(before, after, strict=True)]
+    omitted_lines = {new.lineno for old, new in zip(before, after, strict=True)
+                     if getattr(old, '_adaptive_omitted_branch', False)}
+    rendered_lines = text.splitlines()
+    for line in omitted_lines:
+        rendered_lines[line - 1] += '  # omitted branch; original behavior unspecified'
+    text = '\n'.join(rendered_lines) + '\n'
     retained: set[int] = set()
     actual = [n for n in before if not getattr(n, '_legacy_synthetic', False)]
     for node in actual:
@@ -403,7 +440,8 @@ def _structured_proposal(source: str, qualname: str | None, proposal: ContextVie
     proposal.text = text
     proposal.retained_lines = sorted(retained)
     proposal.metadata.update(renderer='ast.unparse; original expression regions with guard rewrite provenance',
-                             renderer_version='structured_original_statements_v6',
+                             renderer_version='structured_criterion_predicates_v8',
+                             omitted_branch_placeholder_lines=sorted(omitted_lines),
                              statement_origins=origins, rewrites=pruner.rewrites,
                              retained_predicate_lines=sorted(predicates),
                              retained_statement_lines=sorted({n.lineno for n in actual}),
