@@ -93,3 +93,17 @@ insteadseparateoutputappend/redundantomissionmarkers, preservingexactselected
 statements/dependencies. No v4paidpilotyet; heldoutgenerationNOTlaunched.
 Heldoutcanonical/importpreflightpassedall3inrootcontext; nestedagentfailurekept.
 Strictv2analysisbundle includes2realPNG/PDFplots underreports/module-elimination-dev-v2-strict.
+
+V3independentgate robustlyfailsfullinputratio:known1.027395,bounds[1.016340,1.045634];
+coveragepasses(-.172pp line,-.521ppbranch). Secondaryadaptive/legacyknown.957216,
+bounds[.913537,.976411],soimprovedovercontrolledoldmethodbutnotfull. GateCLI
+scripts/evaluate-elimination-gates.py reproducesv3 exactly;8tests passed. Strictv3
+bundle2figures underartifacts/reports/module-elimination-dev-v3-strict.
+
+V4runtime20bbfb6 clean artifacts/worktrees/elimination-dev-v4 passed243tests,
+7optional skips,Ruff/mypy42files;receiptartifacts/verification/elimination-dev-v4.json.
+Rendereronly:sourceorderedrangeblocks,graph/retainedproposalsfixed;historical142
+contextsselecteddeletions20->55,source1.05%lower,activeuserprompt.57%lower.
+60runv4paidpilotlaunched artifacts/module-elimination-dev-v4,concurrency1,canonical
+maincampaign. Deterministic hashedblock/methodorderdeclared docs/module-elimination-v4-protocol.md.
+Beforev4ledgerknown$.281038765+reserved$.031673625,723calls/21unknown/0pending.
