@@ -107,3 +107,19 @@ contextsselecteddeletions20->55,source1.05%lower,activeuserprompt.57%lower.
 60runv4paidpilotlaunched artifacts/module-elimination-dev-v4,concurrency1,canonical
 maincampaign. Deterministic hashedblock/methodorderdeclared docs/module-elimination-v4-protocol.md.
 Beforev4ledgerknown$.281038765+reserved$.031673625,723calls/21unknown/0pending.
+
+Auditdistinction:shorterview/proposal_used isNOTa general statementdeletionproxy.
+Recomputedfixed142historicalstates confirm20(v3)/55(v4)selectedviews allgenuinely
+deleteheads,0format-onlythere; audit artifacts/adaptive-rendering-v4-audit.
+Warmseedpreflight usesuniformfirsttest(ruledeclaredbeforeexecution),all3valid:
+codetiming38/46,nextclear1/3targets,0headsdeleted;flutils208/230,nextbump70/82,
+15headsdeleted(39->24),1099->849tokens;validation36/219,nextpalindrome1/25,
+0headsdeleted(all16retained),395->357tokensFORMATONLY. No warmstartpaidrun.
+Analysisnowclassifiesgenuinedeletionvsformat-onlyshortening;6reporttests pass.
+
+Formal source-only feasibilityselected24modules/12projects,12CM+12PY,excludingall
+6development/heldoutprojects;5complex17ordinary2no_callable. Freshcanonical/import
+preflightunder20bbfb6 passedall24(48sandboxexecs),min3targets,8branchzeroNA.
+Evidence artifacts/formal-sample-feasibility-v4 andformal-canonical-preflight-v4;
+method/matrix/budgetstillNOTfrozen,noformalAPI. Vault8allowednotes synced+byteverified
+via stagedinstall/root;0brokenlinks/missingregistry/index,2historicalwarnings.

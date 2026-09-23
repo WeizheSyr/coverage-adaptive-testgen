@@ -40,3 +40,12 @@ common auxiliary changes, separately accounted from original-statement deletion.
 Use canonical-source-v2 original-source compilation for new measurements. Legacy
 denominator migration is explicit via scripts/remeasure-canonical.py and preserves
 all raw generation records; never relax strict finalization or overwrite results.
+
+Latest development runtime:20bbfb6 (v4), frozen under artifacts/worktrees/elimination-dev-v4;
+243tests pass/7optional skips. Its60-run matrix uses concurrency1 and fixed hashed
+module/repeat/method order. V3 input gate failed even with favorable unknown-usage
+bounds; preserve this result. Use scripts/evaluate-elimination-gates.py with the
+exact report ledger snapshot. Shorter source/proposal_used is not itself code
+elimination: classify positive original-statement deletion separately from
+format/comment-only shortening. Formal sample/preflight artifacts are preparatory;
+held-out and formal paid generation have not started.

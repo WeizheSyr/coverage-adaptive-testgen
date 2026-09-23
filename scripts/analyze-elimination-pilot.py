@@ -113,8 +113,16 @@ def module_reduction_summary(rows: list[dict[str, Any]], modules: list[str]) -> 
                     own_source = sum(row["source_tokens"] * weight for row, weight in zip(selected, weights, strict=True))
                     full_prompt = sum(row["full_common_prompt_tokens"] * weight for row, weight in zip(selected, weights, strict=True))
                     own_prompt = sum(row["common_prompt_tokens"] * weight for row, weight in zip(selected, weights, strict=True))
+                    classified = [row for row in selected if 'statement_counts' in row]
+                    genuine = [row for row in classified if row['statement_counts']['deleted_original_statement_heads'] > 0]
+                    formatting_only = [row for row in classified
+                                       if row['statement_counts']['deleted_original_statement_heads'] == 0
+                                       and row['source_token_retention_ratio'] < 1]
                     values.append({"phase": phase, "weighting": weighting, "strategy": strategy, "module": module_name,
                                    "eligible_context_count": len(selected), "weight_total": sum(weights),
+                                   "statement_classified_context_count": len(classified),
+                                   "genuine_statement_deletion_context_count": len(genuine),
+                                   "shorter_without_statement_deletion_context_count": len(formatting_only),
                                    "source_ratio_of_sums": own_source / full_source if full_source else None,
                                    "common_user_prompt_ratio_of_sums": own_prompt / full_prompt if full_prompt and weighting != "unique_source_state" else None,
                                    "na_reason": "no_observed_postgain_opportunity" if not selected and phase == "after_gain" else "no_observed_sent_context" if not selected else None})

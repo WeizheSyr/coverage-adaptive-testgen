@@ -60,6 +60,22 @@ def test_module_macro_shows_absent_postgain_opportunity_as_na():
     assert absent['na_reason'] == 'no_observed_postgain_opportunity'
 
 
+def test_shorter_source_without_deleted_statements_is_not_code_elimination():
+    base = {'strategy': 'adaptive', 'module': 'm.py', 'phase': 'after_gain',
+            'active_request_count': 1, 'source_tokens': 80, 'source_token_retention_ratio': .8,
+            'common_prompt_tokens': 180, 'full_common_prompt_tokens': 200}
+    rows = [{**base, 'state_key': 'format', 'statement_counts': {'deleted_original_statement_heads': 0}},
+            {**base, 'state_key': 'delete', 'statement_counts': {'deleted_original_statement_heads': 3}},
+            {**base, 'state_key': 'unclassified'}]
+    summary = module.module_reduction_summary(rows, ['m.py'])
+    result = next(r for r in summary['module_ratios'] if r['strategy'] == 'adaptive'
+                  and r['phase'] == 'after_gain' and r['weighting'] == 'context_occurrence')
+    assert result['eligible_context_count'] == 3
+    assert result['statement_classified_context_count'] == 2
+    assert result['genuine_statement_deletion_context_count'] == 1
+    assert result['shorter_without_statement_deletion_context_count'] == 1
+
+
 def test_complete_payload_counterfactual_preserves_history_and_tools(tmp_path, monkeypatch):
     import json
     from hashlib import sha256

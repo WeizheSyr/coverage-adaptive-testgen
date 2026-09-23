@@ -14,8 +14,10 @@ artifacts/worktrees/elimination-dev-v3 into artifacts/module-elimination-dev-v3.
 Neverresumeusingmaineditablecode. Canonicalcampaignabsolute mainconfigrequired.
 V3adaptive59vsfull64requests,knownpooledinput+3.585%(oneunknownusageeach).
 Ownpostgain sent-source tokens -13.66%; noend-to-endefficiencyclaim. See
-artifacts/reports/module-elimination-dev-v3; gatebounds pending. V4compact
-original-orderfragmentrendering underofflineinvestigation; nopaidv4/heldoutyet.
+artifacts/reports/module-elimination-dev-v3; gatebounds[1.016340,1.045634]confirm
+inputgatefailure. V4compact original-orderfragmentrendering frozen20bbfb6,
+243tests/7optionalskips,60paidrunsactiveconcurrency1 inartifacts/module-elimination-dev-v4.
+Heldoutgenerationnotstarted. V4samecanonicalcampaign;neverresumefrommainmutablecode.
 Historical509module denominator verification below predates canonical-source-v2;
 do not assume it establishes the corrected universe for formal experiments.
 

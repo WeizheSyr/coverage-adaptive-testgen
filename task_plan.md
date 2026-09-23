@@ -17,7 +17,8 @@ Status: v2 all36 canonically remeasured;109acceptedprefixesverified. V3all60comp
 actualsourcegatepasses13.66%ownpostgain,butinputgatefails robustly(+1.634–4.563%
 modulemacroinputbounds). V4renderer-only improvement keepsgraph/statementproposals
 fixed,selects55vs20of142historicalcontextswith genuinepruning. Protocol60runs,
-concurrency1,hashedmethodorder declaredbeforepaidgeneration;cleanverificationpending.
+concurrency1,hashedmethodorder declaredbeforepaidgeneration. Clean20bbfb6verified:
+243tests/7optionalskips;v4paid60runpilotactive artifacts/module-elimination-dev-v4.
 Heldoutgenerationnotlaunched;all3canonical/importpreflightspassed.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
