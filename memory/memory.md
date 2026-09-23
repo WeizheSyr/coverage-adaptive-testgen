@@ -1,3 +1,44 @@
+# Branch metric implementation and current evidence
+
+Conservative originalbranch exposure metric implemented in evaluation/branch_size.py,
+with source-only/source+anchor counts, originaldecision/outgoingalternative counts,
+requestedcriterionretention andambiguity disclosures. Integrated into decomposition
+contextrows and4weighting module summaries; counterfactual summaries also group by
+original_strategy, so sameadaptive-state comparisons do notmixothertrajectories.
+Documentation docs/branch-problem-size.md. Focused tests19pass,Ruff/mypy pass. Reviewfound UTF8byte-vs-tokenizercharacter
+column issue, nowfixedwithnonASCII/decoratorregressions; metricreadyforfrozenreport.
+
+Independent initialprobe79adaptivepostgainstates: V7 andV8 both633→593original
+alternatives (40removed;macro3.87597%); controlledlegacy633→565(macro8.7034%).
+All241requestedbranchidentities retained,5branchfreecontextsNA. Preliminary artifact
+artifacts/branch-elimination-definition-v1/probe.json, notyet integratedfinalreport.
+V8source14% doesnotprovebranchreduction; emptyIfrepair deletesordinaryheads only.
+Postdominance-only guardrelaxation artifactprototype changed0/79renderedviews;
+notadopted. Nextprobe branchreductionpercriteriongroup withinfixedcallbudget.
+
+Optional userquestion asked10%/20%/nohardbranchthreshold; pendinganswer. No numeric
+threshold frozen or V8API started. Existing config dry_run_onlytrue.
+Frozen b24c7e9 checks nowcover457distinct passingtests:454full +3fixture reruns;
+firstfailures retained. See artifacts/verification/v8/compact/verification.json.
+
+# User requirement: branch problem-size reduction
+
+The user explicitly requests measuring branches before/after code elimination,
+and accepts modest token saving if branch problem-size reduction is adequate.
+Branch reduction becomes a separate primary effectiveness objective; token usage
+and cost remain reported efficiency outcomes, not the sole acceptance veto.
+Preserve original V2–V7 thresholds/failed decisions; supplementary branch results
+are retrospective, never a relabelled prospective success.
+
+Before V8 paid generation: define original branch exposure before/after source
+plus target-anchor union, distinguish synthetic/rendered branches from original
+alternatives, verify requested branch targets retained, preserve original-SUT
+coverage/validity. Do not count fewer requestedtargets as branch elimination.
+Choose prospective threshold only after metricdefinition; no threshold yet set.
+V8 config remains dry_run_only and paidlaunch isheld whileprotocolisrevised.
+Benchmarkagent owns definition/probe; codeagent updatesguardedprotocol.
+Frozen b24c7e9 verification continues independently, no API launched.
+
 # V8 common prompt serialization and audit compatibility
 
 V8 candidate combines f3e6801 predicate preservation with common dependency JSON

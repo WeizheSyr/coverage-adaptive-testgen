@@ -136,3 +136,9 @@ V8 common dependency compaction records dependencies.encoding=compact_json_v1;
 historical unversioned contexts use spaced_json_v1. Preserve both exact audit
 formats. Decomposition includes explicit synthetic annotation costs (R/F/G/E).
 Never mutate tracked files during provenance-sensitive fullchecks; use frozenworktree.
+
+Latest user requirement: branch-count reduction before/after context elimination
+is a primary problem-size metric. Modest token savings need not veto effectiveness;
+report actual token/call/cost outcomes separately. Define original-branch exposure,
+source+anchor union, and requested-target retention before V8 paidlaunch. Historical
+gates remain historical; read memory/2026-09-23_branch_problem_size_requirement.md.

@@ -15,6 +15,7 @@ import tiktoken
 
 from adaptive_testgen.analysis.source import select_target
 from adaptive_testgen.context import build_context
+from adaptive_testgen.evaluation.branch_size import measure_branch_size
 from adaptive_testgen.evaluation.context_audit import reconstruct
 from adaptive_testgen.generation.engine import code_provenance
 from adaptive_testgen.schema import ContextView, Coverage
@@ -200,6 +201,10 @@ def build(audit_paths: list[Path], mode: str, strategies: list[str]) -> dict[str
                 if mode == 'actual' and view.text != context['source']:
                     raise ValueError('Actual E differs from reconstructed sent source')
                 row = decompose(source, qualname, view, saved.get('target_anchors'))
+                row['branch_size'] = measure_branch_size(
+                    source, qualname, view,
+                    Coverage.from_dict(state['initial_coverage']).universe, missing,
+                    path=config['target_file'], anchors=saved.get('target_anchors'))
                 row.update(run_id=rid, context_index=index, strategy=strategy, original_strategy=config['strategy'],
                            module_id=config['project_root']+'::'+config['target_file'], module=config['target_file'],
                            qualname=qualname, state_key=state_key, phase='initial' if index == 0 else 'after_gain',
@@ -230,8 +235,8 @@ def build(audit_paths: list[Path], mode: str, strategies: list[str]) -> dict[str
     summaries = []
     groups: dict[tuple, list] = defaultdict(list)
     for row in contexts:
-        groups[row['module_id'], row['strategy'], row['phase']].append(row)
-    for (module, strategy, phase), members in groups.items():
+        groups[row['module_id'], row['strategy'], row['original_strategy'], row['phase']].append(row)
+    for (module, strategy, original_strategy, phase), members in groups.items():
         for weighting in ('context_instance', 'unique_state', 'active_request', 'history_occurrence'):
             chosen = list({r['state_key']: r for r in members}.values()) if weighting == 'unique_state' else members
             def weight(r, method=weighting):
@@ -239,9 +244,25 @@ def build(audit_paths: list[Path], mode: str, strategies: list[str]) -> dict[str
             supported = [r for r in chosen if r['source_tokens']['decomposition_supported']]
             sums = {key: sum(r['source_tokens'][key]*weight(r) for r in supported) for key in
                     ('R', 'F', 'E', 'total_reduction', 'applied_format_reduction', 'applied_structure_reduction')}
-            summaries.append({'module_id': module, 'strategy': strategy, 'phase': phase, 'weighting': weighting,
+            branch_sums = {
+                scope: {metric: sum(r['branch_size'][scope][metric]*weight(r) for r in chosen)
+                        for metric in ('decisions', 'alternatives')}
+                for scope in ('original', 'source_only', 'source_and_anchors')}
+            for scope in ('source_only', 'source_and_anchors'):
+                for metric in ('decisions', 'alternatives'):
+                    before = branch_sums['original'][metric]
+                    branch_sums[scope][metric+'_reduction_rate'] = (
+                        1-branch_sums[scope][metric]/before if before else None)
+            retained_targets = sum(r['branch_size']['requested_retention']['retained_count']*weight(r) for r in chosen)
+            requested_targets = sum(r['branch_size']['requested_retention']['total']*weight(r) for r in chosen)
+            summaries.append({'module_id': module, 'strategy': strategy, 'original_strategy': original_strategy,
+                              'phase': phase, 'weighting': weighting,
                               'eligible_contexts': len(chosen), 'supported_contexts': len(supported),
-                              'unsupported_contexts': len(chosen)-len(supported), 'supported_weight': sum(weight(r) for r in supported), **sums})
+                              'unsupported_contexts': len(chosen)-len(supported), 'supported_weight': sum(weight(r) for r in supported),
+                              'branch_size': branch_sums,
+                              'requested_branch_retention': {'retained': retained_targets, 'total': requested_targets,
+                                                            'rate': retained_targets/requested_targets if requested_targets else None},
+                              'branch_ambiguous_contexts': sum(bool(r['branch_size']['ambiguities']) for r in chosen), **sums})
     assert code_provenance() == provenance
     assert all(sha256(Path(p).read_bytes()).hexdigest() == h for p, h in hashes.items())
     return {'schema_version': 1, 'api_calls': 0, 'mode': mode, 'runtime': provenance,
