@@ -7,6 +7,21 @@ benchmark experiments have **not** run, and no superiority claim is established.
 See [implementation status](docs/IMPLEMENTATION_STATUS.md), the
 [development specification](docs/REDEVELOPMENT_PLAN.md), and [task plan](task_plan.md).
 
+## Active code-elimination study
+
+The v5 development comparison (60 runs, frozen `91845ac`) passes its declared
+engineering gates: adaptive/full total input ratio lies in [0.857538,0.867098]
+under audited unknown-usage bounds, with line/branch differences of -0.050/-0.107
+percentage points. Earlier unsuccessful iterations remain part of the record.
+The fixed three-project held-out validation is running; formal results are not
+available. The current 480-cell formal candidate supersedes the larger historical
+proposal and remains guarded until its final protocol freeze.
+
+- [V5 decision and exact evidence](docs/module-elimination-v5-decision.md)
+- [Actual code elimination versus controlled legacy](docs/code-elimination-v5-worked-example.md)
+- [Fixed held-out protocol](docs/module-elimination-heldout-v5-protocol.md)
+- [Formal candidate matrix](docs/formal-candidate-matrix-v5.md) and [analysis contract](docs/formal-analysis-protocol-v5.md)
+
 ## Install and verify
 
 Run commands from this repository root. Use Conda; Linux candidate execution
@@ -89,7 +104,9 @@ conda run -n adaptive-testgen python scripts/build-experiment.py \
 
 The builder requires the separately prepared verified environment manifest; a
 fresh source download alone is insufficient. The [formal proposal](docs/formal-protocol.md)
-contains 12,216 runs and $244.32 summed ceilings and needs separate authorization.
+is a preserved historical 12,216-run/$244.32 draft exceeding the current campaign
+ceiling. It is superseded by the guarded 480-cell candidate above; do not launch
+the historical matrix.
 
 Optional tools use separate Conda environments:
 

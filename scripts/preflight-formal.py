@@ -119,12 +119,14 @@ def main() -> int:
                                    'project_root': root_str, 'target_file': target,
                                    'python': python, 'source_sha256': source_hash,
                                    'passed': False}
+        raw_evidence = {}
         try:
             if kind == 'engine':
                 runner = execution.Runner(root, python, timeout=90, backend='bubblewrap')
                 empty = runner.run({}, [target])
                 code = import_fixture(module, Path('/project') / target, source_hash)
                 (work / 'test_import.py').write_text(code)
+                raw_evidence[str(work / 'test_import.py')] = file_hash(work / 'test_import.py')
                 imported = runner.run({'test_import.py': code}, [target])
                 checks = {'empty': empty.outcome == 'no_tests' and not empty.coverage.covered,
                           'import': imported.outcome == 'passed',
@@ -155,7 +157,10 @@ def main() -> int:
                            '-p', 'no:cacheprovider', '-c', str(fixtures / 'pytest.ini'), str(test)]
                 result = sandbox.sandbox_command(command, project_root=copied, tests_dir=fixtures,
                                                  python=python, timeout=90)
-                checks = {'import': result.returncode == 0, 'coverage_written': native_coverage.stat().st_size > 0,
+                measured = json.loads(native_coverage.read_text())
+                raw_evidence = {str(p): file_hash(p) for p in [test, fixtures / 'pytest.ini', native_coverage]}
+                present = any(Path(name).as_posix() == target or Path(name).resolve() == copied / target for name in measured.get('files', {}))
+                checks = {'import': result.returncode == 0, 'coverage_written': native_coverage.stat().st_size > 0, 'target_in_coverage': present,
                           'copied_source_unchanged': engine.project_hashes(copied) == projects[root_str]}
                 details.update(command=command, returncode=result.returncode,
                                stdout=result.stdout.decode(errors='replace'), checks=checks,
@@ -173,7 +178,7 @@ def main() -> int:
                        'target_id': target_id, 'environment_fingerprint': environments[python],
                        'project_fingerprint': schema.stable_hash(projects[root_str]),
                        'runtime_commit': provenance['commit'], 'source_sha256': source_hash,
-                       'evidence_files': {**evidence_base, str(evidence): file_hash(evidence)}}
+                       'evidence_files': {**evidence_base, **raw_evidence, str(evidence): file_hash(evidence)}}
         attestation_path = work / 'attestation.json'
         pending_attestations.append((attestation_path, attestation, matching))
         print(json.dumps(summary['rows'][-1]), flush=True)

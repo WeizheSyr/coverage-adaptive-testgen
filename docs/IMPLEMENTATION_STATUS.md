@@ -1,3 +1,19 @@
+# Active revision status (2026-09-23)
+
+The M0–M6 delivery below is a preserved release milestone. Current development is
+on `feat/code-elimination-v2`: v5 method91845ac passed the three development gates
+and entered fixed held-out validation (60 cells, protocol1ea7f02). See
+[module-elimination-v5-decision.md](module-elimination-v5-decision.md) and the
+[actual code-elimination example](code-elimination-v5-worked-example.md).
+
+Formal tooling freezeacf2fa9 passes341tests/3artifact-only skips, Ruff and mypy,
+including actual canonical and nativeCoverUp sandbox integration. Its 480-cell
+proposal is not a completed experiment. Fresh stronger preflight detected a shared
+Thonny Jedi/Parso/Python compatibility issue; both generation environments are
+being checked consistently before finalization. Held-out generation is unaffected.
+
+---
+
 # Verified delivery: M0–M6
 
 Completed 2026-09-23. Runtime freeze `a506148` passed **159 tests**, Ruff and mypy
