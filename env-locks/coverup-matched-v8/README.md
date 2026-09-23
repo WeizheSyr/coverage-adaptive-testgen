@@ -1,1 +1,3 @@
 Dedicated Conda native CoverUp environment; historical upstream130238 and SlipCover1.0.16. Exact source/identity evidence: artifacts/coverup-matched-v8-preparation/env/env-map.json. Rebuild Conda from explicit lock then install pinned pip snapshot and archived CoverUp wheel; shared canonical SUT environments are separate. PyYAML6.0.2/Jinja2 3.1.4 align selected Ansible runtime. No original SUT pip replacement.
+
+Standard engine environment identity is in env/env-map-v2.json (7192c248...). The original env-map.json custom inventory hash837cec... is preserved separately; packages and locks did not change.

@@ -1,3 +1,7 @@
+# Current: matched native CoverUp comparison
+
+Frozen native runtime38f74ec and V8evaluatorb772;548tests/3optionalhistoryskips, complete finalpreflight and prelaunch analysisfreeze pass. Start one native30 FIFO4 batch, then all30 canonical comparison. Coverage objective is >CoverUp, not>legacy; branch reduction>=10% remains. No formal seal yet.
+
 # Matched CoverUp30 is being prepared; no new API batch yet
 
 Read memory/2026-09-23_coverup_matched_preparation.md. Guarded30-caseconfig exists;

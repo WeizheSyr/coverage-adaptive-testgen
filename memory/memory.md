@@ -1,3 +1,7 @@
+# Matched native CoverUp30 protocol sealed; launch next
+
+Read memory/2026-09-23_coverup_matched_launch.md. Frozen38f74ec fullcheck548pass/3optionalhistoryskips; finalpreflight passes. Technical guard cleared and analysis bytes bound before API. Native launch receipt/batch-progress determines live state. V8method/evaluationb772 unchanged; no fresh confirmation.
+
 # Matched CoverUp30 is being prepared; no new API batch yet
 
 Read memory/2026-09-23_coverup_matched_preparation.md. Guarded30-caseconfig exists;
