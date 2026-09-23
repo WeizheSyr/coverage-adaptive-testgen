@@ -41,3 +41,5 @@ in artifacts/coverup-matched-v8/batch-progress.json. Do not start a second batch
 No comparative native outcomes inspected. Same USD200 ledger, prior totalsUSD
 1.50319901actual+.06075125reserved/4190calls,0pending before launch. Coverage
 objective is >nativeCoverUp, not>legacy; branch>=10% remains. Development only.
+
+Vault Hub/Plan/Daily installed and hash-verified from artifacts/coverup-matched-v8-vault-stage; historicalV8 results retained.

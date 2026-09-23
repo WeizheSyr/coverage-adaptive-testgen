@@ -44,6 +44,15 @@ def decode_usage(raw: dict[str, Any]) -> Usage:
     )
 
 
+def response_termination(raw: dict[str, Any]) -> dict[str, str | None]:
+    """Read provider termination evidence; absent legacy metadata stays unknown."""
+    status = raw.get('status')
+    details = raw.get('incomplete_details')
+    reason = details.get('reason') if isinstance(details, dict) else None
+    return {'status': status if isinstance(status, str) else None,
+            'incomplete_reason': reason if isinstance(reason, str) else None}
+
+
 class Model(Protocol):
     async def generate(
         self,

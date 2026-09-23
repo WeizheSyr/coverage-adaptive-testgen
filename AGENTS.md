@@ -170,7 +170,16 @@ Latestuserobjective: coverage shouldexceedCoverUp; beatinglegacycoverage isnot
 required. Prioritize matchednativeCoverUp comparison; Full≠CoverUp. Preserve10%
 branchgoal andhistoricalfailures. See newrepo memory/2026-09-23_coverup_primary_objective.md.
 
-MatchednativeCoverUp development usesguardedconfigs/coverup-matched-v8.json,
+MatchednativeCoverUp development usesprospectivelyfrozenconfigs/coverup-matched-v8.json,
 oneinjectedFIFOmodelacrossfourbrokers. NeverrunfourindependentliveCLIs/limiters.
 Nativeadapter/generationfreeze distinctfromcanonicalV8evaluationb772. Native
 source_dir mustpackagefolder, notparentprojectroot. See currentmemory/preflight.
+
+Matchednative30 is launched underclean38f74ec; consult memory/2026-09-23_coverup_matched_launch.md and actual session/receipts. Never launch a duplicate or change its protocol/analysis bytes while active. Canonical evaluation staysfrozenb772; all30terminal before comparison.
+
+Prospective format_repair_policy=compact_on_truncation is opt-in. Generic default
+is omitted from config_dict to preserve old IDs; known provider truncation must
+not execute a parseable prefix or dispatch incomplete tools. Keep existing repair,
+output and global budget limits. Preserve raw metadata on recovery. Other explicit
+incomplete reasons terminate without retry. This policy is not adopted by current
+V8/native experiments; require new freeze/protocol before live use.

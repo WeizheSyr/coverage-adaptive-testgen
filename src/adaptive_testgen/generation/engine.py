@@ -25,7 +25,12 @@ from adaptive_testgen.context.criterion_groups import (
 from adaptive_testgen.context.dependencies import StaticDependencyProvider
 from adaptive_testgen.context.targets import render_targets, target_anchors
 from adaptive_testgen.execution import Runner
-from adaptive_testgen.generation.models import Model, ProviderFailure, ReplayModel
+from adaptive_testgen.generation.models import (
+    Model,
+    ProviderFailure,
+    ReplayModel,
+    response_termination,
+)
 from adaptive_testgen.generation.salvage import salvage_candidate
 from adaptive_testgen.runtime.budget import BudgetExhausted
 from adaptive_testgen.runtime.storage import RunStore, atomic_json
@@ -45,6 +50,7 @@ class RunConfig:
     criterion_policy: str = "all_remaining"
     max_rounds: int = 20
     max_stagnation: int = 5
+    format_repair_policy: str = "generic"
     max_format_repairs: int = 2
     max_tool_rounds: int = 4
     stability_repeats: int = 2
@@ -77,6 +83,8 @@ class RunConfig:
             raise ValueError("Unknown criterion policy")
         if self.criterion_policy == "branch_focus" and self.history != "reset":
             raise ValueError("branch_focus requires history=reset")
+        if self.format_repair_policy not in {"generic", "compact_on_truncation"}:
+            raise ValueError("Unknown format repair policy")
         if self.history not in {"retain", "reset"}:
             raise ValueError("Unknown history policy")
         if self.dependencies not in {"prefetch", "demand", "hybrid"}:
@@ -98,6 +106,8 @@ def config_dict(config: RunConfig) -> dict[str, Any]:
     value = asdict(config)
     if value['criterion_policy'] == 'all_remaining':
         value.pop('criterion_policy')
+    if value["format_repair_policy"] == "generic":
+        value.pop("format_repair_policy")
     return value
 
 
@@ -575,7 +585,18 @@ class GenerationRun:
                     }
                     self.save(store, state)
                 pending = state["pending"]
-                if pending["tool_calls"]:
+                termination = response_termination(pending.get("raw") or {})
+                incomplete = (self.config.format_repair_policy == "compact_on_truncation"
+                              and termination["status"] == "incomplete")
+                if incomplete and termination["incomplete_reason"] != "max_output_tokens":
+                    stop = "provider_incomplete"
+                    state["provider_failure"] = {
+                        "http_status": 200, "code": termination["incomplete_reason"],
+                        "response_termination": termination,
+                    }
+                    self.save(store, state)
+                    break
+                if pending["tool_calls"] and not incomplete:
                     state["tool_rounds"] += 1
                     if state["tool_rounds"] > self.config.max_tool_rounds:
                         stop = "tool_limit"
@@ -610,12 +631,24 @@ class GenerationRun:
                     "accepted": False,
                     "elapsed": time.time() - state["started_at"],
                 }
+                if self.config.format_repair_policy == "compact_on_truncation":
+                    candidate["response_termination"] = termination
                 try:
+                    if incomplete:
+                        raise ValueError("Provider response incomplete: " + str(termination["incomplete_reason"]))
                     code = extract_test(pending["text"])
                 except (SyntaxError, ValueError) as error:
                     state["format_errors"] += 1
                     candidate.update(outcome="syntax", error=str(error))
                     feedback = f"Formatting failure: {error}. Return complete pytest Python code."
+                    if incomplete and termination["incomplete_reason"] == "max_output_tokens":
+                        feedback = (
+                            "The previous response exceeded the output token limit. Return one short, "
+                            "complete top-level pytest test function with only necessary imports/helpers, "
+                            "focused on one currently requested behavior. Do not reproduce the large "
+                            "module or continue the truncated text. Keep within the unchanged output "
+                            "limit. All remaining coverage goals still apply to later attempts."
+                        )
                 else:
                     state["format_errors"] = 0
                     file_index = round_id

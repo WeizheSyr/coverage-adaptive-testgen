@@ -1,3 +1,11 @@
+# Native30 running; bounded truncation repair verified offline
+
+Read memory/2026-09-23_coverup_followup.md. Native sessions90736/85303 remain
+frozen38/b772; no intermediatecomparison. Prospective opt-in compact repair
+11focusedtests (includingrealreplacementexecution), root20relatedtests and
+Ruff/mypy48pass; defaultoldIDs unchanged. Fullfreezecheck/adoptionpending; no
+newpaidbatch. Preserveuntouched3validationmodules andfullformalscope.
+
 # Matched native CoverUp30 launched
 
 One frozen38f74ec native launcher session90736 is active, with4 running/26queued

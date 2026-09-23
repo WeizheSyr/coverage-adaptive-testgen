@@ -1,3 +1,10 @@
+# Current parallel work: native30 live; truncation repair offline
+
+Native30 uses frozen38f74ec. A closed V8 failure is confirmed output-cap truncation;
+implement opt-in bounded compact repair onmutablemain only, preserving old IDs,
+budgets and complete-test admission. No newAPI/methodfreeze yet. Read
+memory/2026-09-23_coverup_followup.md.
+
 # Current: matched native CoverUp comparison
 
 Frozen native runtime38f74ec and V8evaluatorb772;548tests/3optionalhistoryskips, complete finalpreflight and prelaunch analysisfreeze pass. Start one native30 FIFO4 batch, then all30 canonical comparison. Coverage objective is >CoverUp, not>legacy; branch reduction>=10% remains. No formal seal yet.

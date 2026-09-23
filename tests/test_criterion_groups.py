@@ -52,6 +52,7 @@ def test_default_identity_unchanged_and_invalid_policy_rejected(tmp_path):
     run.config.criterion_policy = 'all_remaining'
     old = asdict(run.config)
     old.pop('criterion_policy')
+    old.pop('format_repair_policy')
     assert config_dict(run.config) == old
     assert GenerationRun(run.config, ReplayModel([]), tmp_path/'other').run_id == stable_hash(old)[:24]
     run.config.criterion_policy = 'wrong'
