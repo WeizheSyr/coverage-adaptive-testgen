@@ -1,3 +1,10 @@
+# Current: fresh paired validation30 launched
+
+Frozenef76822,protocol5e23be2; oneFIFO4 generation74279 andofflinewatcher98949
+live. Firstheartbeat4running26queued/11actualrequests4pending. All30before
+comparison; do notduplicate ormodifyfrozeninputs. See newrepo
+memory/2026-09-23_fresh_validation_launch.md. Formal648 remainsunlaunched.
+
 # Ablation60 completed; independent review
 
 Generation and frozenanalysis exit0. All60 intact; token savings coexistwith

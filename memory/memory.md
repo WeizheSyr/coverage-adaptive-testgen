@@ -1,3 +1,10 @@
+# Current: fresh paired validation30 launched
+
+Frozenef76822,protocol5e23be2; oneFIFO4 generation74279 andofflinewatcher98949
+live. Firstheartbeat4running26queued/11actualrequests4pending. All30before
+comparison; do notduplicate ormodifyfrozeninputs. See newrepo
+memory/2026-09-23_fresh_validation_launch.md. Formal648 remainsunlaunched.
+
 # Latest: prompt-only ablation60 complete
 
 Both sessions94835/80922 exit0; all60results analyzed. Reconstruct saves18.418%
