@@ -85,6 +85,7 @@ selectedsubsetafresh and stablewhole-suite replay beforecoverageadmission.
 Adaptive usescriterion/control/lexicalevidence +ASTorigins; requirepositive
 originalstatementdeletion ANDtoken saving, preservetargets/docstrings, fallback
 onunresolvedpositivedestinations. Sixpreviousmodules aredevelopment,120runs
-prospective; noV6paidrunsyet. Freeze cleanruntime+finalpreflight beforelaunch.
+launched frozen8f8f0a4 after final6/24preflight; never resume frommutablemain.
+Use artifacts/worktrees/elimination-dev-v6 and mainabsolute configs/campaign.json.
 FormalV5tooling proofs cannotbe relabelled asV6. Source-only nextvalidation
 selection isfixedinconfigs/module-elimination-validation-selection-v6.json.

@@ -17,7 +17,9 @@ Status: V5 heldout60 completed; coverage and genuine elimination gates FAIL.
 Do not seal. V6 common test-level admission + criterion/AST reconstruction
 implemented;120run prospective development matrix declared, NOT launched.
 387fulltests/no skips,Ruff/mypy pass; independentreviewfixes complete.
-Cleanfreeze/finalpreflight next. Subsequent use
+Frozen8f8f0a4/final6+24preflightpassed;120serialpaidruns nowactive,
+automaticanalysiswaitscompletion. Prospectivefreshvalidation60prepared/guarded.
+Subsequent use
 of the formerheldout is development.
 
 Historical progression: v2 all36 canonically remeasured;109acceptedprefixesverified. V3all60complete:

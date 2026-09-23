@@ -20,8 +20,10 @@ V6 development implementation now passes387tests/no skips, Ruff and mypy46srcfil
 including canonical/native integration. Common verified test-subset admission and
 genuine-deletion-only criterion/AST reconstruction are documented in
 [module-elimination-v6-protocol.md](module-elimination-v6-protocol.md). Its120run
-six-module development matrix is prospective; clean freeze and final preflight
-are required before launch. V5 failedheldout evidence is retained.
+six-module development matrix is now running from frozen8f8f0a4 after final
+6canonicalcell/24payload preflight. All120results will be analyzed together.
+Fresh three-project validation60 is prepared and guarded, not launched.
+V5 failedheldout evidence is retained.
 
 ---
 

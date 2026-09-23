@@ -284,3 +284,17 @@ alltestedsource/testhashes unchanged. Invalidpositivebranchdestination failclose
 fix included. Earlierv6full-checks.log380pass preserved aspre-fixsnapshot.
 Next freezecommit/worktree, final6canonicalcells+24payloadpreflight, launch120
 serial withmainabsolutecampaign. NoV6APIyet.
+
+V6freeze8f8f0a414efac0f02f94f7eb85b155af86517de6 pushed/remoteverified,
+clean artifacts/worktrees/elimination-dev-v6. Testedsource/testhashes equal
+frozenfiles. Finalpreflight artifacts/module-elimination-v6-preflight/final-v1
+passes6canonicalcells/24initialpayloads; first invocation withshortSHA failed
+exactfullcommitassert BEFOREcreatingoutput, correctedfullSHApassed.
+120runbatchlaunched(session74389) canonicalmaincampaignserial; watcher46070
+artifacts/v6-launch/analyze_when_done.py willanalyze/gateatcompletion.
+Launchproof artifacts/v6-launch/receipt.json. Noformallaunch/seal.
+Prospectivefreshvalidation60preflightpasses6exec+12payloads, allfourinitial
+requestsidenticalpermodule, configdry-runblocked. Evidence validation-v6-preflight.
+V6offlineworkedexample Ansible sameV5state:full36heads/346tokens,legacy29/289,
+adaptive33/318. Oldmethodmoreaggressive; noV6actualsent/effectclaim. See
+docs/code-elimination-v6-offline-example.md.
