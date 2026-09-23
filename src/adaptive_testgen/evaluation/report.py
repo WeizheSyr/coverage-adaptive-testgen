@@ -162,6 +162,8 @@ def _validity(candidates: list[dict[str, Any]]) -> dict[str, Any]:
         stage = (
             "initial"
             if prior is None
+            else "refinement"
+            if prior.get("accepted")
             else "format_repair"
             if prior["outcome"] == "syntax"
             else "runtime_repair"
@@ -178,6 +180,11 @@ def _validity(candidates: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "candidate_count": len(candidates),
         "passed_candidates": passed,
+        "salvage_attempts": sum(bool(c.get("salvage", {}).get("eligible")) for c in candidates),
+        "admitted_salvaged_candidates": sum(
+            bool(c.get("accepted")) and c.get("admission_policy") == "passing_test_subset_v1"
+            for c in candidates
+        ),
         "candidate_execution_validity": passed / len(candidates) if candidates else None,
         "validity_na_reason": None if candidates else "no generated candidates",
         "outcomes": dict(Counter(c["outcome"] for c in candidates)),

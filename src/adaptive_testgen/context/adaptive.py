@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ast
+import copy
 import io
 import tokenize
 from hashlib import sha256
@@ -11,6 +12,8 @@ import networkx as nx
 import tiktoken
 
 from adaptive_testgen.analysis.source import select_target
+from adaptive_testgen.context.evidence import criterion_evidence
+from adaptive_testgen.context.legacy import _Pruner
 from adaptive_testgen.schema import ContextView, Target
 
 _CONTROLS = (ast.If, ast.For, ast.While)
@@ -51,7 +54,8 @@ def _render(lines: list[str], selected: set[int], path: str | None) -> tuple[str
 
 
 def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Target],
-                             *, path: str | None = None, force_full: bool = False) -> ContextView:
+                             *, path: str | None = None, force_full: bool = False,
+                             criterion_closure: bool = False) -> ContextView:
     """Keep coverage predecessors and output evidence, with local opaque regions.
 
     Unsupported control flow stays atomic. Output expressions are explicitly incomplete evidence,
@@ -132,6 +136,9 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
         if path is not None and item.path != path:
             unresolved.append({**item.to_dict(), "reason": "wrong_file"})
             continue
+        if (item.end is not None and item.end > 0 and owner(item.end) is None
+                and item.end not in _header(target)):
+            unresolved.append({**item.to_dict(), "reason": "no_destination_source_region"})
         if found is None:
             if item.line in _header(target):
                 header_targets.append(item.line)
@@ -168,7 +175,11 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
     unresolved_output_locals: list[dict[str, Any]] = []
     if not reason:
         for seed in seeds:
-            kept.update(nx.ancestors(graph, seed))
+            if criterion_closure:
+                kept.update(criterion_evidence(graph, seed, nodes, parents,
+                                               lambda node: _header(node) if isinstance(node, _CONTROLS) else _span(node)))
+            else:
+                kept.update(nx.ancestors(graph, seed))
         predecessor_lines = kept.copy()
         # Output snippets expose assertions without retaining every intervening call.
         outputs = {line for seed in seeds for line in nx.descendants(graph, seed)
@@ -333,7 +344,7 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
         # Its provenance remains in metadata, without duplicate rendering labels.
         text, mapping = _render(lines, retained, path)
     support_text, support_map = _render(lines, support, path)
-    metadata: dict[str, Any] = {"algorithm_version": "adaptive_bounded_output_v3",
+    metadata: dict[str, Any] = {"algorithm_version": "adaptive_criterion_evidence_v6",
                         "renderer_version": "source_ordered_ranges_v4", "qualname": qualname,
                         "path": path, "line_map": mapping, "support_context": support_text,
                         "support_line_map": support_map, "support_retained_lines": sorted(support),
@@ -355,35 +366,102 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
                         "original_statement_lines": sorted({n.lineno for n in ast.walk(target)
                             if isinstance(n, ast.stmt)}),
                         "cfg_edges": sorted(graph.edges), "prompt_only": True,
-                        "semantics": "coverage predecessor and output evidence heuristic; local opaque regions; no semantic equivalence guarantee"}
+                        "semantics": "criterion/control/reaching lexical definition and output evidence heuristic; local opaque regions; no semantic equivalence guarantee"}
     return ContextView(text, "adaptive", sorted(retained), sha256(source.encode()).hexdigest(), reason, metadata)
+
+
+def _structured_proposal(source: str, qualname: str | None, proposal: ContextView) -> ContextView:
+    """Render the selected original statement regions with explicit rewrite origins."""
+    original_target = select_target(ast.parse(source), qualname)
+    original_nodes = {n.lineno: n for n in ast.walk(original_target) if isinstance(n, ast.stmt)}
+    target = copy.deepcopy(original_target)
+    if not isinstance(target, (ast.FunctionDef, ast.AsyncFunctionDef)) or proposal.fallback_reason:
+        return proposal
+    pruner = _Pruner(set(proposal.metadata['retained_statement_lines']))
+    target.body = pruner.block(target.body)
+    if not target.body:
+        proposal.fallback_reason = 'structured reconstruction removed every body statement'
+        return proposal
+    ast.fix_missing_locations(target)
+    text = ast.unparse(target) + '\n'
+    reconstructed = ast.parse(text).body[0]
+    before = [n for n in ast.walk(target) if isinstance(n, ast.stmt)]
+    after = [n for n in ast.walk(reconstructed) if isinstance(n, ast.stmt)]
+    origins = [{'rendered_line': new.lineno,
+                'original_line': None if getattr(old, '_legacy_synthetic', False) else old.lineno,
+                'kind': type(old).__name__} for old, new in zip(before, after, strict=True)]
+    retained: set[int] = set()
+    actual = [n for n in before if not getattr(n, '_legacy_synthetic', False)]
+    for node in actual:
+        original = original_nodes[node.lineno]
+        retained.update(_header(original) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, *_CONTROLS))
+                        else _span(original))
+    predicates = {line for rewrite in pruner.rewrites for line in rewrite['original_lines']}
+    proposal.text = text
+    proposal.retained_lines = sorted(retained)
+    proposal.metadata.update(renderer='ast.unparse; original expression regions with guard rewrite provenance',
+                             renderer_version='structured_original_statements_v6',
+                             statement_origins=origins, rewrites=pruner.rewrites,
+                             retained_predicate_lines=sorted(predicates),
+                             retained_statement_lines=sorted({n.lineno for n in actual}),
+                             line_map=[None] * len(text.splitlines()))
+    return proposal
 
 
 def build_adaptive_context(source: str, qualname: str | None, missing: set[Target],
                            *, path: str | None = None) -> ContextView:
-    """Select reduction only when its rendered source uses fewer local tokens."""
-    proposal = _build_adaptive_proposal(source, qualname, missing, path=path)
-    full = _build_adaptive_proposal(source, qualname, missing, path=path, force_full=True)
-    encoding = tiktoken.get_encoding("o200k_base")
+    """Select only genuinely deleted, smaller, criterion-preserving prompt excerpts."""
+    proposal = _build_adaptive_proposal(source, qualname, missing, path=path, criterion_closure=True)
+    full = _build_adaptive_proposal(source, qualname, missing, path=path, force_full=True, criterion_closure=True)
+    tree = select_target(ast.parse(source), qualname)
+    body = getattr(tree, 'body', [])
+    executable = {n.lineno for n in ast.walk(tree) if isinstance(n, ast.stmt) and n is not tree
+                  and not (isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)
+                           and isinstance(n.value.value, str))}
+    uncovered = {t.line for t in missing if path is None or t.path == path}
+    all_regions_missing = bool(executable) and executable <= uncovered
+    if not all_regions_missing:
+        proposal = _structured_proposal(source, qualname, proposal)
+    semantic = set(proposal.retained_lines) | set(proposal.metadata.get('retained_predicate_lines', []))
+    resolved = proposal.metadata['resolved_targets']
+    criterion_ok = not proposal.metadata['unresolved_targets'] and all(
+        item['line'] in semantic or item.get('statement') in semantic for item in resolved)
+    # Explicitly preserve positive branch destination evidence as well as source criteria.
+    criterion_ok = criterion_ok and all(
+        item.end is None or item.end <= 0 or item.end in semantic
+        or any(record.get('path') == item.path and record.get('line') == item.line
+               and record.get('end') == item.end
+               and record.get('destination_statement') in semantic for record in resolved)
+        for item in missing)
+    original_heads = set(proposal.metadata['original_statement_lines'])
+    retained_heads = set(proposal.metadata['retained_statement_lines'])
+    deleted = len(original_heads - retained_heads)
+    encoding = tiktoken.get_encoding('o200k_base')
     proposed_tokens = len(encoding.encode(proposal.text, disallowed_special=()))
     full_tokens = len(encoding.encode(full.text, disallowed_special=()))
-    use_proposal = proposed_tokens < full_tokens
+    docstring_preserved = not body or not isinstance(body[0], ast.Expr) or not isinstance(body[0].value, ast.Constant) or not isinstance(body[0].value.value, str) or body[0].lineno in retained_heads
+    use_proposal = (not proposal.fallback_reason and not all_regions_missing and criterion_ok
+                    and docstring_preserved and deleted > 0 and proposed_tokens < full_tokens)
     chosen = proposal if use_proposal else full
-    chosen.fallback_reason = proposal.fallback_reason or (None if use_proposal else "no source token saving")
-    chosen.metadata.update(source_token_encoding="o200k_base", proposed_source_tokens=proposed_tokens,
+    reason = ('all original statement regions missing' if all_regions_missing else
+              'target criterion lost in reconstruction' if not criterion_ok else
+              'original docstring lost' if not docstring_preserved else
+              'no original statement deletion' if not deleted else 'no source token saving')
+    chosen.fallback_reason = proposal.fallback_reason or (None if use_proposal else reason)
+    chosen.metadata.update(source_token_encoding='o200k_base', proposed_source_tokens=proposed_tokens,
                            full_source_tokens=full_tokens, selected_source_tokens=proposed_tokens if use_proposal else full_tokens,
-                           source_selection_policy="use proposal only when strictly fewer local source tokens than full",
-                           source_selection_reason="strict source token saving" if use_proposal else "no source token saving",
-                           proposal_used=use_proposal,
-                           proposed_deleted_statement_heads=len(proposal.metadata["original_statement_lines"]) - len(proposal.metadata["retained_statement_lines"]))
+                           source_selection_policy='positive original statement deletion and strict token saving and retained criteria',
+                           source_selection_reason='genuine deletion with token saving' if use_proposal else chosen.fallback_reason,
+                           proposal_used=use_proposal, proposed_deleted_statement_heads=deleted,
+                           criterion_retention_verified=criterion_ok,
+                           retained_target_seed_lines=sorted({item.get('statement', item['line']) for item in resolved} & semantic))
     if not use_proposal:
-        chosen.metadata["unused_reduction_proposal"] = {
-            "evidence_status": "constructed_but_not_selected",
-            "source_tokens": proposed_tokens,
-            "deleted_statement_heads": chosen.metadata["proposed_deleted_statement_heads"],
-            **{key: proposal.metadata[key] for key in (
-                "output_evidence_lines", "output_allowed_statement_lines", "output_definition_statement_lines",
-                "output_effect_statement_lines", "unresolved_output_locals", "predecessor_statement_lines",
-                "output_added_statement_lines", "retained_statement_lines")},
+        chosen.metadata['unused_reduction_proposal'] = {
+            'evidence_status': 'constructed_but_not_selected', 'source_tokens': proposed_tokens,
+            'deleted_statement_heads': deleted,
+            **{key: proposal.metadata.get(key) for key in (
+                'output_evidence_lines', 'output_allowed_statement_lines', 'output_definition_statement_lines',
+                'output_effect_statement_lines', 'unresolved_output_locals', 'predecessor_statement_lines',
+                'output_added_statement_lines', 'retained_statement_lines', 'statement_origins', 'rewrites')},
         }
     return chosen

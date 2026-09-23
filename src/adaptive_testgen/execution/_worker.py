@@ -6,7 +6,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import TypedDict
+from typing import Any, TypedDict
 
 import pytest
 from slipcover import Slipcover
@@ -20,18 +20,29 @@ class ReportData(TypedDict):
     failed: int
     skipped: int
     errors: list[str]
+    test_report: dict
 
 
 class Reporter:
     def __init__(self) -> None:
-        self.data: ReportData = {"collected": 0, "passed": 0, "failed": 0, "skipped": 0, "errors": []}
+        self.data: ReportData = {"collected": 0, "passed": 0, "failed": 0, "skipped": 0, "errors": [],
+                                 "test_report": {"version": 1, "collection_complete": False,
+                                                 "collection_issues": [], "items": [], "phases": []}}
         self.skipped: set[str] = set()
         self.failed: set[str] = set()
 
     def pytest_collection_finish(self, session) -> None:
         self.data["collected"] = len(session.items)
+        self.data["test_report"]["collection_complete"] = True
+        self.data["test_report"]["items"] = [
+            {"nodeid": item.nodeid, "originalname": getattr(item, "originalname", None),
+             "definition_lineno": item.location[1] + 1 if item.location[1] is not None else None}
+            for item in session.items]
 
     def pytest_collectreport(self, report) -> None:
+        if report.failed or report.skipped:
+            self.data["test_report"]["collection_issues"].append(
+                {"nodeid": report.nodeid, "outcome": report.outcome})
         if report.failed:
             crash = getattr(report.longrepr, "reprcrash", None)
             message = str(getattr(crash, "message", report.longrepr)).strip()
@@ -48,6 +59,10 @@ class Reporter:
     def pytest_runtest_makereport(self, item, call):
         result = yield
         report = result.get_result()
+        self.data["test_report"]["phases"].append({
+            "nodeid": report.nodeid, "when": report.when, "outcome": report.outcome,
+            "xfail": hasattr(report, "wasxfail") or str(report.longrepr).startswith("[XPASS(strict)]"),
+        })
         if report.skipped or hasattr(report, "wasxfail") or str(report.longrepr).startswith("[XPASS(strict)]"):
             self.skipped.add(report.nodeid)
         elif report.failed:
@@ -60,8 +75,6 @@ class Reporter:
             else:
                 kind = "runtime"
             self.data["errors"].append(kind)
-        elif report.when == "call" and report.passed:
-            self.data["passed"] += 1
 
 
 def main() -> None:
@@ -87,6 +100,18 @@ def main() -> None:
         "-q", "--tb=short", "--disable-warnings", "-p", "no:cacheprovider",
         "-c", config_path, "--confcutdir", tests, tests,
     ], plugins=[reporter])
+    # Count execution-valid test cases, not successful call phases whose
+    # fixtures may subsequently fail during teardown.
+    phases_by_node: dict[str, list[dict[str, Any]]] = {}
+    for phase in reporter.data["test_report"]["phases"]:
+        phases_by_node.setdefault(phase["nodeid"], []).append(phase)
+    reporter.data["passed"] = sum(
+        len(phases) == 3
+        and {p["when"] for p in phases} == {"setup", "call", "teardown"}
+        and all(p["outcome"] == "passed" and not p["xfail"] for p in phases)
+        for phases in phases_by_node.values()
+    )
+    reporter.data["test_report"]["passed_count_policy"] = "all_three_phases_passed_no_xfail"
     reporter.data["skipped"] = len(reporter.skipped)
     reporter.data["failed"] = len(reporter.failed)
     Path(report_path).write_text(json.dumps(reporter.data))

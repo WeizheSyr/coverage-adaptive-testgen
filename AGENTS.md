@@ -77,3 +77,14 @@ V5 heldout60 is complete and FAILED coverage and actualcodeelimination gates.
 Read docs/module-elimination-heldout-v5-decision.md before further work. No seal.
 Alladaptive sentheldout views deletezerooriginalstatementheads; do not attribute
 inputpass to elimination. Subsequent tuning onthese6modules is development.
+
+V6 implementation now passes387tests (no skips), Ruff and mypy46srcfiles.
+See docs/module-elimination-v6-protocol.md and configs/module-elimination-dev-v6.json.
+Common passing-test-subset admission preservesrawcandidatevalidity, executes
+selectedsubsetafresh and stablewhole-suite replay beforecoverageadmission.
+Adaptive usescriterion/control/lexicalevidence +ASTorigins; requirepositive
+originalstatementdeletion ANDtoken saving, preservetargets/docstrings, fallback
+onunresolvedpositivedestinations. Sixpreviousmodules aredevelopment,120runs
+prospective; noV6paidrunsyet. Freeze cleanruntime+finalpreflight beforelaunch.
+FormalV5tooling proofs cannotbe relabelled asV6. Source-only nextvalidation
+selection isfixedinconfigs/module-elimination-validation-selection-v6.json.

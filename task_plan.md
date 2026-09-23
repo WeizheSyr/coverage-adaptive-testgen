@@ -14,7 +14,11 @@ Original paper numbers are trend references only. Prior release is preserved bel
 - [ ] Freeze formal protocol; update project/Vault memory and verified Git handoff.
 
 Status: V5 heldout60 completed; coverage and genuine elimination gates FAIL.
-Do not seal. Diagnose and improve; subsequent use of heldout is development.
+Do not seal. V6 common test-level admission + criterion/AST reconstruction
+implemented;120run prospective development matrix declared, NOT launched.
+387fulltests/no skips,Ruff/mypy pass; independentreviewfixes complete.
+Cleanfreeze/finalpreflight next. Subsequent use
+of the formerheldout is development.
 
 Historical progression: v2 all36 canonically remeasured;109acceptedprefixesverified. V3all60complete:
 actualsourcegatepasses13.66%ownpostgain,butinputgatefails robustly(+1.634–4.563%

@@ -252,6 +252,7 @@ class Runner:
             for key in ("collected", "passed", "failed", "skipped"):
                 setattr(result, key, int(report[key]))
             errors = report["errors"]
+            result.details["test_report"] = report.get("test_report")
             if errors:
                 result.outcome = next((kind for kind in ("syntax", "import", "collection", "assertion", "runtime")
                                        if kind in errors), "runtime")

@@ -314,27 +314,36 @@ def test_actual_dev_v2_failure_snapshots_restore_output_definitions(run_id, roun
     source = (Path(state["config"]["project_root"]) / row["module"]).read_text()
     view = build_adaptive_context(source, row["context_qualname"], missing, path=row["module"])
     assert required <= set(view.retained_lines)
-    check_maps(source, view)
+    check_public_maps(source, view)
     if "flutils" in row["module"]:
         assert len(view.metadata["retained_statement_lines"]) < 30  # Full function has 39.
         assert 255 not in view.retained_lines  # Covered sibling minor-prerelease result.
 
 
 
+def check_public_maps(source, view):
+    if not view.metadata.get("renderer", "").startswith("ast.unparse"):
+        check_maps(source, view)
+        return
+    original = {node.lineno for node in ast.walk(ast.parse(source)) if isinstance(node, ast.stmt)}
+    assert view.metadata["line_map"] == [None] * len(view.text.splitlines())
+    assert all(item["original_line"] is None or item["original_line"] in original
+               for item in view.metadata["statement_origins"])
+    assert len(view.metadata["statement_origins"]) == sum(isinstance(node, ast.stmt)
+                                                        for node in ast.walk(ast.parse(view.text)))
+
+
 def test_public_no_expansion_gate_uses_full_source_and_truthful_selected_maps():
     source = "def f(x):\n    if x:\n        out = 1\n    else:\n        out = 2\n    result = str(out)\n    return result\n"
     view = build_adaptive_context(source, "f", {Target("fixture.py", 3)}, path="fixture.py")
-    assert view.text == source and view.retained_lines == list(range(1, 8))
-    assert view.metadata["line_map"] == list(range(1, 8))
-    assert view.fallback_reason == "no source token saving"
-    assert not view.metadata["proposal_used"]
-    assert view.metadata["selected_source_tokens"] <= view.metadata["proposed_source_tokens"]
-    assert view.metadata["retained_statement_lines"] == view.metadata["original_statement_lines"]
-    assert view.metadata["output_added_statement_lines"] == []
-    assert view.metadata["unused_reduction_proposal"]["deleted_statement_heads"] == 1
-    assert 5 not in view.metadata["unused_reduction_proposal"]["retained_statement_lines"]
+    assert view.retained_lines == [1, 2, 3, 6, 7]
+    assert view.fallback_reason is None and view.metadata["proposal_used"]
+    assert view.metadata["selected_source_tokens"] < view.metadata["full_source_tokens"]
+    assert view.metadata["proposed_deleted_statement_heads"] == 1
+    assert {3, 6, 7} <= set(view.metadata["retained_statement_lines"])
+    assert 5 not in view.metadata["retained_statement_lines"]
     assert build_adaptive_context(source, "f", {Target("fixture.py", 3)}, path="fixture.py") == view
-    check_maps(source, view)
+    check_public_maps(source, view)
 
 
 def test_public_gate_preserves_fallback_precedence_and_special_token_literals():
@@ -342,7 +351,7 @@ def test_public_gate_preserves_fallback_precedence_and_special_token_literals():
     view = build_adaptive_context(source, None, {Target("fixture.py", 1)}, path="fixture.py")
     assert view.text == source
     assert view.fallback_reason == "module/class reference view"
-    assert view.metadata["source_selection_reason"] == "no source token saving"
+    assert view.metadata["source_selection_reason"] == "module/class reference view"
     assert set(view.retained_lines) == {1, 2}
     check_maps(source, view)
 
@@ -367,7 +376,7 @@ def test_v4_short_function_savings_pass_same_strict_token_gate():
               "        return -1\n    return x + 1\n")
     view = build_adaptive_context(source, "f", {Target("fixture.py", 5)}, path="fixture.py")
     assert view.metadata["proposal_used"]
-    assert view.retained_lines == [1, 2, 5]
+    assert view.retained_lines == [1, 2, 4, 5]
     assert view.metadata["selected_source_tokens"] < view.metadata["full_source_tokens"]
     assert len(view.metadata["retained_statement_lines"]) < len(view.metadata["original_statement_lines"])
-    check_maps(source, view)
+    check_public_maps(source, view)

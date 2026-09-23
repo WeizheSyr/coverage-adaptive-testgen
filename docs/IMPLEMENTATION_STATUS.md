@@ -16,6 +16,13 @@ Thonny compatibility issue was corrected in two preserved Conda clones; final
 remains an unsealed candidate pending further method development; no formal
 generation has started. Preparatory correctness checks do not establish efficacy.
 
+V6 development implementation now passes387tests/no skips, Ruff and mypy46srcfiles,
+including canonical/native integration. Common verified test-subset admission and
+genuine-deletion-only criterion/AST reconstruction are documented in
+[module-elimination-v6-protocol.md](module-elimination-v6-protocol.md). Its120run
+six-module development matrix is prospective; clean freeze and final preflight
+are required before launch. V5 failedheldout evidence is retained.
+
 ---
 
 # Verified delivery: M0–M6

@@ -21,6 +21,7 @@ from adaptive_testgen.context.dependencies import StaticDependencyProvider
 from adaptive_testgen.context.targets import render_targets
 from adaptive_testgen.execution import Runner
 from adaptive_testgen.generation.models import Model, ProviderFailure, ReplayModel
+from adaptive_testgen.generation.salvage import salvage_candidate
 from adaptive_testgen.runtime.budget import BudgetExhausted
 from adaptive_testgen.runtime.storage import RunStore, atomic_json
 from adaptive_testgen.schema import Coverage, ExecutionResult, Target, stable_hash
@@ -558,7 +559,6 @@ class GenerationRun:
                         file_index += 1
                         name = f"test_generated_{file_index:04d}.py"
                     candidate["filename"] = name
-                    proposed = {**state["suite"], name: code}
                     candidate["code"] = code
                     candidate["assertion_count"] = sum(
                         isinstance(n, ast.Assert) for n in ast.walk(ast.parse(code))
@@ -567,8 +567,26 @@ class GenerationRun:
                     self.check_universe(result, coverage, f"candidate_{round_id}")
                     candidate["execution"] = result.to_dict()
                     candidate["outcome"] = result.outcome
-                    gain = result.coverage.covered - coverage.covered
-                    if result.outcome == "passed" and gain:
+                    # Keep original candidate validity and code intact. A selected
+                    # test subset is a separate admission artifact, never a passed
+                    # relabelling of the model's failing candidate.
+                    admission_result = result
+                    admission_code = code
+                    if result.outcome != "passed":
+                        salvage = salvage_candidate(code, result, name)
+                        candidate["salvage"] = salvage
+                        if salvage["eligible"]:
+                            admission_code = salvage["code"]
+                            admission_result = await self.execute(
+                                {name: admission_code}, stable=False
+                            )
+                            self.check_universe(
+                                admission_result, coverage, f"salvage_{round_id}"
+                            )
+                            candidate["salvage_execution"] = admission_result.to_dict()
+                    gain = admission_result.coverage.covered - coverage.covered
+                    if admission_result.outcome == "passed" and gain:
+                        proposed = {**state["suite"], name: admission_code}
                         replay = await self.execute(proposed, stable=True)
                         self.check_universe(replay, coverage, f"admission_{round_id}")
                         candidate["suite_replay"] = replay.to_dict()
@@ -580,6 +598,15 @@ class GenerationRun:
                             state["suite"] = proposed
                             state["coverage"] = replay.coverage.to_dict()
                             candidate["accepted"] = True
+                            candidate["admission_code"] = admission_code
+                            candidate["admission_policy"] = (
+                                "passing_test_subset_v1" if admission_code != code
+                                else "whole_candidate"
+                            )
+                            candidate["admission_assertion_count"] = sum(
+                                isinstance(n, ast.Assert)
+                                for n in ast.walk(ast.parse(admission_code))
+                            )
                             accepted_gain = replay.coverage.covered - coverage.covered
                             candidate["gain"] = Coverage(accepted_gain, accepted_gain).to_dict()
                     feedback = (

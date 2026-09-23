@@ -248,3 +248,39 @@ V5 is not accepted for formal sealing. Preserve all evidence; diagnose black
 parser zero-accepted failures and elimination closure independently. Any further
 changes using this set are development; it cannot remain untouched confirmation.
 Formal480 candidate and preflights remain preparatory, no paid formal launch.
+
+## Post-failure continuation
+
+Failedheldout decision committed/pushed2772e5a, remoteSHA verified. Strictbundle
+artifacts/reports/module-elimination-heldout-v5-strict rebuilt6artifacts byteidentically;
+8Vaultnotes installed/verified using/tmp/utg-heldout-v5-failed-sync-3oehl0ki/install.py.
+Machine no-lockdecision artifacts/module-elimination-heldout-v5-decision/decision.json.
+Offlineblack salvage diagnostic: three failingrawcandidates had passingtestsubsets,
+each passed2freshoriginalSUTreplays (adaptive87/102lines+23/31branches,
+full78/102+15/31,cfg50/102+7/31). NoAPI. Seeheldout-v5-black-diagnostic.
+Implementation IN PROGRESS, NOT VERIFIED: common structuredpytest test-level
+admission; preserve rawcandidate failures and independentlyverify transformedsubset
+and stablecombinedsuite. Rootownsengine/newengine_salvage tests; benchmarkagent
+ownsworker/runner/generation.salvage andselector tests. Codeagent evaluates
+closure/ASTrender variants offline inheldout-v5-elimination-diagnostic; noalgorithm
+selectedyet. Paperagent sources fresh3project validation sample excluding6used
+and12formalprojects. Do not launchpaidrun fromdirtymain or reuse oldrunIDs.
+
+V6development config/protocol drafted prospectively:120runs=6modules×4arms×5,
+samefixedinput/coverage/sourcegates,USD30summedcaps. configs/module-elimination-dev-v6.json,
+docs/module-elimination-v6-protocol.md. Notlaunched. Commonadmission implemented;
+root engine/report and newtests/test_engine_salvage.py preserve rawvalidity plus
+separate admission_code/salvage_execution. Reviewcaught/fixed teardownfailedtest
+count and retained-history stage aftersubsetadmission.27focusedtests pass,
+root3srcRuff/mypy pass. Agent36executiontests and automatic3historicalsubset
+sandboxproofs passed. AdaptiveV6criterion+ASTimplementation stillunderway.
+Freshsource-only3projectdraft (pypara/isort/dataclasses-json) excludes18current
+projects and hasnoidentityoverlapwith72+16historicalpilot; nontrivialremainingPY
+modules absentunderdeclaredeligibility. Fullvalidationpreflight pending.
+
+V6finalfullverification PASSED387tests/0skips95.23s;Ruff/mypy46srcfilespass.
+artifacts/verification/v6/final-checks.json binds final-input-hashes.json andlog;
+alltestedsource/testhashes unchanged. Invalidpositivebranchdestination failclosed
+fix included. Earlierv6full-checks.log380pass preserved aspre-fixsnapshot.
+Next freezecommit/worktree, final6canonicalcells+24payloadpreflight, launch120
+serial withmainabsolutecampaign. NoV6APIyet.

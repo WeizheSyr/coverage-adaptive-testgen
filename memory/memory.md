@@ -1,3 +1,12 @@
+# V6 continuation in progress
+
+V6commonpassing-testadmission and criterion/AST genuine-deletion reconstruction
+implemented;387tests/no skips,Ruff,mypy46srcfiles pass with source/testhashes
+unchanged. Positivebranchdestinationfallback fixedandtested. Prospective120run
+6moduledevelopment protocol/configwritten; noAPIstarted. Freeze+finalpreflight
+needed beforepaidlaunch. Evidence artifacts/verification/v6/final-checks.json.
+OriginalV5failedheldout remainsunchanged below.
+
 # Latest decision: V5 held-out failed
 
 60/60 heldout complete; input gate passes but coverage and actual code-elimination
