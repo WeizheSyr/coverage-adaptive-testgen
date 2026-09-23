@@ -1,0 +1,578 @@
+"""Nested generation/repair loop with original-source execution and durable state."""
+
+from __future__ import annotations
+
+import ast
+import asyncio
+import json
+import re
+import subprocess
+import sys
+import time
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+from pathlib import Path
+from typing import Any
+
+from adaptive_testgen.analysis.source import select_target
+from adaptive_testgen.context import LLMLingua2Compressor, LLMLingua2Config, build_context
+from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
+from adaptive_testgen.context.dependencies import StaticDependencyProvider
+from adaptive_testgen.execution import Runner
+from adaptive_testgen.generation.models import Model, ReplayModel
+from adaptive_testgen.runtime.budget import BudgetExhausted
+from adaptive_testgen.runtime.storage import RunStore, atomic_json
+from adaptive_testgen.schema import Coverage, ExecutionResult, Target, stable_hash
+
+
+@dataclass
+class RunConfig:
+    project_root: str
+    target_file: str
+    qualname: str | None = None
+    module_name: str | None = None
+    strategy: str = "cfg"
+    history: str = "reset"
+    dependencies: str = "prefetch"
+    max_rounds: int = 20
+    max_stagnation: int = 5
+    max_format_repairs: int = 2
+    max_tool_rounds: int = 4
+    stability_repeats: int = 2
+    timeout: float = 30.0
+    python: str = sys.executable
+    backend: str = "bubblewrap"
+    repeat: int = 0
+    budget_label: str = "default"
+    model_identity: str = "replay"
+    initial_tests: dict[str, str] | None = None
+    compression: dict[str, Any] | None = None
+    compression_runtime: dict[str, Any] | None = None
+    history_seed: list[dict[str, str]] | None = None
+    intervention: str | None = None
+    max_usd: float = 0.25
+    max_tokens: int = 100000
+    max_calls: int = 40
+    wall_seconds: float = 600.0
+
+    def validate(self) -> None:
+        if self.strategy not in {"full", "cfg", "dependency", "llmlingua2"}:
+            raise ValueError("Unknown context strategy")
+        if self.strategy == "llmlingua2" and not self.compression:
+            raise ValueError("Compression configuration required")
+        if min(self.max_usd, self.max_tokens, self.max_calls, self.wall_seconds) <= 0:
+            raise ValueError("Run budgets must be positive")
+        if self.history not in {"retain", "reset"}:
+            raise ValueError("Unknown history policy")
+        if self.dependencies not in {"prefetch", "demand", "hybrid"}:
+            raise ValueError("Unknown dependency policy")
+        if min(self.max_rounds, self.max_stagnation, self.max_tool_rounds) < 1:
+            raise ValueError("Loop bounds must be positive")
+        if self.max_format_repairs < 0 or self.stability_repeats < 2:
+            raise ValueError("Invalid repair/replay limit")
+        root = Path(self.project_root).resolve()
+        target = (root / self.target_file).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            raise ValueError("Target must be a file inside the project")
+
+
+def project_hashes(root: Path) -> dict[str, str]:
+    ignored = {
+        ".git",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".venv",
+        "artifacts",
+    }
+    hashes = {}
+    for file in sorted(root.rglob("*")):
+        relative = file.relative_to(root)
+        if any(p in ignored or p.startswith(".env") for p in relative.parts):
+            continue
+        if file.is_file():
+            if file.is_symlink():
+                raise ValueError(f"Project symlink needs explicit preparation: {relative}")
+            hashes[str(relative)] = sha256(file.read_bytes()).hexdigest()
+    return hashes
+
+
+def code_provenance() -> dict[str, Any]:
+    root = Path(__file__).resolve().parents[3]
+
+    def git(*args: str) -> str:
+        result = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+        return result.stdout.strip() if result.returncode == 0 else "unavailable"
+
+    files = {
+        str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
+        for p in (root / "src").rglob("*.py")
+    }
+    return {
+        "commit": git("rev-parse", "HEAD"),
+        "dirty": bool(git("status", "--porcelain")),
+        "diff_hash": sha256(git("diff", "HEAD").encode()).hexdigest(),
+        "source_files": files,
+    }
+
+
+def extract_test(text: str) -> str:
+    fenced = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, re.DOTALL)
+    code = "\n\n".join(fenced) if fenced else text.strip()
+    tree = ast.parse(code)
+    if not any(
+        isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith("test_")
+        for n in ast.walk(tree)
+    ):
+        raise ValueError("Response contains no test function")
+    return code + "\n"
+
+
+GET_INFO = {
+    "type": "function",
+    "name": "get_info",
+    "description": "Read project-local symbol source.",
+    "parameters": {
+        "type": "object",
+        "properties": {"module": {"type": "string"}, "symbol": {"type": "string"}},
+        "required": ["module", "symbol"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+
+
+class GenerationRun:
+    def __init__(
+        self,
+        config: RunConfig,
+        model: Model,
+        output: Path,
+        *,
+        execution_semaphore: asyncio.Semaphore | None = None,
+    ):
+        config.validate()
+        self.config, self.model, self.output = config, model, output
+        self.root = Path(config.project_root).resolve()
+        self.source = (self.root / config.target_file).read_text()
+        self.runner = Runner(self.root, config.python, config.timeout, backend=config.backend)
+        self.provider = StaticDependencyProvider(self.root)
+        self.execution_semaphore = execution_semaphore or asyncio.Semaphore(1)
+        self.run_id = stable_hash(asdict(config))[:24]
+        self.compressor: LLMLingua2Compressor | SubprocessLLMLingua2Compressor | None = None
+        if config.compression:
+            if config.compression_runtime:
+                self.compressor = SubprocessLLMLingua2Compressor(
+                    LLMLingua2Config(**config.compression), **config.compression_runtime
+                )
+            else:
+                self.compressor = LLMLingua2Compressor(LLMLingua2Config(**config.compression))
+        ledger = getattr(model, "ledger", None)
+        if ledger:
+            ledger.configure_run(
+                self.run_id,
+                max_usd=config.max_usd,
+                max_tokens=config.max_tokens,
+                max_calls=config.max_calls,
+                wall_seconds=config.wall_seconds,
+            )
+
+    def scoped(self, coverage: Coverage) -> Coverage:
+        node = select_target(ast.parse(self.source), self.config.qualname)
+        start = min(
+            [getattr(node, "lineno", 1), *[d.lineno for d in getattr(node, "decorator_list", [])]]
+        )
+        end = getattr(node, "end_lineno", len(self.source.splitlines()))
+        universe = {
+            t
+            for t in coverage.universe
+            if t.path == self.config.target_file and start <= t.line <= end
+        }
+        return Coverage(universe, coverage.covered & universe)
+
+    async def _thread(self, function: Any, *args: Any) -> Any:
+        async with self.execution_semaphore:
+            worker = asyncio.create_task(asyncio.to_thread(function, *args))
+            try:
+                return await asyncio.shield(worker)
+            except asyncio.CancelledError:
+                # A thread cannot be cancelled; hold its slot until runner timeout/cleanup completes.
+                while not worker.done():
+                    try:
+                        await asyncio.shield(worker)
+                    except asyncio.CancelledError:
+                        continue
+                    except Exception:
+                        break
+                # Retrieve a possible worker exception without replacing cancellation.
+                if not worker.cancelled():
+                    worker.exception()
+                raise
+
+    async def execute(self, tests: dict[str, str], *, stable: bool) -> ExecutionResult:
+        if stable:
+            result = await self._thread(
+                self.runner.stable_suite,
+                tests,
+                [self.config.target_file],
+                self.config.stability_repeats,
+            )
+        else:
+            result = await self._thread(self.runner.run, tests, [self.config.target_file])
+        result.coverage = self.scoped(result.coverage)
+        return result
+
+    def active_context_target(
+        self, coverage: Coverage
+    ) -> tuple[str | None, set[Target], dict[str, Any]]:
+        """Choose a prompt scope without changing the module's evaluation/budget unit."""
+        missing = {t for t in coverage.missing if t.path == self.config.target_file}
+        if self.config.qualname is not None:
+            return self.config.qualname, missing, {
+                "policy": "configured_callable", "qualname": self.config.qualname,
+                "remaining_targets": len(missing),
+            }
+        candidates: list[tuple[str, int, int, int]] = []
+
+        def collect(body: list[ast.stmt], prefix: str = "") -> None:
+            for node in body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    start = min([node.lineno, *[d.lineno for d in node.decorator_list]])
+                    candidates.append((prefix + node.name, node.lineno, start,
+                                       node.end_lineno or node.lineno))
+                    # Nested definitions belong to their enclosing outer callable.
+                elif isinstance(node, ast.ClassDef):
+                    collect(node.body, prefix + node.name + ".")
+
+        collect(ast.parse(self.source).body)
+        outside = {t for t in missing if not any(start <= t.line <= end
+                                                for _, _, start, end in candidates)}
+        policy = "most_remaining_targets_then_source_line"
+        if outside or not missing or not candidates:
+            reason = "outside_callable_targets" if outside else "no_remaining_callable_targets"
+            return None, missing, {
+                "policy": policy, "qualname": None, "fallback_reason": reason,
+                "remaining_targets": len(missing),
+                "outside_callable_targets": Coverage(outside).to_dict()["universe"],
+            }
+        ranked = [(sum(start <= t.line <= end for t in missing), line, name, start, end)
+                  for name, line, start, end in candidates]
+        count, line, name, start, end = min(ranked, key=lambda item: (-item[0], item[1]))
+        scoped_missing = {t for t in missing if start <= t.line <= end}
+        qualname = f"{name}@{line}"
+        return qualname, scoped_missing, {
+            "policy": policy, "qualname": qualname, "start_line": start, "end_line": end,
+            "remaining_targets": count, "module_remaining_targets": len(missing),
+        }
+
+    def prompt(self, coverage: Coverage) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        active_qualname, active_missing, selection = self.active_context_target(coverage)
+        view = build_context(
+            self.source,
+            active_qualname,
+            active_missing,
+            "full" if self.config.strategy == "llmlingua2" else self.config.strategy,
+            path=self.config.target_file,
+        )
+        if self.config.strategy == "llmlingua2":
+            assert self.compressor is not None
+            view = self.compressor.compress(view)
+        bundle = self.provider.provide(
+            self.config.target_file, active_qualname, self.config.dependencies
+        )
+        targets = Coverage(active_missing).to_dict()["universe"]
+        module = self.config.module_name or self.config.target_file.removeprefix(
+            "src/"
+        ).removesuffix(".py").replace("/", ".")
+        if module.endswith(".__init__"):
+            module = module.removesuffix(".__init__")
+        instructions = (
+            "Generate executable pytest tests for the ORIGINAL project. Reply with only Python code "
+            "or a Python fenced block. Import the original module; never paste/reimplement the SUT. "
+            "Keep meaningful assertions. Do not modify source files or access network. "
+            "The view is a possibly incomplete prompt-only excerpt, not executable replacement code. "
+            "Use the remaining line/branch targets to seek new coverage. Tests run in fresh processes."
+        )
+        content = (
+            f"Module: {module}\nTarget: {active_qualname or '<module>'}\n"
+            f"Remaining original targets: {json.dumps(targets)}\n"
+            f"Module/class support:\n{view.metadata.get('support_context', '')}\n"
+            f"Source view:\n{view.text}\nDependency summary:\n{bundle.text}"
+        )
+        return [
+            {"role": "system", "content": instructions},
+            {"role": "user", "content": content},
+        ], {
+            "view": asdict(view),
+            "active_target": selection,
+            "dependencies": {
+                "mode": bundle.mode,
+                "records": [r.to_dict() for r in bundle.records],
+                "missing": bundle.missing,
+            },
+        }
+
+    def save(self, store: RunStore, state: dict[str, Any]) -> None:
+        if isinstance(self.model, ReplayModel):
+            state["replay_index"] = self.model.index
+        store.save(state)
+
+    async def run(self) -> dict[str, Any]:
+        fingerprints = {
+            "config": stable_hash(asdict(self.config)),
+            "project": project_hashes(self.root),
+            "generator": code_provenance(),
+        }
+        # Environment identity follows the chosen SUT interpreter, not the orchestrator.
+        env = subprocess.run(
+            [self.config.python, "-m", "pip", "freeze", "--all"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        interpreter = subprocess.run(
+            [
+                self.config.python,
+                "-c",
+                "import sys,platform; print(sys.version); print(platform.platform())",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        conda_metadata = Path(self.config.python).resolve().parent.parent / "conda-meta"
+        conda_records = {
+            p.name: sha256(p.read_bytes()).hexdigest()
+            for p in sorted(conda_metadata.glob("*.json"))
+        }
+        fingerprints["environment"] = stable_hash(
+            {"pip": env.stdout.splitlines(), "python": interpreter.stdout, "conda": conda_records}
+        )
+        with RunStore(self.output) as store:
+            state = store.load()
+            if state:
+                if state["fingerprints"] != fingerprints:
+                    raise ValueError("Resume refused: source/config/code/environment changed")
+                if state.get("result"):
+                    atomic_json(self.output / "result.json", state["result"])
+                    atomic_json(self.output / "accepted_suite.json", state["suite"])
+                    return dict(state["result"])
+                if isinstance(self.model, ReplayModel):
+                    self.model.index = state["replay_index"]
+                recover = getattr(self.model, "recover", None)
+                if recover:
+                    recover(self.run_id)
+            else:
+                universe = self.scoped(
+                    await self._thread(self.runner.probe, [self.config.target_file])
+                )
+                if not universe.universe:
+                    raise ValueError("No executable coverage targets")
+                initial = self.config.initial_tests or {}
+                baseline = await self.execute(initial, stable=True) if initial else None
+                if baseline and baseline.outcome != "passed":
+                    raise ValueError(f"Initial suite invalid: {baseline.outcome}")
+                coverage = baseline.coverage if baseline else universe
+                messages, context = self.prompt(coverage)
+                if self.config.history_seed:
+                    messages = [messages[0], *self.config.history_seed, messages[1]]
+                state = {
+                    "run_id": self.run_id,
+                    "fingerprints": fingerprints,
+                    "config": asdict(self.config),
+                    "round": 0,
+                    "session": 0,
+                    "stagnation": 0,
+                    "format_errors": 0,
+                    "tool_rounds": 0,
+                    "suite": initial.copy(),
+                    "initial_coverage": coverage.to_dict(),
+                    "coverage": coverage.to_dict(),
+                    "messages": messages,
+                    "contexts": [context],
+                    "candidates": [],
+                    "pending": None,
+                    "started_at": time.time(),
+                }
+                atomic_json(self.output / "config.json", asdict(self.config))
+                self.save(store, state)
+            stop = "round_limit"
+            while state["round"] < self.config.max_rounds:
+                coverage = Coverage.from_dict(state["coverage"])
+                if time.time() - state["started_at"] >= self.config.wall_seconds:
+                    stop = "wall_budget"
+                    break
+                if not coverage.missing:
+                    stop = "targets_complete"
+                    break
+                if state["stagnation"] >= self.config.max_stagnation:
+                    stop = "stagnation"
+                    break
+                if state["pending"] is None:
+                    try:
+                        reply = await self.model.generate(
+                            state["messages"],
+                            run_id=self.run_id,
+                            tools=[GET_INFO]
+                            if self.config.dependencies in {"demand", "hybrid"}
+                            else None,
+                            sampling=state["format_errors"] > 0,
+                            purpose="format_repair" if state["format_errors"] else "generation",
+                        )
+                    except BudgetExhausted:
+                        stop = "budget"
+                        break
+                    state["pending"] = {
+                        "text": reply.text,
+                        "tool_calls": reply.tool_calls,
+                        "usage": asdict(reply.usage),
+                        "raw": reply.raw,
+                    }
+                    self.save(store, state)
+                pending = state["pending"]
+                if pending["tool_calls"]:
+                    state["tool_rounds"] += 1
+                    if state["tool_rounds"] > self.config.max_tool_rounds:
+                        stop = "tool_limit"
+                        break
+                    for call in pending["tool_calls"]:
+                        # Retain Responses function-call items and matching outputs verbatim.
+                        state["messages"].append(call)
+                        try:
+                            if call["name"] != "get_info":
+                                raise ValueError("Unknown tool")
+                            arguments = json.loads(call["arguments"])
+                            record = self.provider.lookup(arguments["module"], arguments["symbol"])
+                            value = record.to_dict()
+                        except (ValueError, KeyError, LookupError, OSError, SyntaxError) as error:
+                            value = {"error": str(error)}
+                        state["messages"].append(
+                            {
+                                "type": "function_call_output",
+                                "call_id": call["call_id"],
+                                "output": json.dumps(value),
+                            }
+                        )
+                    state["pending"] = None
+                    self.save(store, state)
+                    continue
+                state["messages"].append({"role": "assistant", "content": pending["text"]})
+                round_id = state["round"]
+                candidate: dict[str, Any] = {
+                    "round": round_id,
+                    "session": state["session"],
+                    "usage": pending["usage"],
+                    "accepted": False,
+                    "elapsed": time.time() - state["started_at"],
+                }
+                try:
+                    code = extract_test(pending["text"])
+                except (SyntaxError, ValueError) as error:
+                    state["format_errors"] += 1
+                    candidate.update(outcome="syntax", error=str(error))
+                    feedback = f"Formatting failure: {error}. Return complete pytest Python code."
+                else:
+                    state["format_errors"] = 0
+                    name = f"test_generated_{round_id:04d}.py"
+                    if name in state["suite"]:
+                        raise ValueError("Generated filename collides with initial suite")
+                    proposed = {**state["suite"], name: code}
+                    candidate["code"] = code
+                    candidate["assertion_count"] = sum(
+                        isinstance(n, ast.Assert) for n in ast.walk(ast.parse(code))
+                    )
+                    result = await self.execute({name: code}, stable=False)
+                    candidate["execution"] = result.to_dict()
+                    candidate["outcome"] = result.outcome
+                    gain = result.coverage.covered - coverage.covered
+                    if result.outcome == "passed" and gain:
+                        replay = await self.execute(proposed, stable=True)
+                        candidate["suite_replay"] = replay.to_dict()
+                        if (
+                            replay.outcome == "passed"
+                            and coverage.covered <= replay.coverage.covered
+                            and replay.coverage.covered - coverage.covered
+                        ):
+                            state["suite"] = proposed
+                            state["coverage"] = replay.coverage.to_dict()
+                            candidate["accepted"] = True
+                            accepted_gain = replay.coverage.covered - coverage.covered
+                            candidate["gain"] = Coverage(accepted_gain, accepted_gain).to_dict()
+                    feedback = (
+                        "Candidate passed but no stable new coverage."
+                        if result.outcome == "passed"
+                        else f"Execution {result.outcome}:\n{result.stdout}\n{result.stderr}"
+                    )
+                state["round"] += 1
+                state["pending"] = None
+                candidate["elapsed"] = time.time() - state["started_at"]
+                candidate["coverage_after"] = state["coverage"]
+                ledger = getattr(self.model, "ledger", None)
+                if ledger:
+                    snapshot = ledger.snapshot()
+                    own = {
+                        k: v for k, v in snapshot["requests"].items() if v["run_id"] == self.run_id
+                    }
+                    candidate["budget_after"] = ledger.totals(
+                        {"limits": snapshot["limits"], "requests": own}
+                    )
+                state["candidates"].append(candidate)
+                if candidate["accepted"]:
+                    state["stagnation"] = 0
+                    state["tool_rounds"] = 0
+                    updated = Coverage.from_dict(state["coverage"])
+                    messages, context = self.prompt(updated)
+                    state["contexts"].append(context)
+                    if self.config.history == "reset":
+                        state["session"] += 1
+                        state["messages"] = messages
+                    else:
+                        state["messages"].append(
+                            {"role": "user", "content": messages[1]["content"]}
+                        )
+                else:
+                    state["stagnation"] += 1
+                    state["messages"].append({"role": "user", "content": feedback})
+                self.save(store, state)
+                store.event(
+                    "candidate",
+                    run_id=self.run_id,
+                    round=round_id,
+                    accepted=candidate["accepted"],
+                    outcome=candidate["outcome"],
+                )
+                if state["format_errors"] > self.config.max_format_repairs:
+                    stop = "format_limit"
+                    break
+            if not Coverage.from_dict(state["coverage"]).missing:
+                stop = "targets_complete"
+            # Final metric is a fresh whole-suite replay, never a union of candidate coverage.
+            final = await self.execute(state["suite"], stable=True) if state["suite"] else None
+            final_coverage = (
+                final.coverage
+                if final and final.outcome == "passed"
+                else Coverage(Coverage.from_dict(state["initial_coverage"]).universe, set())
+            )
+            final_ok = not state["suite"] or (final is not None and final.outcome == "passed")
+            result_dict = {
+                "schema_version": 1,
+                "run_id": self.run_id,
+                "config": asdict(self.config),
+                "fingerprints": fingerprints,
+                "stop_reason": stop,
+                "valid": final_ok,
+                "coverage": final_coverage.to_dict(),
+                "initial_coverage": state["initial_coverage"],
+                "final_execution": final.to_dict() if final else None,
+                "candidates": state["candidates"],
+                "contexts": state["contexts"],
+                "accepted_count": sum(c["accepted"] for c in state["candidates"]),
+                "wall_seconds": time.time() - state["started_at"],
+            }
+            result_dict = json.loads(json.dumps(result_dict))
+            state["result"] = result_dict
+            self.save(store, state)
+            atomic_json(self.output / "result.json", result_dict)
+            atomic_json(self.output / "accepted_suite.json", state["suite"])
+            return result_dict

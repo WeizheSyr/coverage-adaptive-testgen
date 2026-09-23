@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "primary": "cfg-reset-prefetch",
+  "mechanism": [
+    {"name":"full-retain-prefetch","strategy":"full","history":"retain","dependencies":"prefetch"},
+    {"name":"full-reset-prefetch","strategy":"full","history":"reset","dependencies":"prefetch"},
+    {"name":"cfg-retain-prefetch","strategy":"cfg","history":"retain","dependencies":"prefetch"},
+    {"name":"cfg-reset-prefetch","strategy":"cfg","history":"reset","dependencies":"prefetch"}
+  ],
+  "dependency": [
+    {"name":"cfg-reset-demand","strategy":"cfg","history":"reset","dependencies":"demand"},
+    {"name":"cfg-reset-hybrid","strategy":"cfg","history":"reset","dependencies":"hybrid"}
+  ],
+  "additional": [
+    {"name":"dependency-reset-prefetch","strategy":"dependency","history":"reset","dependencies":"prefetch"}
+  ],
+  "compression": "LLMLingua-2 full-source baseline requires pinned optional model; see docs/context.md",
+  "unit": "method or whole module according to RunConfig.qualname; budgets shared within each whole-module run",
+  "budget_protocol": "independent runs at each budget; no reuse of suites between variants, budgets or repeats"
+}

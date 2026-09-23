@@ -185,7 +185,7 @@ class StaticDependencyProvider:
                         )
             for ref in ast.walk(target):
                 if isinstance(ref, ast.Name) and isinstance(ref.ctx, ast.Load):
-                    if ref.id in local and ref.id != qualname:
+                    if ref.id in local and ref.id != getattr(target, "name", qualname):
                         requests.add((module_path, ref.id))
                     elif ref.id in imports and imports[ref.id][1] is not None:
                         module, symbol = imports[ref.id]

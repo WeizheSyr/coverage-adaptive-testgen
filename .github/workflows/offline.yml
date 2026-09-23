@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install execution sandbox
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
       - uses: conda-incubator/setup-miniconda@v3
         with:
           activate-environment: adaptive-testgen-ci

@@ -1,0 +1,1 @@
+{"project_root":"tests/fixtures/demo","target_file":"subject.py","qualname":"classify","strategy":"cfg","history":"reset","dependencies":"prefetch","max_rounds":4,"model_identity":"replay"}

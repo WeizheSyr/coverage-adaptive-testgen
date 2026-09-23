@@ -1,0 +1,1 @@
+["from subject import classify\ndef test_positive():\n    assert classify(1) == 'positive'", "from subject import classify\ndef test_other():\n    assert classify(0) == 'other'"]

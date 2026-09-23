@@ -1,0 +1,14 @@
+{
+  "project_root": "tests/fixtures/demo",
+  "target_file": "subject.py",
+  "qualname": "classify",
+  "strategy": "cfg",
+  "history": "reset",
+  "dependencies": "prefetch",
+  "model_identity": "gpt-6-luna:none",
+  "max_rounds": 3,
+  "max_calls": 4,
+  "max_usd": 0.05,
+  "max_tokens": 30000,
+  "wall_seconds": 180
+}
