@@ -58,10 +58,23 @@ def decompose(source: str, qualname: str | None, view: ContextView,
     assert ast.dump(target, include_attributes=False) == ast.dump(normalized, include_attributes=False)
     status = 'full_unchanged' if e == r else (
         'ast_reduced' if view.metadata.get('renderer', '').startswith('ast.unparse') else 'unsupported_non_ast_reduced')
+    g = e
     if status == 'ast_reduced':
         # AST rendering marker must actually describe the selected E bytes.
         parsed = ast.parse(e)
-        assert ast.unparse(parsed)+'\n' == e, 'AST-renderer metadata does not match actual view text'
+        g = ast.unparse(parsed)+'\n'
+        stripped = e.splitlines()
+        declared = view.metadata.get('omitted_branch_placeholder_lines', [])
+        assert isinstance(declared, list) and len(declared) == len(set(declared)), 'Invalid omission declaration'
+        for line in declared:
+            assert type(line) is int and 1 <= line <= len(stripped), 'Invalid omission line'
+            suffix = '  # omitted branch; original behavior unspecified'
+            assert stripped[line-1].endswith(suffix)
+            assert stripped[line-1][:-len(suffix)].strip() == 'pass'
+            origins_at_line = [o for o in view.metadata.get('statement_origins', []) if o.get('rendered_line') == line]
+            assert len(origins_at_line) == 1 and origins_at_line[0].get('kind') == 'Pass' and 'original_line' in origins_at_line[0] and origins_at_line[0]['original_line'] is None, 'Omission marker must have one explicitly synthetic Pass origin'
+            stripped[line-1] = stripped[line-1][:-len(suffix)]
+        assert g == '\n'.join(stripped)+'\n', 'Unaccounted non-AST renderer bytes'
     nodes = [n for n in ast.walk(target) if isinstance(n, ast.stmt)]
     heads = {n.lineno for n in nodes}
     origins = view.metadata.get('statement_origins')
@@ -78,8 +91,12 @@ def decompose(source: str, qualname: str | None, view: ContextView,
             smallest = min((n.end_lineno or n.lineno) - n.lineno for n in owners)
             anchor_heads.update(n.lineno for n in owners if (n.end_lineno or n.lineno) - n.lineno == smallest)
     exposed = heads & (retained | anchor_heads)
-    return {'status': status, 'texts': {'R': r, 'F': f, 'E': e},
+    return {'status': status, 'texts': {'R': r, 'F': f, 'G': g, 'E': e},
             'source_tokens': components(tokens(r), tokens(f), tokens(e), status),
+            'source_rendering': {'G_unannotated_pruned_tokens': tokens(g),
+                'applied_pruning_guard_rewrite_F_minus_G': tokens(f)-tokens(g) if status=='ast_reduced' else 0,
+                'applied_annotation_G_minus_E': tokens(g)-tokens(e) if status=='ast_reduced' else 0,
+                'scope': 'F-E includes annotation cost; F-G isolates fixed AST pruning/guard rewrite, G-E explicit omission markers; full fallback applied zero'},
             'original_statement_nodes': len(nodes), 'original_statement_heads': len(heads),
             'retained_original_statement_heads': len(heads & retained),
             'deleted_original_statement_heads': len(heads-retained),
@@ -207,6 +224,8 @@ def build(audit_paths: list[Path], mode: str, strategies: list[str]) -> dict[str
                                  'module_id': row['module_id'], 'module': row['module'], 'phase': row['phase'],
                                  'state_key': row['state_key'], 'strategy': strategy, 'original_strategy': row['original_strategy'],
                                  'mode': mode, 'status': row['status'], **payload,
+                                 'payload_rendering': {'applied_pruning_guard_rewrite_F_minus_G': values['F']['tokens']-values['G']['tokens'] if row['status']=='ast_reduced' else 0,
+                                     'applied_annotation_G_minus_E': values['G']['tokens']-values['E']['tokens'] if row['status']=='ast_reduced' else 0},
                                  'payload_tokens': components(*(values[k]['tokens'] for k in ('R', 'F', 'E')), row['status'])})
     summaries = []
     groups: dict[tuple, list] = defaultdict(list)

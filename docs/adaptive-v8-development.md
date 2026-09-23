@@ -58,3 +58,34 @@ Replay recorded dirty development provenance; verification/v8/replay-source-equi
 checks all46sourcefiles against committedf3e6801 without relabelling the replay.
 Do not launch another120-run pilot based only on this small correction; evaluate
 the criterion-group opportunity first. No API used.
+
+## Singleton-group opportunity decision
+
+The complete79adaptive postgain instances (40unique source states) were probed
+using every branch singleton, or line singletons when no branches remain. Results:
+`../artifacts/criterion-groups-v8-opportunity/results.json`. Line criteria are
+deferred in the branch probe, not removed from the evaluation universe.
+Per-group reset payloads are shorter, but one call per group would cost7.135x
+(Black) and9.740x (flutils) the original single all-target reset prompt. This is
+a hypothetical repetition cost, not a prediction of actual calls or coverage.
+Black's all-group union removes only13/352original heads. Do not deploy
+unconditional singleton scheduling based on per-prompt savings.
+
+Further offline work compares the cost/information tradeoff in the newer output
+definition closure with the legacy predecessor backbone, and separately measures
+dependency-summary representation overhead. Preserving all output definitions
+is an engineering policy that may be revised transparently; original-program
+execution, stable metrics and honest reporting remain mandatory. Any deliberate
+information removal must be named and tested prospectively, never called lossless
+or inferred to preserve coverage. No new method choice or paid launch yet.
+
+Matched selected-criterion controls clarify the comparison: repeated grouping
+cost affects full too. Local grouped adaptive/full ratios are below1, but do not
+establish actual generation efficiency or justify calling every group.
+
+- ansible/utils/jsonrpc.py: grouped adaptive/full reset-payload ratio 0.914273.
+- blib2to3/pgen2/parse.py: grouped adaptive/full reset-payload ratio 0.916825.
+- codetiming/_timers.py: grouped adaptive/full reset-payload ratio 0.965265.
+- flutils/packages.py: grouped adaptive/full reset-payload ratio 0.874184.
+- pysnooper/utils.py: grouped adaptive/full reset-payload ratio 0.985994.
+- string_utils/validation.py: grouped adaptive/full reset-payload ratio 0.997514.

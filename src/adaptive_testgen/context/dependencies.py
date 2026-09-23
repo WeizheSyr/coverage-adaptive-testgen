@@ -56,6 +56,7 @@ class DependencyBundle:
                 "missing": self.missing,
             },
             sort_keys=True,
+            separators=(",", ":"),
         )
 
 

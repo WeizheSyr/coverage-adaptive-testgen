@@ -25,10 +25,14 @@ def sizes(text: str, encoding: Any) -> dict[str, int]:
 
 def dependency_text(context: dict[str, Any]) -> str:
     dependencies = context["dependencies"]
+    encoding = dependencies.get("encoding", "spaced_json_v1")
+    if encoding not in {"spaced_json_v1", "compact_json_v1"}:
+        raise ValueError(f"Unknown dependency prompt encoding: {encoding}")
     return json.dumps({"summary_kind": "extractive_ast", "mode": dependencies["mode"],
                        "records": [{k: v for k, v in record.items() if k != "source"}
                                    for record in dependencies["records"]],
-                       "missing": dependencies["missing"]}, sort_keys=True)
+                       "missing": dependencies["missing"]}, sort_keys=True,
+                      separators=(",", ":") if encoding == "compact_json_v1" else (", ", ": "))
 
 
 def reconstruct(state: dict[str, Any]) -> list[dict[str, Any]]:

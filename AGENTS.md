@@ -131,3 +131,8 @@ memory/2026-09-23_v8_renderer.md. It is offline development, not a frozen paidme
 Synthetic omittedbranch comments count in tokens and have no original-head credit.
 Criterion-group scheduling is still an offline hypothesis; preserve complete
 coverage universe, shared selection policy and rotation provenance if implemented.
+
+V8 common dependency compaction records dependencies.encoding=compact_json_v1;
+historical unversioned contexts use spaced_json_v1. Preserve both exact audit
+formats. Decomposition includes explicit synthetic annotation costs (R/F/G/E).
+Never mutate tracked files during provenance-sensitive fullchecks; use frozenworktree.

@@ -380,6 +380,7 @@ class GenerationRun:
             "active_target": selection,
             "dependencies": {
                 "mode": bundle.mode,
+                "encoding": "compact_json_v1",
                 "records": [r.to_dict() for r in bundle.records],
                 "missing": bundle.missing,
             },

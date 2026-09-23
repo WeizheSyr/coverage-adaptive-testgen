@@ -1,12 +1,33 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from adaptive_testgen.evaluation.context_audit import (
     audit_sent_contexts,
     dependency_literals,
+    dependency_text,
     reconstruct,
     write_audit,
 )
+
+
+def test_dependency_encoding_preserves_historical_bytes_and_values():
+    dependencies = {'mode': 'prefetch', 'records': [{'symbol': 'f', 'source': 'unused',
+                     'returns': ['"a, b: c"']}], 'missing': []}
+    context = {'dependencies': dependencies}
+    historical = dependency_text(context)
+    assert historical == json.dumps({'summary_kind': 'extractive_ast', 'mode': 'prefetch',
+                                     'records': [{'symbol': 'f', 'returns': ['"a, b: c"']}],
+                                     'missing': []}, sort_keys=True)
+    dependencies['encoding'] = 'compact_json_v1'
+    compact = dependency_text(context)
+    assert json.loads(compact) == json.loads(historical)
+    assert len(compact) < len(historical)
+    assert 'a, b: c' in compact
+    dependencies['encoding'] = 'unknown_future_encoding'
+    with pytest.raises(ValueError, match='Unknown dependency prompt encoding'):
+        dependency_text(context)
 
 
 def fixture(tmp_path: Path):
