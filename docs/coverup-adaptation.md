@@ -98,3 +98,9 @@ or conversion, with `failure_stage`/`error_type`, and the result exposes a
 `worker_stop_cause` pointing to its transport request index. This fix changes no
 prompt or decoding setting. A native failing-test-to-repair integration fixture
 covers the previously missing path.
+
+For integration tests in clean/frozen worktrees, set `COVERUP_TEST_RECEIPT` to the
+absolute prepared source-receipt.json in the main checkout. The test fixture checks
+this prerequisite explicitly; ordinary tests skip the integration suite unless
+`RUN_COVERUP_INTEGRATION=1`. V7 host validation passed all 10 tests in 7.01 seconds;
+the prior seven-test suite also passed in the reconstructed environment.

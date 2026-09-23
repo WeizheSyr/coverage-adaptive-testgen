@@ -9,7 +9,9 @@ conda create -n adaptive-coverup-rebuild --file env-locks/coverup/conda-linux-64
 conda run -n adaptive-coverup-rebuild python -m pip install -r env-locks/coverup/pip-linux-64.txt
 conda run -n adaptive-coverup-rebuild python scripts/prepare-coverup.py --install
 conda run -n adaptive-coverup-rebuild python -m pip check
-RUN_COVERUP_INTEGRATION=1 COVERUP_TEST_PYTHON=/root/miniconda3/envs/adaptive-coverup-rebuild/bin/python \
+RUN_COVERUP_INTEGRATION=1 \
+  COVERUP_TEST_RECEIPT=/root/SANER-2027/coverage-adaptive-testgen/artifacts/baselines/coverup-historical/source-receipt.json \
+  COVERUP_TEST_PYTHON=/root/miniconda3/envs/adaptive-coverup-rebuild/bin/python \
   conda run -n adaptive-testgen python -m pytest tests/test_coverup_adapter.py tests/test_coverup_integration.py -q
 ```
 

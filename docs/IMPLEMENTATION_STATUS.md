@@ -1,15 +1,47 @@
 # Requirements and evidence
 
-Verified freeze: `c5a4dba` (clean detached worktree), 114 tests passed, Ruff and mypy passed on 2026-09-23. Real benchmark pilot is running; results are not yet conclusions.
+Intermediate integration status, 2026-09-23. The last previously verified pilot
+freeze is `c5a4dba` (114 tests, Ruff/mypy clean). Further reporting, timing,
+recovery and baseline changes are being integrated; that count does not certify
+the current working tree. Root final verification and artifact audit are pending.
 
-| Gate | Verified evidence | Remaining |
+| Gate | Implemented or verified evidence | Remaining acceptance evidence |
 |---|---|---|
-| M0 | Independent Git; Conda exact locks and core clean reconstruction; offline CI definition; schemas/provenance | Hosted CI not yet observed |
-| M1 | Actual Bubblewrap fixture runs; immutable original source; line/SlipCover branch IDs; final stable replay; pure reports | Completed |
-| M2 | CFG/dependency/full contexts; static summaries/tools; gain-triggered reset; module-wide shared suite with callable selection | Completed |
-| M3 | Atomic locked checkpoints, bounded concurrency, durable budget, retries/rate limits, crash/cancel/HTTP429 tests | Completed injected fault scope |
-| M4 | Four mechanism variants; three dependency modes; actual offline LLMLingua2; sandboxed Pynguin | Historical CoverUp adapter and controlled-history preparation under review |
-| M5 | Real fixture smoke, preregistered72-run method pilot at clean freeze | Pilot results, curves and recommendations |
-| M6 | All24 project environments independently reconstructed;509/509 imports and denominators stable; source receipts unchanged | Formal matrix/manual/final audit |
+| M0 | Independent Git/package; Linux Conda and pip locks; independent core reconstruction; schemas, provenance, offline CI definition | Final integrated clean reconstruction; hosted CI observation |
+| M1 | Actual Bubblewrap execution; immutable original SUT; stable line/SlipCover branch coordinates; complete-suite replay; pure reporting | Final regression freeze after current changes |
+| M2 | Full/CFG/dependency contexts; static summaries; prefetch/demand/hybrid providers; coverage-triggered reset; module shared suite | Final integrated regression audit |
+| M3 | Bounded scheduling; atomic locked checkpoints; fingerprinted resume; durable shared ledger; retries/rate limits and injected failures | Final timing, provider rejection and recovery regression evidence |
+| M4 | Four mechanism variants; optional real offline LLMLingua2; isolated Pynguin diagnostics; historical CoverUp provenance and controlled-history implementation | Root review of upstream adaptation and live/history artifacts; retain unsupported/provider failures explicitly |
+| M5 | Paid fixture smoke; preregistered 72-run, three-project primary pilot and 16-run extensions; ledger/audit artifacts retained | Final completeness/recovery reconciliation, analysis, failure cases, curves and evidence-based budget/repeat recommendation |
+| M6 | Pinned 24-project/509-module sources; all environments independently rebuilt; 509 original/rebuilt import and exact coverage-universe matches; predeclared strata; full formal draft; repeat/subgroup/missing-task reports | Final operational documentation/requirement audit and clean release freeze; formal execution remains separately scoped |
 
-Historical paper results are not substituted for new evidence. Full CM/PY experiment execution and manuscript revision are separate from platform readiness. Artifacts remain under ignored `artifacts/`; small inventories/locks are versioned.
+## Concrete preparation and reporting artifacts
+
+- `benchmarks/manifests/`: pinned CSVs/tree identities and compact full-source/
+  verified-environment inventories. Full source receipts verify unchanged SUTs.
+- `benchmarks/env-locks/full/`: 24 project lock sets, compatibility adaptations
+  and independent reconstruction evidence. Python 3.11 harness adaptations are
+  explicitly distinct from historical dependency pins.
+- `artifacts/benchmarks/cm-py-full-v4.json`: complete source manifest.
+- `artifacts/benchmarks/cm-py-environment-verified-v1.json`: frozen joined source,
+  environment and module-probe evidence. Older versions and failed attempts remain.
+- `artifacts/benchmarks/formal-proposed-v2.json`: 509 modules × four variants ×
+  three repeats × budgets $0.01/$0.03 = 12,216 configurations, $244.32 ceiling sum.
+  All configurations are planning-only, with separate authorization required.
+- Reporting now supports evidenced zero-request accounting, expected task/status
+  reconciliation, per-task repeat mean/sample SD, metadata subgroup labels, and
+  explicit incomparable wall-time exclusion. Scoped formal/report checks: 18 pass,
+  Ruff/mypy clean; these do not replace the final integrated suite.
+
+Source preparation, environment compatibility, completed generation, and research
+comparison are separate gates. Historical paper tables do not supply new results.
+The $200 user authorization covers implementation/pilots, not the formal campaign.
+Large local artifacts live under ignored `artifacts/`; compact inventories and
+locks are versioned. Artifact paths describe this workspace; clean-machine
+reconstruction follows [benchmarks](benchmarks.md), [operations](operations.md)
+and the [formal protocol](formal-protocol.md).
+
+Remaining root-owned closure includes final pilot/extension outcome accounting,
+external/history review, final checks/rebuild, exact commit-to-artifact provenance,
+updated memory and authorized remote synchronization. This document deliberately
+remains intermediate until those results are recorded.

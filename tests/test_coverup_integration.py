@@ -1,6 +1,7 @@
 """Opt-in real historical upstream + Bubblewrap + local fake broker; no API calls."""
 import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -14,8 +15,30 @@ pytestmark = pytest.mark.skipif(os.environ.get('RUN_COVERUP_INTEGRATION') != '1'
                                 reason='requires explicit isolated CoverUp environment and OS namespaces')
 
 
+@pytest.fixture(scope='module', autouse=True)
+def prepared_receipt():
+    configured = os.environ.get('COVERUP_TEST_RECEIPT')
+    receipt = (Path(configured).expanduser() if configured else
+               Path(__file__).resolve().parents[1] / 'artifacts/baselines/coverup-historical/source-receipt.json')
+    if not receipt.is_file():
+        pytest.fail('CoverUp integration requires a prepared source receipt. Run scripts/prepare-coverup.py '
+                    'or set COVERUP_TEST_RECEIPT to the absolute source-receipt.json path from the main checkout.',
+                    pytrace=False)
+    if configured and not receipt.is_absolute():
+        pytest.fail('COVERUP_TEST_RECEIPT must be absolute for reliable cross-worktree tests.', pytrace=False)
+    return str(receipt.resolve())
+
+
+@pytest.fixture
+def coverup_config(prepared_receipt):
+    def configure(project, package, **kwargs):
+        return CoverUpConfig(str(project), str(package), PYTHON,
+                             source_receipt=prepared_receipt, **kwargs)
+    return configure
+
+
 @pytest.mark.asyncio
-async def test_upstream_algorithm_fake_broker_tool_and_native_acceptance(tmp_path):
+async def test_upstream_algorithm_fake_broker_tool_and_native_acceptance(tmp_path, coverup_config):
     project = tmp_path / 'project'
     package = project / 'demo'
     package.mkdir(parents=True)
@@ -24,7 +47,7 @@ async def test_upstream_algorithm_fake_broker_tool_and_native_acceptance(tmp_pat
     tool = ModelReply('', tool_calls=[{'call_id': 'info-1', 'name': 'get_info', 'arguments': '{"name":"choose"}'}])
     code = '```python\nfrom demo import choose\ndef test_choose():\n    assert choose(True) == 1\n    assert choose(False) == 0\n```'
     replay = ReplayModel([tool, code])
-    result = await run_coverup(CoverUpConfig(str(project), str(package), PYTHON, passes=1), replay, output)
+    result = await run_coverup(coverup_config(project, package, passes=1), replay, output)
     assert result['completed'], (output / 'pass-1.stdout').read_text()
     assert result['generated_tests']
     assert len(replay.requests) == 2
@@ -64,7 +87,7 @@ def test_native_sandbox_hides_key_host_files_and_network(tmp_path, monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_campaign_budget_refusal_stops_upstream_without_retry(tmp_path):
+async def test_campaign_budget_refusal_stops_upstream_without_retry(tmp_path, coverup_config):
     from adaptive_testgen.runtime.budget import BudgetExhausted
     project = tmp_path / 'project'
     package = project / 'demo'
@@ -76,7 +99,7 @@ async def test_campaign_budget_refusal_stops_upstream_without_retry(tmp_path):
             self.calls += 1
             raise BudgetExhausted('offline budget gate')
     model = Exhausted()
-    result = await run_coverup(CoverUpConfig(str(project), str(package), PYTHON, passes=3), model, tmp_path / 'run')
+    result = await run_coverup(coverup_config(project, package, passes=3), model, tmp_path / 'run')
     assert not result['completed']
     assert model.calls == 1
     assert len(result['passes']) == 1
@@ -84,7 +107,7 @@ async def test_campaign_budget_refusal_stops_upstream_without_retry(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_native_failed_candidate_repair_preserves_assistant_history(tmp_path):
+async def test_native_failed_candidate_repair_preserves_assistant_history(tmp_path, coverup_config):
     project = tmp_path / 'project'
     package = project / 'demo'
     package.mkdir(parents=True)
@@ -92,7 +115,7 @@ async def test_native_failed_candidate_repair_preserves_assistant_history(tmp_pa
     bad = '```python\nfrom demo import f\ndef test_f():\n    assert f() == 0\n```'
     good = '```python\nfrom demo import f\ndef test_f():\n    assert f() == 7\n```'
     replay = ReplayModel([bad, good])
-    result = await run_coverup(CoverUpConfig(str(project), str(package), PYTHON, passes=1), replay, tmp_path / 'run')
+    result = await run_coverup(coverup_config(project, package, passes=1), replay, tmp_path / 'run')
     assert result['completed']
     assert result['generated_tests']
     assert len(replay.requests) == 2

@@ -25,4 +25,25 @@ measurements based on other methods. Full details evolve with tested implementat
 The authorized API ceiling for this implementation and verification is $200 using
 GPT-6 Luna (user reply, 2026-09-23). A persistent shared ledger must be used for all
 paid implementation runs. This ceiling is not authorization to launch a separately
-scoped full benchmark. No paid generation run has occurred yet.
+scoped full benchmark. Paid fixture smoke and project pilot/extension work have
+occurred under this ledger; consult durable request audits and finalized reports
+for actual costs and completion rather than inferring them from configuration.
+The proposed formal matrix remains unexecuted and separately authorized.
+
+
+Reporting joins each run's own measurements and request accounting. A registered
+run with zero requests has evidenced zero API cost; missing accounting remains
+unknown. Expected matrices and scheduler snapshots expose missing/failed tasks
+without inventing coverage rows. Independent repeats retain distinct identities;
+repeat SD is undefined with fewer than two observed repeats.
+
+Timing provenance is explicit. New end-to-end timing includes initialization;
+historical freezes retain their recorded scope. Offline-recovered wall-time
+proxies may be numeric but are marked incomparable and excluded from timing
+statistics/plots. Recovered coverage requires a separate successful replay with
+original source/environment fingerprints and records evaluation provenance.
+
+Formal module complexity is fixed before outcomes: complex if any manifested
+method has proxy complexity >=10 or source span >=50; ordinary if methods exist
+but none qualify; no_callable if none were extracted. Manifested nested/async
+methods participate. Metadata labels do not alter coverage denominators.
