@@ -1,10 +1,10 @@
 # Fresh paired validation v1：Adaptive 与 native CoverUp
 
-状态：**两臂均guarded，公共runtime/preflight PENDING，未调用API。** 固定 `module-elimination-validation-selection-v6.json` 的三个新模块：pypara/exchange.py、isort/format.py、dataclasses_json/core.py；每模块repeat0–4，两臂全部重新生成，共30项新运行。禁止引用旧生成结果填入任一端点；旧源码预检只能作为身份与universe证据，启动前仍须新运行时与环境核验。
+状态：**两臂均guarded；公共runtime `ef76822c535d2afb9361602a2d670f13cc5260a1` 与离线预检已完成，等待当前60项开发消融完整审阅，未启动验证API。** 固定 `module-elimination-validation-selection-v6.json` 的三个新模块：pypara/exchange.py、isort/format.py、dataclasses_json/core.py；每模块repeat0–4，两臂全部重新生成，共30项新运行。禁止引用旧生成结果填入任一端点；旧源码预检只能作为身份与universe证据，启动前仍须新运行时与环境核验。
 
 目标是检验先前已选系统在未用于六模块开发选择的固定样本上，是否满足预定有限样本保守覆盖方向与分支机制条件。三个项目不是30个独立项目；重复编号是行政配对，非相同随机种子。本协议不声称统计总体优越性或覆盖率保证，不缩减既定正式研究样本/研究问题。
 
-Adaptive保持reconstruct源码呈现、compact_on_truncation、branch_focus/reset/prefetch/shared_full与共同salvage/稳定suite接纳；不引入prompt_only消融臂。Native保持历史CoverUp upstream130238的三pass、原生接纳/工具与分段循环，通过已披露broker/sandbox运行，生成时使用独立native工具链；最终测量使用相同原始SUT与配对canonical解释器。两臂由同一待冻结公共runtime调度，不能直接复用已知native基线。
+Adaptive保持reconstruct源码呈现、compact_on_truncation、branch_focus/reset/prefetch/shared_full与共同salvage/稳定suite接纳；不引入prompt_only消融臂。Native保持历史CoverUp upstream130238的三pass、原生接纳/工具与分段循环，通过已披露broker/sandbox运行，生成时使用独立native工具链；最终测量使用相同原始SUT与配对canonical解释器。两臂由同一冻结公共runtime调度，不能直接复用已知native基线。
 
 每项Luna reasoning none、输出2048；28calls/250000tokens/USD0.25/1800秒，Adaptive20rounds/5stagnation/2format repairs；普通温度0、Adaptive格式修复温度0.7/top_p0.95，native始终0。温度差是预先披露完整系统策略差异。一个mixed FIFO launcher并发4、60RPM/200kTPM，统一原有campaign与USD200账本；总最大新增USD7.50/840calls/7.5Mtokens，启动前检查实际剩余calls/tokens/USD/全局时限。禁止多个launcher或新建付费账本。
 
@@ -16,4 +16,4 @@ design固定module_id、repeat、adaptive_run_id/native_run_id和精确blocked p
 
 全部原始套件、失败、unknown请求、运行停止原因、接纳轨迹和回放证据保存。统一最终测量采用canonical-source-v2、30秒超时及两次稳定完整suite执行；有效空suite按已冻结证明规则单列。原生候选级执行有效性若不可观测则NA，不填0。报告模块表、保守边界、分支before/after、完整input/output/calls/USD与unknown预留边界；不把全批总量冒充模块宏平均，也不作跨工具链wall-time效率主张。
 
-启动保护尚未解除：native依赖环境及手写验收预检、canonical源码/环境/universe刷新、15+15精确ID验证、初始prompt容量、公共运行时与typed分析冻结，以及唯一mixed launcher回执均须完成。所有PENDING必须有哈希证据替换，保持样本与预算不变。当前文件是准备稿，不代表选择新结果或已启动验证。
+启动保护尚未解除：当前60项开发消融必须全部完成并审阅，随后才能锁定方法并封存实际启动回执。公共runtime的737tests通过（4个可选历史artifact跳过），Ruff/mypy49通过；三个模块在该runtime下的native手写接纳与canonical回放通过，30个IDs、原始universe、source/environment及六个初始payload容量已核验。生成器49个源码文件与当前消融runtime302a1de逐字相同；调度与分析工具的新commit不是新的方法效果证据。当前全局预算只读快照不占用配额，实际启动仍须再检查pending与余量。证据位于 `artifacts/verification/fresh-paired-validation-v1/receipt.json` 及 `artifacts/fresh-paired-validation-preflight/assembled-v1/result.json`。

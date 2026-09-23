@@ -40,3 +40,26 @@ Next: completeablation60+independentanalysis; freeze/testcommonfreshvalidation
 runtime, refreshpreflight andconstruct mixedmanifest/freeze/watcher. Newsource files
 must notmodifyablation frozenworktree/protocol/evidence. Do notlaunchfreshvalidation
 beforeall60ablation reviewed. Goalremainsactive, formalprotocolnotsealed.
+
+## Common runtime and final offline preparation verified
+
+Frozenef76822c535d2afb9361602a2d670f13cc5260a1 at
+artifacts/worktrees/fresh-paired-validation-v1 passes737tests/4optionalhistoryskips,
+Ruff/mypy49 (session48338exit0,120.48s). All49sourcefiles byte-identical to current
+ablation302a1de; only orchestration/tooling/config/docs changed. Verificationreceipt
+artifacts/verification/fresh-paired-validation-v1/receipt.json.
+
+Rootpreflight-final session10202exit0,3native+canonicalproofs pass on exactcommon
+runtime,54hashes; finalproofwrapper assembled-v1 session48456exit0 binds30tasks,
+originalmoduleuniverses,exactruns/cases/order,source/canonical+nativeenv and6initial
+capacitypayloads. Masterconfigs/fresh-paired-validation-v1-mixed.json and botharms
+remainGUARDED: waitall60ablation+methodreview beforelivevalidation. Campaignonly
+read, pendingablationallowedinpreflight snapshot; livecheckwillrequireidleledger.
+
+Watcher+launch+sealer prepared in artifacts/fresh-paired-validation-launch. Watcher
+waitsonterminalcompletion, notpotentiallymissingbatchstatus; missingstatus produces
+explicitincomplete evidence instead ofwaitingforever. Fake terminalfailuretestpass.
+Nativecanonical replays2x30s with240s processgroupdeadline,4workers; unavailable
+neverzero. Freshcomparisonmanifest usesonlyrealpaired_launch_receipt, no fabricated
+per-arm history. Rootsealer requires completedablationreview+exactchosenruntime.
+No newvalidationAPI, no realadministrativeledger migration, formalnotsealed.

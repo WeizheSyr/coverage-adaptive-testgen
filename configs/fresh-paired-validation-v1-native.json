@@ -3,9 +3,64 @@
   "scope": "validation",
   "mode": "fresh_paired_validation",
   "dry_run_only": true,
-  "runtime_commit": "PENDING",
-  "runtime_path": "PENDING",
-  "runtime": "PENDING",
+  "runtime_commit": "ef76822c535d2afb9361602a2d670f13cc5260a1",
+  "runtime_path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/worktrees/fresh-paired-validation-v1",
+  "runtime": {
+    "commit": "ef76822c535d2afb9361602a2d670f13cc5260a1",
+    "dirty": false,
+    "diff_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_files": {
+      "src/adaptive_testgen/__init__.py": "28eec0f619b741910197e41b2c4f93712d6b9f7ea57d138635a444e34c813c69",
+      "src/adaptive_testgen/cli.py": "28f35cb8ccab40a641cb34eaa00fd83301a4d68bb78bb5379d0548f02d789e5b",
+      "src/adaptive_testgen/schema.py": "2b23c7fc78825cd95f42dcf240911b24b85f2b8e31b84f7e0e2c54865df999c4",
+      "src/adaptive_testgen/benchmarks/__init__.py": "3f8ac86275b87408164d08dcd640714375e082064970b61482c35b8f4fce1533",
+      "src/adaptive_testgen/benchmarks/prepare.py": "d5591d0975fe6c2f22888a963083b82cbf4f5ddb6aaffa74bcc72f01370e47f5",
+      "src/adaptive_testgen/benchmarks/environments.py": "eabcc4a0f05a243e7abe6f857d12169948361302ab612e7c93f9675b9f64141d",
+      "src/adaptive_testgen/benchmarks/baselines.py": "04248a6d94e097c4612091f9988dca184b1b07c239385734e186c431e26c387e",
+      "src/adaptive_testgen/runtime/storage.py": "bae102e096d4d3dd7169d241fb8335867af43d0ba4a91d2f3c45d65a9b364d34",
+      "src/adaptive_testgen/runtime/scheduler.py": "a04f20e82e01946b86dad44509fb2f72a1b185c59f518aad3cd6f46d1dc2f5d5",
+      "src/adaptive_testgen/runtime/__init__.py": "cf42cd471170fdbffd01ea178eed39d13452475c46b48dadec3a9fbdcc48ec0d",
+      "src/adaptive_testgen/runtime/formal.py": "8c579ac251c9fefaa061609670ac87981d3b8e9ff6b4a1fdbab23760381090f2",
+      "src/adaptive_testgen/runtime/campaign.py": "35e5fdc08a2be86e995c12d691e1cc23d74decd1a94197078fff6a9dd7665481",
+      "src/adaptive_testgen/runtime/budget.py": "27a315d4b6f64641cbaf83fbc9316e574d465cb45943526ddf71441415c5906b",
+      "src/adaptive_testgen/analysis/__init__.py": "0ac4fcbb4d94922b3e3922c2fdb132888dfd77314146b620e9bb417fb394aa1d",
+      "src/adaptive_testgen/analysis/source.py": "96f590839766258219466ea576975f494119cc491ad9014697f3ced9af31be62",
+      "src/adaptive_testgen/generation/experiments.py": "85f7d8ad901a10a3ec3a6c54c15f0b00083b9017fe7975c73c0fe322e13e19a5",
+      "src/adaptive_testgen/generation/__init__.py": "16ba111d1bad9a875936a3166ec26dbb246be5de2b7ca7d200f2abbed2dca2d9",
+      "src/adaptive_testgen/generation/engine.py": "a3fd685954e290157aeb7f7256a89d8d3f076c26df39f17162691628af848ae2",
+      "src/adaptive_testgen/generation/salvage.py": "f016f31a11fabdca48c9dcf529e3934a8f743a34586329274cc322e9bdd83bdc",
+      "src/adaptive_testgen/generation/models.py": "addf5a872b17f26d4e4f6488e7c543999425442c32f18b27da3cb08cc3f301fa",
+      "src/adaptive_testgen/baselines/coverup.py": "8a789676fa975d3215ca48a20748cfced365d0592e4347ecf82b07ca2ce8bdd8",
+      "src/adaptive_testgen/baselines/__init__.py": "a4b2d52e091bece9a1d21f566755f851679bd08cfa82a291a63bf885a88ed49a",
+      "src/adaptive_testgen/baselines/coverup_worker.py": "a4c9d1133ee9d69961dc0d85c2e40fa9708e3c37d1f033de0222cc35ff3cc878",
+      "src/adaptive_testgen/baselines/coverup_limits.py": "bf0048f63ab9968bf4cf034590e2b5378d428429847cbe1077b1ee5174b29b22",
+      "src/adaptive_testgen/baselines/coverup_transport.py": "7041d750454d13cb3fe32bc334d0920deeff591b5a9baf64237f0ea0baccb731",
+      "src/adaptive_testgen/baselines/coverup_sandbox.py": "4aa723da5b5655a970fd69bd7aad3ca86eb26f2811f370f702e1463972f23a10",
+      "src/adaptive_testgen/context/adaptive.py": "b04544db979d2d3fe8b55a2f1e4e8137ab34b3dc8d000653db5209758d7442ec",
+      "src/adaptive_testgen/context/__init__.py": "45f731a4c876aa2b4ef003378cbea54c61ddca2edd46dccb512ccf6cd29464da",
+      "src/adaptive_testgen/context/compression.py": "eca7fa862c9bd378cbb184e718606f05b6aa2e4f67d3b81a2d0095b0d88bca4d",
+      "src/adaptive_testgen/context/targets.py": "ab7b47645b99a5abff42a9e90f99f7fb7f88b6bda543499ddbcd55415e49c214",
+      "src/adaptive_testgen/context/evidence.py": "58c261af65f6b72cf386a64a56f2fde05f019e6e34c709e78ad23861a28c7b01",
+      "src/adaptive_testgen/context/views.py": "214ce10e71a6b91ccd708054fa044d0b40f78804eb68a21e31ee76a1845462a8",
+      "src/adaptive_testgen/context/criterion_groups.py": "b924477dbe75a68f69d77a72d4d908784272395a83d077255a61439c2b3b8bc0",
+      "src/adaptive_testgen/context/dependencies.py": "e017d44e4da8378ff6e3407dde9a943bd3216cf875f7d5cd5c97cc3f2bf69755",
+      "src/adaptive_testgen/context/legacy.py": "67e0cdc247e3f965e7ae0661c365aa36c366f1d6e1a259088b2dce7f27307a1d",
+      "src/adaptive_testgen/execution/_worker.py": "fcadd01df6a6bfc9a08c6cd0c90aa4b19e2760c35ea04b1839b2187685324e89",
+      "src/adaptive_testgen/execution/__init__.py": "f037456e3c1d59496bcd7222acc27e3f845846cb34002755a0b18b8bd7dee034",
+      "src/adaptive_testgen/execution/runner.py": "da0949b73dd3be36f3318c8f94a8cbacf9a89c0e6224f04ff1d3a94ee516c8ce",
+      "src/adaptive_testgen/execution/external.py": "1d516740c2426ebf3939ef01ba6cb63bbceb1acf4bb5d3ba69d3ca5c334c77fe",
+      "src/adaptive_testgen/execution/_isolate.py": "f0393c599479c769b4ce4518850e31585294fe6019fcf19a60a3ed0ce89592e6",
+      "src/adaptive_testgen/evaluation/branch_size.py": "234b9a7fe758ac40deebb7aad49fd728eba84c057ee14b018963929547aa9a3c",
+      "src/adaptive_testgen/evaluation/paired_bounds.py": "179aad7bfa4e46f1b48dc81fe2bfc15256c21e53a5b75124a50bb35927007456",
+      "src/adaptive_testgen/evaluation/remeasure.py": "f24bc9f42c70b0bf0c4ee316a06bdfafc172a820de8a21e4950cebb267e7dbbb",
+      "src/adaptive_testgen/evaluation/__init__.py": "08eb25208200d88b66d537f7a2702a6e5c060afe46c59f1eed7bf07ace7b63c2",
+      "src/adaptive_testgen/evaluation/context_audit.py": "6ba968a141b1b4c24eec41ea0043957431a626ca07ae0acfb8254eff708825f9",
+      "src/adaptive_testgen/evaluation/coverup_replay.py": "3968f0eb59495ebc933d530c6c50ddb38c7b3850aabbd766df878b00d8472b03",
+      "src/adaptive_testgen/evaluation/report.py": "8fba155411985d4956cc1f1a6a03668458e8c05aab5736c0f1ae2ac28f2a1e80",
+      "src/adaptive_testgen/evaluation/finalize.py": "dbad0d0e453c48b1b03325acec6f4e91851dfb94f66d59f134fc4c84ff01c832",
+      "src/adaptive_testgen/evaluation/trajectories.py": "f061a38dbd7971236be3e6593dc2218a39d1b2f338d721781a529ad03038219b"
+    }
+  },
   "campaign": "/root/SANER-2027/coverage-adaptive-testgen/configs/campaign.json",
   "campaign_ref": {
     "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/campaign.json",
@@ -33,13 +88,11 @@
     "single_mixed_launcher": true
   },
   "preflight": {
-    "status": "pending"
+    "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/fresh-paired-validation-preflight/assembled-v1/result.json",
+    "sha256": "47ccacdb8c0122c97c8d097c961a4436572c532aeae478f18dd166b569e43915"
   },
   "launch_hold_reasons": [
-    "Dedicated native environment/attestation pending",
-    "Common runtime and typed classification/analysis freeze pending",
-    "Fresh source/environment/universe/initial capacity and actualnative acceptance preflight pending",
-    "30 exact IDs and single mixed launcher binding/headroom pending"
+    "Current ablation all60 completion and method review pending"
   ],
   "evaluation_plan": {
     "line_branch_lower_bound": "both strictly greater than0, fixed3module mean of all5repeats",
@@ -52,8 +105,8 @@
   "api_audit_dir": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/api-calls",
   "output_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/fresh-paired-validation-v1/native",
   "native_environment_proof": {
-    "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/fresh-paired-validation-preflight/compat-v2/results.json",
-    "sha256": "bb6170a78a89eda002b3eeee486e203703c83666068f52baeeba30594af477a1"
+    "path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/fresh-paired-validation-preflight/frozen-v1/results.json",
+    "sha256": "63dca09513176e72a7bb15f65602148a766793621435cf042fc59775f76e7aae"
   },
   "cases": [
     {
