@@ -1,0 +1,338 @@
+{
+  "status": "Selection frozen before development pilot outcomes; generation NOT started",
+  "selection_rule": "Exclude 3 development projects; 40-200 executable lines, >=8 branches, >=2 methods; SHA256(elimination-heldout-v2:+target_id) ascending; first3 distinctprojects",
+  "manifest_sha256": "5e92ebaa15784269e5839d951ab89261fb15a97a691f0d368e4a02d08e8f22c7",
+  "eligible_count": 183,
+  "targets": [
+    {
+      "file": "lib/ansible/utils/jsonrpc.py",
+      "methods": [
+        {
+          "async": false,
+          "decision_complexity": 12,
+          "end_line": 73,
+          "qualname": "JsonRpcServer.handle_request",
+          "source_span_lines": 51,
+          "start_line": 23,
+          "stratum": "complex"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 76,
+          "qualname": "JsonRpcServer.register",
+          "source_span_lines": 2,
+          "start_line": 75,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 79,
+          "qualname": "JsonRpcServer.header",
+          "source_span_lines": 2,
+          "start_line": 78,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 3,
+          "end_line": 89,
+          "qualname": "JsonRpcServer.response",
+          "source_span_lines": 9,
+          "start_line": 81,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 2,
+          "end_line": 97,
+          "qualname": "JsonRpcServer.error",
+          "source_span_lines": 7,
+          "start_line": 91,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 101,
+          "qualname": "JsonRpcServer.parse_error",
+          "source_span_lines": 2,
+          "start_line": 100,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 104,
+          "qualname": "JsonRpcServer.method_not_found",
+          "source_span_lines": 2,
+          "start_line": 103,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 107,
+          "qualname": "JsonRpcServer.invalid_request",
+          "source_span_lines": 2,
+          "start_line": 106,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 110,
+          "qualname": "JsonRpcServer.invalid_params",
+          "source_span_lines": 2,
+          "start_line": 109,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 113,
+          "qualname": "JsonRpcServer.internal_error",
+          "source_span_lines": 2,
+          "start_line": 112,
+          "stratum": "ordinary"
+        }
+      ],
+      "module": "ansible.utils.jsonrpc",
+      "project": "ansible",
+      "runtime_validation": {
+        "coverage_denominator": {
+          "branches": 16,
+          "lines": 82
+        },
+        "environment": "adaptive-sut-ansible-full-v1",
+        "original_import_passed": true,
+        "passed": true,
+        "reconstructed_import_passed": true,
+        "source_hash_matches": true,
+        "stable_denominator": true,
+        "stable_target_universe": true,
+        "target_universe_sha256": "36f53e980d1fa197a6e67000d952c8524f6ed1003d08847c209bd665d3904815"
+      },
+      "source_root": "lib",
+      "source_sha256": "bf748878505faadc7de582350a9aac1b3235f535a74cf6448f390783b06b5048",
+      "status": "environment_import_coverage_verified",
+      "suite": "CM",
+      "target_id": "CM:ansible:ansible.utils.jsonrpc"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "methods": [
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 39,
+          "qualname": "lam_sub",
+          "source_span_lines": 3,
+          "start_line": 37,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 54,
+          "qualname": "ParseError.__init__",
+          "source_span_lines": 10,
+          "start_line": 45,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 2,
+          "end_line": 117,
+          "qualname": "Parser.__init__",
+          "source_span_lines": 31,
+          "start_line": 87,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 2,
+          "end_line": 141,
+          "qualname": "Parser.setup",
+          "source_span_lines": 23,
+          "start_line": 119,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 10,
+          "end_line": 188,
+          "qualname": "Parser.addtoken",
+          "source_span_lines": 46,
+          "start_line": 143,
+          "stratum": "complex"
+        },
+        {
+          "async": false,
+          "decision_complexity": 4,
+          "end_line": 203,
+          "qualname": "Parser.classify",
+          "source_span_lines": 14,
+          "start_line": 190,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 2,
+          "end_line": 217,
+          "qualname": "Parser.shift",
+          "source_span_lines": 13,
+          "start_line": 205,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 224,
+          "qualname": "Parser.push",
+          "source_span_lines": 6,
+          "start_line": 219,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 3,
+          "end_line": 237,
+          "qualname": "Parser.pop",
+          "source_span_lines": 12,
+          "start_line": 226,
+          "stratum": "ordinary"
+        }
+      ],
+      "module": "blib2to3.pgen2.parse",
+      "project": "black",
+      "runtime_validation": {
+        "coverage_denominator": {
+          "branches": 31,
+          "lines": 102
+        },
+        "environment": "adaptive-sut-black-full-v1",
+        "original_import_passed": true,
+        "passed": true,
+        "reconstructed_import_passed": true,
+        "source_hash_matches": true,
+        "stable_denominator": true,
+        "stable_target_universe": true,
+        "target_universe_sha256": "ac1b8dd06c475219404512e34ce76e38f31bb639491bc3c38b773794df8bb034"
+      },
+      "source_root": "src",
+      "source_sha256": "b1869a7c9c633c8d50b66cd0f266b913e69470a6aeeb6c4a3511f69718d71602",
+      "status": "environment_import_coverage_verified",
+      "suite": "CM",
+      "target_id": "CM:black:blib2to3.pgen2.parse"
+    },
+    {
+      "file": "pysnooper/utils.py",
+      "methods": [
+        {
+          "async": false,
+          "decision_complexity": 5,
+          "end_line": 20,
+          "qualname": "_check_methods",
+          "source_span_lines": 11,
+          "start_line": 10,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 26,
+          "qualname": "WritableStream.write",
+          "source_span_lines": 3,
+          "start_line": 24,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 2,
+          "end_line": 32,
+          "qualname": "WritableStream.__subclasshook__",
+          "source_span_lines": 5,
+          "start_line": 28,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 3,
+          "end_line": 47,
+          "qualname": "shitcode",
+          "source_span_lines": 4,
+          "start_line": 44,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 4,
+          "end_line": 56,
+          "qualname": "get_repr_function",
+          "source_span_lines": 7,
+          "start_line": 50,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 1,
+          "end_line": 64,
+          "qualname": "normalize_repr",
+          "source_span_lines": 3,
+          "start_line": 62,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 4,
+          "end_line": 78,
+          "qualname": "get_shortish_repr",
+          "source_span_lines": 12,
+          "start_line": 67,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 3,
+          "end_line": 87,
+          "qualname": "truncate",
+          "source_span_lines": 7,
+          "start_line": 81,
+          "stratum": "ordinary"
+        },
+        {
+          "async": false,
+          "decision_complexity": 3,
+          "end_line": 95,
+          "qualname": "ensure_tuple",
+          "source_span_lines": 6,
+          "start_line": 90,
+          "stratum": "ordinary"
+        }
+      ],
+      "module": "pysnooper.utils",
+      "project": "PySnooper",
+      "runtime_validation": {
+        "coverage_denominator": {
+          "branches": 24,
+          "lines": 60
+        },
+        "environment": "adaptive-sut-pysnooper-full-v1",
+        "original_import_passed": true,
+        "passed": true,
+        "reconstructed_import_passed": true,
+        "source_hash_matches": true,
+        "stable_denominator": true,
+        "stable_target_universe": true,
+        "target_universe_sha256": "824f1411305dccf4b9ab1a9ae635fa3f4605af33bb4149ec8daf7eec88e6986c"
+      },
+      "source_root": "",
+      "source_sha256": "da054266ab14393c2c7864de4373d3b81dab3d6c257d78da12f78e07978e05bc",
+      "status": "environment_import_coverage_verified",
+      "suite": "CM",
+      "target_id": "CM:PySnooper:pysnooper.utils"
+    }
+  ]
+}

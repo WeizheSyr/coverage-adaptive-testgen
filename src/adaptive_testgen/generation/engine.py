@@ -34,6 +34,7 @@ class RunConfig:
     strategy: str = "cfg"
     history: str = "reset"
     dependencies: str = "prefetch"
+    support_policy: str = "native"
     max_rounds: int = 20
     max_stagnation: int = 5
     max_format_repairs: int = 2
@@ -56,7 +57,9 @@ class RunConfig:
     wall_seconds: float = 600.0
 
     def validate(self) -> None:
-        if self.strategy not in {"full", "cfg", "dependency", "llmlingua2"}:
+        if self.strategy not in {
+            "full", "cfg", "dependency", "llmlingua2", "legacy_backward", "adaptive"
+        }:
             raise ValueError("Unknown context strategy")
         if self.strategy == "llmlingua2" and not self.compression:
             raise ValueError("Compression configuration required")
@@ -66,6 +69,8 @@ class RunConfig:
             raise ValueError("Unknown history policy")
         if self.dependencies not in {"prefetch", "demand", "hybrid"}:
             raise ValueError("Unknown dependency policy")
+        if self.support_policy not in {"native", "shared_full"}:
+            raise ValueError("Unknown support policy")
         if min(self.max_rounds, self.max_stagnation, self.max_tool_rounds) < 1:
             raise ValueError("Loop bounds must be positive")
         if self.max_format_repairs < 0 or self.stability_repeats < 2:
@@ -298,6 +303,16 @@ class GenerationRun:
             "full" if self.config.strategy == "llmlingua2" else self.config.strategy,
             path=self.config.target_file,
         )
+        if self.config.support_policy == "shared_full":
+            # A controlled code-elimination comparison holds surrounding support
+            # fixed. Dependency lookup below also uses the full original target.
+            reference = build_context(
+                self.source, active_qualname, active_missing, "full",
+                path=self.config.target_file,
+            )
+            for key in ("support_context", "support_line_map"):
+                view.metadata[key] = reference.metadata[key]
+            view.metadata["support_policy"] = "shared_full"
         if self.config.strategy == "llmlingua2":
             assert self.compressor is not None
             view = self.compressor.compress(view)

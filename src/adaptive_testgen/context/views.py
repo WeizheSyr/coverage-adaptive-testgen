@@ -12,6 +12,14 @@ from adaptive_testgen.schema import ContextView, Target
 
 def build_context(source: str, qualname: str | None, missing: set[Target],
                   strategy: str = "cfg", *, path: str | None = None) -> ContextView:
+    if strategy == "adaptive":
+        from adaptive_testgen.context.adaptive import build_adaptive_context
+
+        return build_adaptive_context(source, qualname, missing, path=path)
+    if strategy == "legacy_backward":
+        from adaptive_testgen.context.legacy import build_legacy_context
+
+        return build_legacy_context(source, qualname, missing, path=path)
     if strategy not in {"full", "cfg", "dependency"}:
         raise ValueError(f"Unknown context strategy: {strategy}")
     model = analyze(source, qualname)

@@ -1,3 +1,27 @@
+# Code elimination improvement and module pilot v2
+
+Objective: diagnose actual sent contexts; compare faithful legacy code elimination;
+improve reduction; run a module-level second pilot; freeze an evidence-based protocol.
+Original paper numbers are trend references only. Prior release is preserved below.
+
+- [x] Locate real legacy elimination artifacts and distinguish v3 from v4.
+- [x] Complete exact sent-request diagnostic and component accounting.
+- [x] Implement named legacy_backward and adaptive strategies with original-coordinate tests.
+- [x] Compare full/cfg/legacy/adaptive at identical coverage states offline.
+- [ ] Predeclare module pilot sample, budgets and acceptance criteria; freeze tested code.
+- [ ] Run independent module repeats, retain failures and analyze coverage/token tradeoffs.
+- [ ] Improve if needed using development evidence, then validate held-out modules.
+- [ ] Freeze formal protocol; update project/Vault memory and verified Git handoff.
+
+Status: exact request audit complete; first offline comparison exposed output-closure addback and marker inflation. Fixing these and guard separators before frozen pilot.
+Primary deliverable: docs/code-elimination-v2-report.md.
+Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
+Code elimination means actual removal of original statements/regions. Callable selection,
+formatting, support filtering and history reset are separate accounting components.
+No general sound/minimal slicing claim. Run all generated tests against original SUT.
+
+---
+
 # Redevelopment implementation
 
 Objective: implement and verify M0–M6 in `docs/REDEVELOPMENT_PLAN.md` while
@@ -29,3 +53,7 @@ See docs/IMPLEMENTATION_STATUS.md, docs/release-evidence.json and the dated inte
   the intended repository/environment before interpreting a failure.
 - Failed environment attempts and historical manifests remain preserved. See
   `docs/benchmarks.md` for their concrete diagnoses and corrected artifact paths.
+
+V2 verification note: first integrated check187passed/4skipped; one new comparison fixture had positional ContextView arguments reversed, now corrected by owner. Full verification pending final source freeze.
+
+Second development check199passed/4skipped; finalizer correctly rejected a concurrent tracked-file change during replay. All owners are now frozen; rerun complete checks from a detached clean worktree before paid generation.

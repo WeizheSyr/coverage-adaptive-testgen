@@ -21,3 +21,14 @@ Read memory/memory.md before working. Development specification: docs/REDEVELOPM
 M0–M6 development complete; see docs/IMPLEMENTATION_STATUS.md and docs/release-evidence.json. Runtime a506148 passed159 tests in a rebuilt Conda environment. Preserve pilot c5a4dba and evaluation worktrees for exact historical recovery. Whole CM/PY formal campaign is draft-only,12216 runs/$244.32; do not bypass the current$200 campaign or draft guard.
 
 Terminal provider refusals must not be resent as crash recovery. Derived offline results preserve original generator fingerprints and separate evaluation provenance. Never combine missing tasks with successful-only tables; supply expected matrices. Historical pilot wall scope differs from current code; incomparable proxies stay out of time comparisons.
+
+## Active code-elimination revision
+
+Branch feat/code-elimination-v2 compares full/cfg/legacy_backward/adaptive. The
+legacy baseline is a disclosed controlled v3 backward-pruning adaptation; v4 weak
+closure is not representative of all historical code elimination. Read
+docs/legacy-comparison-audit.md before describing the old method.
+For source-elimination comparisons use support_policy=shared_full so support and
+full-target dependency summaries are common; quantify auxiliary savings separately.
+Only actual sent contexts count toward realized reduction. Plans and gates are in
+docs/module-elimination-v2-protocol.md; preserve every offline/pilot iteration.

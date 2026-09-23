@@ -1,0 +1,285 @@
+"""Coverage-directed original excerpts; a prompt heuristic, never executable slicing."""
+from __future__ import annotations
+
+import ast
+from hashlib import sha256
+from typing import Any
+
+import networkx as nx
+
+from adaptive_testgen.analysis.source import select_target
+from adaptive_testgen.schema import ContextView, Target
+
+_CONTROLS = (ast.If, ast.For, ast.While)
+
+
+def _span(node: ast.AST) -> set[int]:
+    start = min([getattr(node, "lineno", 1),
+                 *[d.lineno for d in getattr(node, "decorator_list", [])]])
+    return set(range(start, (getattr(node, "end_lineno", start) or start) + 1))
+
+
+def _header(node: ast.AST) -> set[int]:
+    body = getattr(node, "body", [])
+    if not body:
+        return _span(node)
+    start = min(_span(node))
+    # A same-line body is inseparable from its header.
+    return set(range(start, max(start + 1, body[0].lineno)))
+
+
+def _render(lines: list[str], selected: set[int], path: str | None) -> tuple[str, list[int | None]]:
+    """Detached, explicitly located fragments; no synthetic executable statements."""
+    output: list[str] = []
+    mapping: list[int | None] = []
+    numbers = sorted(selected)
+    index = 0
+    previous: int | None = None
+    while index < len(numbers):
+        first = last = numbers[index]
+        index += 1
+        while index < len(numbers) and numbers[index] == last + 1:
+            last = numbers[index]
+            index += 1
+        if previous is not None and first > previous + 1:
+            output.append(f"# omitted L{previous + 1}-{first - 1}")
+            mapping.append(None)
+        output.append(f"# L{first}-{last}")
+        mapping.append(None)
+        output.extend(lines[first - 1:last])
+        mapping.extend(range(first, last + 1))
+        previous = last
+    return "\n".join(output) + ("\n" if output else ""), mapping
+
+
+def build_adaptive_context(source: str, qualname: str | None, missing: set[Target],
+                           *, path: str | None = None) -> ContextView:
+    """Keep coverage predecessors and output evidence, with local opaque regions.
+
+    Unsupported control flow stays atomic. Output expressions are explicitly incomplete evidence,
+    not a sound Python alias/effect slice. Execute only original SUT.
+    """
+    tree = ast.parse(source)
+    target = select_target(tree, qualname)
+    lines = source.splitlines()
+    original = _span(target) if not isinstance(target, ast.Module) else set(range(1, len(lines) + 1))
+    nodes: dict[int, ast.stmt] = {}
+    parents: dict[int, set[int]] = {}
+    graph = nx.DiGraph()
+    opaque: list[dict[str, Any]] = []
+    duplicate = False
+
+    def register(body: list[ast.stmt], ancestors: set[int]) -> None:
+        nonlocal duplicate
+        for node in body:
+            if node.lineno in nodes:
+                duplicate = True
+            nodes[node.lineno] = node
+            parents[node.lineno] = ancestors.copy()
+            graph.add_node(node.lineno)
+            if isinstance(node, _CONTROLS):
+                register(node.body, ancestors | {node.lineno})
+                register(node.orelse, ancestors | {node.lineno})
+            elif any(isinstance(n, (ast.Try, ast.TryStar, ast.With, ast.AsyncWith,
+                                    ast.AsyncFor, ast.Match, ast.Await, ast.Yield,
+                                    ast.YieldFrom, ast.Lambda, ast.ListComp, ast.SetComp,
+                                    ast.DictComp, ast.GeneratorExp, ast.FunctionDef,
+                                    ast.AsyncFunctionDef, ast.ClassDef)) for n in ast.walk(node)):
+                opaque.append({"kind": type(node).__name__, "start": node.lineno,
+                               "end": node.end_lineno, "policy": "whole_region"})
+
+    def block(body: list[ast.stmt], following: int | None,
+              break_to: int | None = None, continue_to: int | None = None) -> int | None:
+        current = following
+        for node in reversed(body):
+            line = node.lineno
+            if isinstance(node, ast.If):
+                successors = [block(node.body, current, break_to, continue_to),
+                              block(node.orelse, current, break_to, continue_to)]
+            elif isinstance(node, (ast.For, ast.While)):
+                successors = [block(node.body, line, current, line),
+                              block(node.orelse, current, break_to, continue_to)]
+            elif isinstance(node, (ast.Return, ast.Raise)):
+                successors = []
+            elif isinstance(node, ast.Break):
+                successors = [break_to]
+            elif isinstance(node, ast.Continue):
+                successors = [continue_to]
+            else:
+                successors = [current]
+            graph.add_edges_from((line, nxt) for nxt in successors if nxt is not None)
+            current = line
+        return current
+
+    body = getattr(target, "body", [])
+    register(body, set())
+    block(body, None)
+    resolved: list[dict[str, Any]] = []
+    unresolved: list[dict[str, Any]] = []
+    seeds: set[int] = set()
+    destinations: set[int] = set()
+    header_targets: list[int] = []
+
+    def owner(number: int) -> int | None:
+        candidates = [n for n in nodes.values() if number in _span(n)]
+        return min(candidates, key=lambda n: (len(_span(n)), -n.lineno)).lineno if candidates else None
+
+    for item in sorted(missing, key=lambda t: (t.path, t.line, t.end or -1)):
+        found = owner(item.line)
+        if path is not None and item.path != path:
+            unresolved.append({**item.to_dict(), "reason": "wrong_file"})
+            continue
+        if found is None:
+            if item.line in _header(target):
+                header_targets.append(item.line)
+                resolved.append({**item.to_dict(), "region": "target_header"})
+            else:
+                unresolved.append({**item.to_dict(), "reason": "no_source_region"})
+            continue
+        seeds.add(found)
+        destination = owner(item.end) if item.end is not None and item.end > 0 else None
+        if destination is not None:
+            destinations.add(destination)
+        resolved.append({**item.to_dict(), "statement": found,
+                         "destination_statement": destination,
+                         "destination_kind": "exit" if item.end is not None and item.end <= 0
+                         else "region" if destination is not None
+                         else "external_or_header" if item.end is not None else None,
+                         "precision": "statement_or_atomic_region"})
+    reason = None
+    if isinstance(target, (ast.Module, ast.ClassDef)):
+        reason = "module/class reference view"
+    elif duplicate:
+        reason = "multiple statements on one line"
+    elif unresolved:
+        reason = "unresolved coverage targets"
+    elif not missing:
+        reason = "no remaining targets; full reference view"
+    kept = set(seeds) | destinations
+    predecessor_lines: set[int] = set()
+    if not reason:
+        for seed in seeds:
+            kept.update(nx.ancestors(graph, seed))
+        predecessor_lines = kept.copy()
+        # Output snippets expose assertions without retaining every intervening call.
+        outputs = {line for seed in seeds for line in nx.descendants(graph, seed)
+                   if isinstance(nodes[line], (ast.Return, ast.Raise))}
+        kept.update(outputs)
+        # These output expressions are evidence only: expanding all their reaching
+        # definitions at a join would reintroduce already covered sibling paths.
+        for line in list(kept):
+            kept.update(parents[line])
+        retained = _header(target)
+        for line in kept:
+            node = nodes[line]
+            retained.update(_header(node) if isinstance(node, _CONTROLS) else _span(node))
+    else:
+        retained = original.copy()
+    def separators(selected: set[int]) -> None:
+        for statement in nodes.values():
+            if not isinstance(statement, _CONTROLS) or not statement.orelse:
+                continue
+            if any(selected & _span(child) for child in statement.orelse):
+                # else has no AST node. Preserve its original separator whenever
+                # its suite is shown, including loop-else; elif owns its own header.
+                first = (statement.body[-1].end_lineno or statement.body[-1].lineno) + 1
+                last = statement.orelse[0].lineno
+                for number in range(first, last):
+                    if lines[number - 1].lstrip().startswith("else:"):
+                        selected.add(number)
+
+    separators(retained)
+    # Get references from original regions, never parse incomplete rendered snippets.
+    references: set[str] = set()
+    for reference in ast.walk(target):
+        if isinstance(reference, ast.Name) and isinstance(reference.ctx, ast.Load) and reference.lineno in retained:
+            references.add(reference.id)
+    support: set[int] = set()
+
+    def add(node: ast.AST, *, header: bool = False) -> None:
+        selected = _header(node) if header else _span(node)
+        support.update(selected - retained)
+        for ref in ast.walk(node):
+            if (isinstance(ref, ast.Name) and isinstance(ref.ctx, ast.Load)
+                    and ref.lineno in selected):
+                references.add(ref.id)
+
+    def ancestors(body: list[ast.stmt]) -> list[ast.stmt] | None:
+        for node in body:
+            if node is target:
+                return []
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                chain = ancestors(node.body)
+                if chain is not None:
+                    return [node, *chain]
+        return None
+
+    for parent in ancestors(tree.body) or []:
+        add(parent, header=True)
+        if isinstance(parent, ast.ClassDef):
+            for member in parent.body:
+                if isinstance(member, (ast.FunctionDef, ast.AsyncFunctionDef)) and member.name in {"__init__", "__new__"} and member is not target:
+                    add(member)
+            # Class state has attribute references, not only lexical Name loads.
+            attrs = {n.attr for n in ast.walk(target)
+                     if isinstance(n, ast.Attribute) and n.lineno in retained}
+            for member in parent.body:
+                if isinstance(member, (ast.Assign, ast.AnnAssign)) and any(
+                    isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and n.id in attrs
+                    for n in ast.walk(member)
+                ):
+                    add(member)
+    bindings: list[tuple[ast.stmt, set[str]]] = []
+    for node in tree.body:
+        names: set[str] = set()
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            names = {a.asname or (a.name.split('.')[0] if isinstance(node, ast.Import) else a.name)
+                     for a in node.names}
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            names = {n.id for n in ast.walk(node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        # Callable dependency bodies belong to dependency lookup, not support duplication.
+        if names:
+            bindings.append((node, names))
+    while True:
+        before = (set(references), set(support))
+        for node, names in bindings:
+            if references & names or '*' in names:
+                add(node)
+        if before == (references, support):
+            break
+    output_lines: set[int] = set()
+    if not reason:
+        primary_lines = _header(target)
+        for line in predecessor_lines:
+            node = nodes[line]
+            primary_lines.update(_header(node) if isinstance(node, _CONTROLS) else _span(node))
+        separators(primary_lines)
+        output_lines = retained - primary_lines
+    if retained == original:
+        text = "\n".join(lines[n - 1] for n in sorted(original)) + "\n"
+        mapping: list[int | None] = list(sorted(original))
+    else:
+        text, mapping = _render(lines, retained - output_lines, path)
+        if output_lines:
+            output_text, output_map = _render(lines, output_lines, path)
+            text += "# Output evidence only; intermediate definitions/effects may be omitted\n" + output_text
+            mapping += [None, *output_map]
+    support_text, support_map = _render(lines, support, path)
+    return ContextView(text, "adaptive", sorted(retained), sha256(source.encode()).hexdigest(), reason,
+                       {"algorithm_version": "adaptive_predecessors_v2", "qualname": qualname,
+                        "path": path, "line_map": mapping, "support_context": support_text,
+                        "support_line_map": support_map, "support_retained_lines": sorted(support),
+                        "resolved_targets": resolved, "unresolved_targets": unresolved,
+                        "opaque_regions": [{**r, "retained": r["start"] in retained} for r in opaque],
+                        "retained_reference_names": sorted(references),
+                        "header_target_lines": sorted(header_targets),
+                        "output_evidence_lines": sorted(output_lines),
+                        "output_evidence_policy": "exact reachable exit snippets without definition/effect closure",
+                        "predecessor_statement_lines": sorted(predecessor_lines),
+                        "output_added_statement_lines": sorted(kept - predecessor_lines) if not reason else [],
+                        "retained_statement_lines": sorted({n.lineno for n in ast.walk(target)
+                            if isinstance(n, ast.stmt) and n.lineno in retained}),
+                        "original_statement_lines": sorted({n.lineno for n in ast.walk(target)
+                            if isinstance(n, ast.stmt)}),
+                        "cfg_edges": sorted(graph.edges), "prompt_only": True,
+                        "semantics": "coverage predecessor and output evidence heuristic; local opaque regions; no semantic equivalence guarantee"})

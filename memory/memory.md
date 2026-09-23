@@ -1,3 +1,10 @@
+# Latest active work
+
+2026-09-23: Code elimination v2 goal active after v0.1.0 release. Read
+2026-09-23_code_elimination_v2.md, task_plan.md, docs/sent-context-audit.md and
+docs/legacy-comparison-audit.md. User specifically prioritizes legacy code
+elimination. Current implementation/pilot work is not yet a validated improvement.
+
 # Current status
 
 2026-09-23: M0–M6 redevelopment implemented and verified. Read `2026-09-23_release.md` and `docs/IMPLEMENTATION_STATUS.md` first. Source runtime freeze a506148 passes159 tests, Ruff/mypy in independent Conda reconstruction. All24 benchmark environments rebuilt;509module imports/coverage universes match.

@@ -126,3 +126,18 @@ def test_module_import_name_respects_src_layout(tmp_path):
     run = GenerationRun(config, ReplayModel([]), tmp_path / "run")
     messages, _ = run.prompt(Coverage({Target("src/sample/subject.py", 7)}))
     assert "Module: sample.subject\nTarget: second@6" in messages[1]["content"]
+
+
+@pytest.mark.parametrize("strategy", ["full", "cfg", "legacy_backward", "adaptive"])
+def test_elimination_comparison_holds_support_and_dependencies_fixed(tmp_path, strategy):
+    source = "UNUSED = 17\nUSED = 3\ndef choose(flag):\n    if flag:\n        return USED\n    return 0\n"
+    run = make_run(tmp_path, source, strategy=strategy, support_policy="shared_full")
+    coverage = Coverage({Target("subject.py", 5)})
+    _, context = run.prompt(coverage)
+    run.config.strategy = "full"
+    _, reference = run.prompt(coverage)
+    assert context["view"]["metadata"]["support_context"] == reference["view"]["metadata"]["support_context"]
+    assert "UNUSED = 17" in context["view"]["metadata"]["support_context"]
+    assert context["dependencies"] == reference["dependencies"]
+    assert context["active_target"] == reference["active_target"]
+    assert (run.root / "subject.py").read_text() == source
