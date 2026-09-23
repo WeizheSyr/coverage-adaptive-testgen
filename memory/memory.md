@@ -1,3 +1,12 @@
+# Latest verified preparation: fresh validation still guarded
+
+Commonruntimeef76822 passes737tests/4optionalhistoryskips,Ruff/mypy49; all49generator
+sourcefiles match liveablation302a1de. Three native/canonical exactruntime preflights
+and6initialpayload/30ID binding pass; independent59hash+payload reconstructionpass.
+Mixedmasterconfigs/fresh-paired-validation-v1-mixed.json remainsguarded pendingall60
+ablationreview. Onlypaidbatch94835 andwatcher80922 live; lastpolled36/60complete.
+No realledgerlimitmigration orfreshvalidation/formallaunch. See datedpreparationnote.
+
 # Parallel preparation while ablation60 runs
 
 Fresh pairedvalidation30 guardedconfigs/mixedFIFOlauncher and3native compatibility

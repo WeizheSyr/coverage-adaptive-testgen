@@ -63,3 +63,11 @@ Nativecanonical replays2x30s with240s processgroupdeadline,4workers; unavailable
 neverzero. Freshcomparisonmanifest usesonlyrealpaired_launch_receipt, no fabricated
 per-arm history. Rootsealer requires completedablationreview+exactchosenruntime.
 No newvalidationAPI, no realadministrativeledger migration, formalnotsealed.
+
+Independent finalwrapper audit passed59/59hashes, exact30IDs/order/digests, all
+source/env/runtime refs and6payload independent reconstruction. Input byte+512
+bounds (not observedprovider tokens): Adaptive/native pypara12084/4146,
+isort11380/3385,dataclasses30965/6639; each+2048output fits allcaps. Scopeinitial
+only, no performance claim. Formalanalysis protocol draft added separately with
+primarynative coverage/secondarysourceandlegacy/20kprojectbootstrap reproduction;
+rootmustsettleexplicitweighting/classification/inference roles beforeformal seal.
