@@ -1,3 +1,44 @@
+# Matched CoverUp comparison audited; candidate repair fully verified
+
+Native30 generation/replay completed, source/identities/1030pairedAPIrecords and
+endpointreplays independentlyverified. V8adaptive30valid, native27valid;3flutils
+explicitpytest.skip suites retainedinvalidNA (other57/60/56testspass). Original
+allvalidgate unresolved. Full30pair supplementaryworstcase bounds line+8.092197
+through+18.092197pp, branch+5.329097 through+15.329097pp; positive evennative
+unknownendpoints100%. Theseareposthocbounds,notCI/notretroactivegatepass.
+Branchmechanism17.5180%, requested1128/1128. All30inputtotal savings61.621–62.292%,
+calls212vs818 (74.083%fewer), unknown1each/no pending. See docs/coverup-matched-v8-decision.md.
+
+Nativeinvalid-cause andcodetimingrealmisses: artifacts/coverup-matched-v8-followup/
+native-invalid-diagnosis.md. No cleanup/replayuntilsuccess performed. FinalVault
+Hub/Plan/Daily installedandhashverified via coverup-matched-v8-final-vault-stage.
+
+Prospective optin compact_on_truncation candidate a2c8060293edc0a3b958b2bcaf27dec790633021
+at artifacts/worktrees/truncation-repair-candidate passes559tests/3optionalhistory
+skips, Ruff/mypy48; fullcheck91041exit0 receiptundertruncation-repair-verification.
+No candidateAPIyet. OldV8/native frozenresults unchanged; candidate notadopted.
+
+Next review future conservativevaliditycontract proposal (artifactfollowup/
+prospective-validity-contract.md): completeevidence/alladaptivevalid, typednative
+algorithmicinvalid bounds[0,1], pessimisticfixedmatrixlowerdifference>0 forboth
+metrics; provenance/infrastructure errors remainblocking; branch>=10 unchanged.
+Do not change oldgate. Needsprospectivetestedanalysis/freeze beforefutureoutcomes.
+Untouchedvalidation3modules remainfixed; preserveformalresearchscope, no silent
+matrixshrink toselfimposedcallcap. Freshvalidation/formalprotocol NOTsealed.
+
+# Matched native CoverUp30 complete; full comparison unresolved
+
+Native generation90736 and canonical analysis85303 both exit0. All30 completed,
+all30 replayed; Adaptive30valid, native27valid/3invalid flutils repeats0/1/3.
+Original prospective decision staysunresolved; no reruns or invalid-as-zero.
+Full report artifacts/reports/coverup-matched-v8/comparison.json; launchcompleted
+receipt artifacts/coverup-matched-v8-launch/completed.json. Independentall30audit
+and nativeinvalid-cause diagnosis underway. Descriptive bounds may supplement but
+cannot relabel original all-valid gate aspass. No validation/formalseal.
+
+ClosedV8formatfix optin candidate a2c8060 is separate:11newfocusedtests plusrelated
+checks passed; cleanfullcheck session91041 stillrunning. No newcandidateAPI.
+
 # Native30 running; bounded truncation repair verified offline
 
 Read memory/2026-09-23_coverup_followup.md. Native sessions90736/85303 remain

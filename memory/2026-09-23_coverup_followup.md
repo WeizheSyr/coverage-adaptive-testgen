@@ -43,3 +43,45 @@ Rootwillpreserveformalresearchquestions ratherthansilentlyshrinkmatrix tofitself
 imposedcallceiling. Any futurecanonical-ledgerlimitmigration mustbeexplicit,
 verifiedwhileidle, preserveallpriorusage/unknowns andunchangedUSD200ceiling.
 No limitmigration ornewvalidation/formalseal performed.
+
+## Completed verification and next entry
+
+Native30 generation/replay completed, source/identities/1030pairedAPIrecords and
+endpointreplays independentlyverified. V8adaptive30valid, native27valid;3flutils
+explicitpytest.skip suites retainedinvalidNA (other57/60/56testspass). Original
+allvalidgate unresolved. Full30pair supplementaryworstcase bounds line+8.092197
+through+18.092197pp, branch+5.329097 through+15.329097pp; positive evennative
+unknownendpoints100%. Theseareposthocbounds,notCI/notretroactivegatepass.
+Branchmechanism17.5180%, requested1128/1128. All30inputtotal savings61.621–62.292%,
+calls212vs818 (74.083%fewer), unknown1each/no pending. See docs/coverup-matched-v8-decision.md.
+
+Nativeinvalid-cause andcodetimingrealmisses: artifacts/coverup-matched-v8-followup/
+native-invalid-diagnosis.md. No cleanup/replayuntilsuccess performed. FinalVault
+Hub/Plan/Daily installedandhashverified via coverup-matched-v8-final-vault-stage.
+
+Prospective optin compact_on_truncation candidate a2c8060293edc0a3b958b2bcaf27dec790633021
+at artifacts/worktrees/truncation-repair-candidate passes559tests/3optionalhistory
+skips, Ruff/mypy48; fullcheck91041exit0 receiptundertruncation-repair-verification.
+No candidateAPIyet. OldV8/native frozenresults unchanged; candidate notadopted.
+
+Next review future conservativevaliditycontract proposal (artifactfollowup/
+prospective-validity-contract.md): completeevidence/alladaptivevalid, typednative
+algorithmicinvalid bounds[0,1], pessimisticfixedmatrixlowerdifference>0 forboth
+metrics; provenance/infrastructure errors remainblocking; branch>=10 unchanged.
+Do not change oldgate. Needsprospectivetestedanalysis/freeze beforefutureoutcomes.
+Untouchedvalidation3modules remainfixed; preserveformalresearchscope, no silent
+matrixshrink toselfimposedcallcap. Freshvalidation/formalprotocol NOTsealed.
+
+Future budget tooling caveat: configs/campaign.json is hashed in historical
+launch/analysis freezes. Do not overwrite it merelytoincreasecallheadroom. Any
+necessary reviewed migration should retain oldmanifest/snapshots, use a versioned
+prospectivemanifest pointingtoSAMEcanonicalledger, preserve requests/runs/usage/
+unknownreserves/started_at/prices and USD200, and verify noactivepaidworkers or
+pendingrequests. This is a designnote, notimplemented/authorizednewledger.
+
+Root selected the independently reviewed worst-case comparison contract for
+prospective implementation: docs/coverage-validity-contract-proposal.md. Requires
+completeevidence/alladaptivevalid, onlytypedalgorithmic-invalidnativebounded,
+strictlypositivepessimisticlineANDbranch means, unchanged10%branchmechanism.
+Infrastructure/unclassifiederrorsblock; no passing-subset intervention. No
+historicalgatechange and no futureprotocol/runtimefreeze performedyet.

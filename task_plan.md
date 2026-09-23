@@ -1,3 +1,13 @@
+# Current: audited CoverUp evidence, prospective contract and candidate next
+
+Native30 complete and independentlyaudited; originalstrictgateunresolvedfrom3
+explicitskips, supplementaryworstcaseboundspositive(+8.09line/+5.33branchpp).
+Candidate boundedcompactrepair a2c8060 passes559tests/3optionalhistoryskips; no
+candidateAPI. Next: settleprospectivevaliditycontract, implementtestedgeneral
+comparison/branch gates withoutchanginghistoricaldecisions, then development
+candidateverification anduntouchedvalidation beforefullformalprotocolseal.
+Read latest memory/memory.md and docs/coverup-matched-v8-decision.md.
+
 # Current parallel work: native30 live; truncation repair offline
 
 Native30 uses frozen38f74ec. A closed V8 failure is confirmed output-cap truncation;

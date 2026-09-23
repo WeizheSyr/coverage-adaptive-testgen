@@ -183,3 +183,15 @@ not execute a parseable prefix or dispatch incomplete tools. Keep existing repai
 output and global budget limits. Preserve raw metadata on recovery. Other explicit
 incomplete reasons terminate without retry. This policy is not adopted by current
 V8/native experiments; require new freeze/protocol before live use.
+
+Matchednative30 completed and audited. Originalall-validdecision unresolved from
+three explicitnative skip suites; supplementarybounds arepositive butposthoc.
+Keep originaldecision/rawsuite intact. Prospectivevaliditycontract and opt-in
+truncationcandidate are not adopted by historicalexperiments; freshvalidation and
+formal remainunsealed. Use latestmemory and docs/coverup-matched-v8-decision.md.
+
+Future native-coverage comparison contract selected for implementation is
+ docs/coverage-validity-contract-proposal.md: complete evidence, all adaptive
+endpoints valid, conservatively bounded typed native algorithmic invalids; source/
+environment/infrastructure defects still block. Requires new tested prospective
+freeze; never reinterpret the historical V8 complete-validity gate as passed.

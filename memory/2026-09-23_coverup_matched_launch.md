@@ -43,3 +43,16 @@ No comparative native outcomes inspected. Same USD200 ledger, prior totalsUSD
 objective is >nativeCoverUp, not>legacy; branch>=10% remains. Development only.
 
 Vault Hub/Plan/Daily installed and hash-verified from artifacts/coverup-matched-v8-vault-stage; historicalV8 results retained.
+
+## Completion
+
+Native generation90736 and canonical analysis85303 both exit0. All30 completed,
+all30 replayed; Adaptive30valid, native27valid/3invalid flutils repeats0/1/3.
+Original prospective decision staysunresolved; no reruns or invalid-as-zero.
+Full report artifacts/reports/coverup-matched-v8/comparison.json; launchcompleted
+receipt artifacts/coverup-matched-v8-launch/completed.json. Independentall30audit
+and nativeinvalid-cause diagnosis underway. Descriptive bounds may supplement but
+cannot relabel original all-valid gate aspass. No validation/formalseal.
+
+ClosedV8formatfix optin candidate a2c8060 is separate:11newfocusedtests plusrelated
+checks passed; cleanfullcheck session91041 stillrunning. No newcandidateAPI.
