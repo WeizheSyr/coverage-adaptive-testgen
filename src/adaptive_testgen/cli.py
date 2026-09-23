@@ -57,6 +57,8 @@ def main() -> None:
         print(json.dumps(rows, indent=2))
         return
     payload = read_config(args.config)
+    if args.live and (payload.get("dry_run_only") or payload.get("requires_separate_authorization")):
+        parser.error("This is a planning-only matrix; freeze an authorized protocol before live execution")
     configs = payload["runs"] if args.command == "batch" else [payload]
     if args.live and args.max_usd is not None and (args.max_usd <= 0 or args.max_usd > 200):
         parser.error("This implementation's authorized cumulative ceiling is $200")
