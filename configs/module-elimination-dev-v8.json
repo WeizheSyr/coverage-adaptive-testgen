@@ -1,8 +1,8 @@
 {
-  "scope": "Prospective V8 development on six exposed modules; common bounded branch_focus selection across all four arms. Primary original branch exposure reduction at least10%, target retention100%, original-SUT coverage quality. Efficiency secondary; historical gates unchanged. Guarded until final runtime/preflight.",
-  "dry_run_only": true,
-  "runtime_commit": "PENDING_FINAL_V8_FREEZE",
-  "runtime_path": "PENDING_ABSOLUTE_CLEAN_V8_WORKTREE",
+  "scope": "Prospective V8 development on six exposed modules; common bounded branch_focus selection across all four arms. Primary original branch exposure reduction at least10%, target retention100%, original-SUT coverage quality. Efficiency secondary; historical gates unchanged. Runtime frozen; launch requires final receipt and a single FIFO4 process.",
+  "dry_run_only": false,
+  "runtime_commit": "b7728475a363a9af4e115b7dc05d097f72065b9c",
+  "runtime_path": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/worktrees/elimination-dev-v8-branch-focus",
   "scheduling": {
     "concurrency": 4,
     "launcher": "scripts/run-fair-batch.py",
@@ -2534,11 +2534,9 @@
       "criterion_policy": "branch_focus"
     }
   ],
-  "launch_hold_reasons": [
-    "pending_final_runtime_freeze_and_preflight"
-  ],
+  "launch_hold_reasons": [],
   "evaluation_plan": {
-    "status": "user_confirmed_threshold_before_launch",
+    "status": "prospectively_fixed_user_confirmed",
     "primary_metric": "original_branch_problem_size_before_after",
     "branch_definition": "original-branch-exposure-v1",
     "branch_reduction_threshold": 0.1,

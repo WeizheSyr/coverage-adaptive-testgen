@@ -1,3 +1,16 @@
+# V8 prospective branch gate verified; launch preparation complete
+
+Frozen generationb772847 unchanged. New scripts/evaluate-branch-elimination-gates.py
+and16tests enforce exact10%fixedsix/source+anchor gate, no-opportunity0, adaptive
+requestedbranch evidence100%, exact-5ppcoverage andsecondaryinput. Independently
+reviewed originalsource/checkpoint recomputation, envelope/completedresult equality,
+complete120IDs and exact request/context attribution; all16tests,Ruff,mypy pass.
+Previousfullruntime492tests pass. EightVaultnotes installedhashverified with prelaunch
+status. Finalconfig nowbindsb772runtime; guardcleared forauthorizedsingleFIFO4launch
+onlyafterupdatedconfighashpreflight. NoAPI launched at this note. Priorpreflight6cells/
+24payloadspassed, secondfinalpreflight willbindguard/config/protocolchanges. No threshold
+or sample adjustments; originalV2-V7 failures retained. Freshvalidation/formal held.
+
 
 Full integration verification complete:492passed/no skips104.07s, Ruff and mypy48
 sourcefiles pass. RUN_CANONICAL_INTEGRATION=1 RUN_COVERUP_INTEGRATION=1 via explicit

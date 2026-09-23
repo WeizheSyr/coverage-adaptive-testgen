@@ -1,6 +1,6 @@
-# V8 six-module development protocol — guarded candidate
+# V8 six-module development protocol — frozen method
 
-This prospective candidate is declared before V8 generation. `configs/module-elimination-dev-v8.json` has `dry_run_only: true` and explicit pending runtime fields. No V8 requests have been made by this preparation. Launch is explicitly held pending final method verification, runtime freeze, and preflight; this document is not a launch receipt. Preserve V7 and all earlier artifacts.
+This prospective candidate is declared before V8 generation. `configs/module-elimination-dev-v8.json` binds generation runtime `b7728475a363a9af4e115b7dc05d097f72065b9c` at `artifacts/worktrees/elimination-dev-v8-branch-focus`. The initial guarded preparation passed492 integration tests and six canonical cells/24 initial payload checks. The independent branch evaluator passed16 tests and review. The guard is cleared for the authorized launch after a final preflight binds this exact configuration; `artifacts/v8-launch` records actual execution. This document alone is not a launch receipt. Preserve V7 and all earlier artifacts.
 
 ## Method and uncertainty
 
@@ -50,7 +50,7 @@ Passing these development gates would permit a separate prospective validation d
 
 Before clearing the guard: record the finalized branch definition/aggregation and independently verify target retention; bind the user-confirmed0.10 numeric threshold and fixed-six no-opportunity rule; finalize the method scope above; run full integration checks; create and verify a clean absolute V8 worktree/full commit; fill the two runtime placeholders; validate all 120 distinct IDs and disjointness from previous matrices; capture source/environment identities, six original-source canonical execution preflights and 24 initial payload preflights; check campaign capacity and zero overlapping launchers; hash config/protocol/launcher/runtime and record an external receipt. The config's `scheduling` fields document policy; CLI flags and the FIFO launcher enforce it.
 
-After those checks, the root coordinator can use the following exact argument pattern, substituting the verified runtime and full SHA. While the guard is present the existing CLI rejects `--live` before model submission; placeholder values also fail launcher validation. No command below has been executed for this preparation.
+After those checks, the root coordinator can use the following exact argument pattern, substituting the verified runtime and full SHA. The CLI rejects guarded planning matrices before model submission. The selected runtime must remain clean, and the final preflight must match the exact launch configuration. Record actual execution separately.
 
 ```bash
 /root/miniconda3/envs/adaptive-testgen/bin/python scripts/run-fair-batch.py \
@@ -62,4 +62,4 @@ After those checks, the root coordinator can use the following exact argument pa
   --campaign configs/campaign.json --concurrency 4 --live
 ```
 
-No generator modifications, API requests, campaign writes or guard removal belong to this preparation step.
+Frozen generation sources must remain unchanged during the experiment. Automatic analysis runs the original usage/coverage diagnostics, actual branch decomposition and `scripts/evaluate-branch-elimination-gates.py`; its decision uses the prospective branch criterion above. The original input/source diagnostic decisions cannot veto this new branch-size objective by themselves.
