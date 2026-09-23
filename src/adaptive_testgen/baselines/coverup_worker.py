@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -13,6 +15,19 @@ from typing import Any
 
 class BrokerStopped(RuntimeError):
     pass
+
+
+def transport_timeout(config: dict[str, Any]) -> float:
+    """Same-host monotonic case budget includes local broker queueing."""
+    deadline = config.get('deadline_monotonic')
+    if deadline is None:
+        return 300.0
+    if type(deadline) not in {int, float} or not math.isfinite(deadline):
+        raise ValueError('Invalid native transport deadline')
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise BrokerStopped('CoverUp case deadline expired')
+    return float(remaining)
 
 
 def main() -> None:
@@ -35,7 +50,7 @@ def main() -> None:
         http = urllib.request.Request(config['broker_url'], data=data, method='POST', headers={
             'Content-Type': 'application/json', 'Authorization': 'Bearer ' + config['broker_token']})
         try:
-            with urllib.request.urlopen(http, timeout=300) as response:
+            with urllib.request.urlopen(http, timeout=transport_timeout(config)) as response:
                 return litellm.ModelResponse(**json.load(response))
         except urllib.error.HTTPError as error:
             # No upstream retry loop here: the trusted broker owns bounded retries/accounting.

@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import hmac
 import json
+import math
 import os
 import secrets
 import subprocess
@@ -63,7 +64,10 @@ def live_broker_model(campaign: Path, audit_dir: Path) -> OpenAIResponsesModel:
 
 
 class Broker:
-    def __init__(self, model: Model, run_id: str):
+    def __init__(self, model: Model, run_id: str, *, deadline: float | None = None):
+        if deadline is not None and not math.isfinite(deadline):
+            raise ValueError("Broker deadline must be finite")
+        self.deadline = deadline
         self.model, self.run_id = model, run_id
         self.token = secrets.token_hex(24)
         self.server: ThreadingHTTPServer | None = None
@@ -71,6 +75,12 @@ class Broker:
         self.calls: list[dict[str, Any]] = []
         self.pending: set[asyncio.Task[Any]] = set()
         self.stopping = False
+
+    def remaining(self) -> float:
+        remaining = 300.0 if self.deadline is None else self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('CoverUp case deadline expired')
+        return remaining
 
     async def request(self, request: dict[str, Any]) -> dict[str, Any]:
         self.calls.append({'request': request, 'status': 'validating'})
@@ -90,8 +100,9 @@ class Broker:
                 raise ValueError('Unexpected model or decoding configuration')
             messages, tools = responses_input(request)
             row['status'] = 'started'
-            reply = await self.model.generate(messages, run_id=self.run_id, tools=tools or None,
-                                              purpose=purpose, sampling=False)
+            async with asyncio.timeout(self.remaining()):
+                reply = await self.model.generate(messages, run_id=self.run_id, tools=tools or None,
+                                                  purpose=purpose, sampling=False)
             result = chat_response(reply)
             row.update(status='completed', response=result)
             return result
@@ -121,9 +132,10 @@ class Broker:
                     return
                 try:
                     request = json.loads(self.rfile.read(length))
+                    remaining = broker.remaining()
                     future = asyncio.run_coroutine_threadsafe(broker.request(request), loop)
                     try:
-                        result, status = future.result(timeout=300), 200
+                        result, status = future.result(timeout=remaining), 200
                     except TimeoutError:
                         future.cancel()
                         raise
@@ -197,7 +209,7 @@ print(json.dumps({'files':{'src/coverup/'+str(p.relative_to(root)):hashlib.sha25
     if ledger is not None:
         ledger.configure_run(run_id, max_usd=config.max_usd, max_calls=config.max_calls,
                              max_tokens=config.max_tokens, wall_seconds=config.timeout)
-    broker = Broker(model, run_id)
+    broker = Broker(model, run_id, deadline=started + config.timeout)
     url = broker.start(asyncio.get_running_loop())
     workers = []
     source_root = str(Path(__file__).resolve().parents[2])
@@ -221,7 +233,8 @@ print(json.dumps({'files':{'src/coverup/'+str(p.relative_to(root)):hashlib.sha25
             # Contains a local restricted token, never the real provider credential.
             worker = output / '.worker-config.json'
             atomic_json(worker, {'broker_url': url, 'broker_token': broker.token, 'project_root': str(root),
-                                 'tests_dir': str(tests), 'argv': argv})
+                                 'tests_dir': str(tests), 'argv': argv,
+                                 'deadline_monotonic': broker.deadline})
             worker.chmod(0o600)
             process = await asyncio.create_subprocess_exec(
                 config.python, '-m', 'adaptive_testgen.baselines.coverup_worker', str(worker),

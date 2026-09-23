@@ -169,3 +169,8 @@ newmeasurement/recoverypolicies requireprospectivefreeze, retainhistoricalinvali
 Latestuserobjective: coverage shouldexceedCoverUp; beatinglegacycoverage isnot
 required. Prioritize matchednativeCoverUp comparison; Full≠CoverUp. Preserve10%
 branchgoal andhistoricalfailures. See newrepo memory/2026-09-23_coverup_primary_objective.md.
+
+MatchednativeCoverUp development usesguardedconfigs/coverup-matched-v8.json,
+oneinjectedFIFOmodelacrossfourbrokers. NeverrunfourindependentliveCLIs/limiters.
+Nativeadapter/generationfreeze distinctfromcanonicalV8evaluationb772. Native
+source_dir mustpackagefolder, notparentprojectroot. See currentmemory/preflight.

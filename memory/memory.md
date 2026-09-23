@@ -1,3 +1,10 @@
+# Matched CoverUp30 is being prepared; no new API batch yet
+
+Read memory/2026-09-23_coverup_matched_preparation.md. Guarded30-caseconfig exists;
+native6import/6fakeacceptance/commoncanonical6checks pass. NewsharedFIFOlauncher
+andboundedbrokerdeadlines implemented; comparisonreview/fullfreezechecks pending.
+V8source/qualityresults unchanged. Actuallaunchrequiresfinalpreflight/receipt.
+
 # Latest user objective: coverage superiority over CoverUp
 
 Coverage need not beat legacy. Prioritize matched nativeCoverUp sixmodules×five
