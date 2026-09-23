@@ -59,3 +59,9 @@ Final sourcefreeze f0bcba4 passes662tests/4optionalhistoryskips108.02s, Ruff/myp
 Root final-v3 preflight passes6cells/6payloads;1685analysis/evidence files sealed
 and --check-only passes. Actual launch is next; consult receipt/completed/live
 process, never infer active API from a plan. All source fixes are prospective.
+
+LAUNCHED: protocol0d3cbc0 pushed/remoteverified. Wrapper74151 PID2898 launchesFIFO
+generatorPID2951, watcher36451 PID2906 active. Firstheartbeat30registered,4checkpoint,
+4pendingrequests provesactualAPI. Single canonicalledger; no comparativeinterim
+inspection. Startedreceipt recordsidentities; all30analysis automatic. No fresh
+validation/formal launch. Preserve current frozen protocol/doc/designbytes.
