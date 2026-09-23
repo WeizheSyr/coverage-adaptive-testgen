@@ -25,3 +25,7 @@ independentaudit, source+anchor unionexposure/decomposition. Freshvalidation60
 andformal480 remainunlaunched; cannotseal before newmethod validation.
 
 Launched afterindependentreview; session34751. No duplicate/resumefrommain.
+
+Finaltools prepared withoutinterimoutcomeinspection: final-audit-tools-v2.json
+addsindependent exactanchor/unionchecks andstrictreportbuilder; v1hashreceipt
+preserved. Anchorchecks syntheticselftest/compilepass. Strictprep notexecuted.
