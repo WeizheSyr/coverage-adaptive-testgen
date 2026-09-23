@@ -1,3 +1,13 @@
+# Current: formal analysis integration
+
+Primary72/control statistics cross-review fixes verified:76 focused tests pass;
+implementation verifier has14 tests after pytest-selection hardening. Raw576
+normalizer and formal offline orchestrator are being integrated, not yet sealed.
+Fresh-completion Vault report installed with8 verified files. Full mutable-tree
+check36182:873passed/1 historicalV8 environment mismatch, diagnosis inprogress;
+see memory/2026-09-23_formal_analysis_integration.md.
+No formal API, campaign migration or paid batch restart in this step.
+
 # Current: fresh paired validation30 completed and passes
 
 Generation74279/analysis98949/rawdecision64492 EXIT0. Fixed3moduleline
