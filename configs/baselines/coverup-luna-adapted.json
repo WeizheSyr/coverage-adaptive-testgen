@@ -1,0 +1,20 @@
+{
+  "track": "upstream_coverup_transport_sandbox_adaptation",
+  "upstream_commit": "130238ebedff38c7671a4a7d47fbea942f13b527",
+  "evaluation_commit": "f3173196b90181974b0b684600ffde42ac36672c",
+  "model": "gpt-6-luna",
+  "reasoning": "none",
+  "temperature": 0,
+  "max_output_tokens": 2048,
+  "campaign": "/root/SANER-2027/coverage-adaptive-testgen/configs/campaign.json",
+  "transport": "keyless local chat broker translating to trusted Responses adapter",
+  "accumulating_passes": 3,
+  "max_attempts": 3,
+  "repeat_tests": 5,
+  "prompt_family": "gpt-v2",
+  "historical_test_isolation": "pytest-cleanslate",
+  "execution_adaptation": "upstream native SlipCover/pytest command inside fail-closed Bubblewrap",
+  "runtime_install_missing_modules": false,
+  "shared_runner": "final separate remeasurement only; never upstream candidate acceptance",
+  "status": "offline_validated_no_paid_calls_by_adapter_agent"
+}
