@@ -123,3 +123,9 @@ preflightunder20bbfb6 passedall24(48sandboxexecs),min3targets,8branchzeroNA.
 Evidence artifacts/formal-sample-feasibility-v4 andformal-canonical-preflight-v4;
 method/matrix/budgetstillNOTfrozen,noformalAPI. Vault8allowednotes synced+byteverified
 via stagedinstall/root;0brokenlinks/missingregistry/index,2historicalwarnings.
+
+Formal initial prompt capacity checked offline:96/96 (24modules×4arms) pass;
+all4initialpayloads identical per module. Largestbytebound55253input+2048output,
+localpayload15393tokens,separatefrombilling. docs/formal-prompt-capacity-v4.md
+and artifacts/formal-prompt-capacity-v4 preserveexactpayloads/provenance. NoAPI,
+no samplechanges; latercumulativecapacity remains runtimechecked.

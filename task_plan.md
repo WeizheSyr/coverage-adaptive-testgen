@@ -64,9 +64,9 @@ V2 verification note: first integrated check187passed/4skipped; one new comparis
 
 Second development check199passed/4skipped; finalizer correctly rejected a concurrent tracked-file change during replay. All owners are now frozen; rerun complete checks from a detached clean worktree before paid generation.
 
-## Evidence-driven v3 iteration (in progress)
+## Evidence-driven v3 iteration (completed; efficiency gate failed)
 - [x] Trace extraadaptivecalls toactualtest/prompt/errors, retainfullcounterexamples.
-- [ ] Canonical source-derived universe andfail-closed generationguards verified.
-- [ ] Offlinecanonical remeasurement ofall36 withoutrewritinggenerationevents.
-- [ ] Boundedoutput prerequisites +no-token-expansion gate +commonauxiliaryfixes.
-- [ ] Freezev3 pilotbeforepaidgeneration; oldheldoutplan preservedunlaunched.
+- [x] Canonical source-derived universe andfail-closed generationguards verified.
+- [x] Offlinecanonical remeasurement ofall36 withoutrewritinggenerationevents.
+- [x] Boundedoutput prerequisites +no-token-expansion gate +commonauxiliaryfixes.
+- [x] Freezev3 pilotbeforepaidgeneration; oldheldoutplan preservedunlaunched.
