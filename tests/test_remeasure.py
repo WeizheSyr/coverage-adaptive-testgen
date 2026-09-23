@@ -1,11 +1,10 @@
 """Explicit migration invariants without model calls."""
-from dataclasses import asdict
 from hashlib import sha256
 
 import pytest
 
 from adaptive_testgen.evaluation import remeasure
-from adaptive_testgen.generation.engine import RunConfig, project_hashes
+from adaptive_testgen.generation.engine import RunConfig, config_dict, project_hashes
 from adaptive_testgen.runtime.storage import atomic_json
 from adaptive_testgen.schema import Coverage, ExecutionResult, Target, stable_hash
 
@@ -14,7 +13,7 @@ def fixture_run(tmp_path, monkeypatch):
     project = tmp_path / 'project'
     project.mkdir()
     (project / 'sut.py').write_text('VALUE: int = 1\ndef f():\n    return VALUE\n')
-    config = asdict(RunConfig(str(project), 'sut.py'))
+    config = config_dict(RunConfig(str(project), 'sut.py'))
     run_id = stable_hash(config)[:24]
     old, added = Target('sut.py', 3), Target('sut.py', 1)
     initial = Coverage({old})

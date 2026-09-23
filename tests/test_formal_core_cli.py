@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.runtime.budget import Prices
 from adaptive_testgen.schema import Coverage, ExecutionResult, Target, Usage, stable_hash
 
@@ -47,7 +47,7 @@ def campaign(tmp_path):
             target = f'm{module}.py'
             for strategy in ('full', 'cfg', 'legacy_backward', 'adaptive'):
                 for repeat in range(3):
-                    config = asdict(RunConfig(project_root=f'/sut/p{project}', target_file=target,
+                    config = config_dict(RunConfig(project_root=f'/sut/p{project}', target_file=target,
                                               strategy=strategy, repeat=repeat, support_policy='shared_full',
                                               model_identity='gpt-6-luna:none'))
                     rid = stable_hash(config)[:24]

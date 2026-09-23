@@ -8,7 +8,6 @@ import importlib.util
 import inspect
 import json
 from collections import Counter, defaultdict
-from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 from statistics import mean, stdev
@@ -19,7 +18,7 @@ import tiktoken
 from adaptive_testgen.context import build_context
 from adaptive_testgen.evaluation import build_report, write_report
 from adaptive_testgen.evaluation.context_audit import audit_sent_contexts, reconstruct, write_audit
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.schema import Coverage, stable_hash
 
 
@@ -101,11 +100,11 @@ def descriptive(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def module_reduction_summary(rows: list[dict[str, Any]], modules: list[str]) -> dict[str, Any]:
     """Show every prespecified descriptive weighting, including absent opportunities."""
     values = []
-    for phase in ("all", "after_gain"):
+    for phase in ("all", "initial", "after_gain", "after_rotation", "postgain"):
         for weighting in ("context_occurrence", "unique_source_state", "active_request"):
             for strategy in ("full", "cfg", "legacy_backward", "adaptive"):
                 for module_name in modules:
-                    selected = [row for row in rows if row["strategy"] == strategy and row["module"] == module_name and (phase == "all" or row["phase"] == phase)]
+                    selected = [row for row in rows if row["strategy"] == strategy and row["module"] == module_name and (phase == "all" or row["phase"] == phase or phase == "postgain" and row["phase"] in {"after_gain", "after_rotation"})]
                     if weighting == "unique_source_state":
                         selected = list({row["state_key"]: row for row in selected}.values())
                     weights = [row["active_request_count"] if weighting == "active_request" else 1 for row in selected]
@@ -125,9 +124,9 @@ def module_reduction_summary(rows: list[dict[str, Any]], modules: list[str]) -> 
                                    "shorter_without_statement_deletion_context_count": len(formatting_only),
                                    "source_ratio_of_sums": own_source / full_source if full_source else None,
                                    "common_user_prompt_ratio_of_sums": own_prompt / full_prompt if full_prompt and weighting != "unique_source_state" else None,
-                                   "na_reason": "no_observed_postgain_opportunity" if not selected and phase == "after_gain" else "no_observed_sent_context" if not selected else None})
+                                   "na_reason": "no_observed_postgain_opportunity" if not selected and phase in {"after_gain", "after_rotation", "postgain"} else "no_observed_sent_context" if not selected else None})
     macro = []
-    for phase in ("all", "after_gain"):
+    for phase in ("all", "initial", "after_gain", "after_rotation", "postgain"):
         for weighting in ("context_occurrence", "unique_source_state", "active_request"):
             for strategy in ("full", "cfg", "legacy_backward", "adaptive"):
                 selected = [row for row in values if (row["phase"], row["weighting"], row["strategy"]) == (phase, weighting, strategy)]
@@ -179,7 +178,7 @@ def complete_request_counterfactual(sent: dict[str, Any]) -> list[dict[str, Any]
             measured[strategy] = len(encoding.encode(json.dumps(proposed, sort_keys=True), disallowed_special=()))
         for strategy, tokens in measured.items():
             output.append({"request_id": request["request_id"], "run_id": request["run_id"],
-                           "module": config["target_file"], "phase": "initial" if request["active_context_index"] == 0 else "after_gain",
+                           "module": config["target_file"], "phase": "after_rotation" if saved.get("reason") == "criterion_rotation" else "initial" if request["active_context_index"] == 0 else "after_gain",
                            "strategy": strategy, "status": "exact_active_source_substitution",
                            "actual_serialized_payload_tokens": actual_tokens,
                            "counterfactual_serialized_payload_tokens": tokens,
@@ -218,7 +217,7 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
     if output.exists():
         raise FileExistsError(f'Preserve prior output: {output}')
     protocol = json.loads(protocol_path.read_text())
-    configs = {stable_hash(asdict(RunConfig(**row)))[:24]: row for row in protocol['runs']}
+    configs = {stable_hash(config_dict(RunConfig(**row)))[:24]: row for row in protocol['runs']}
     if len(configs) != len(protocol['runs']):
         raise ValueError('Duplicate expected run identity')
     expected = set(configs)
@@ -285,10 +284,10 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
         summary['complete_request_counterfactual_scope'] = 'Complete serialized request JSON with only active source view substituted; all other messages and tool schema preserved. Local encoding deltas are not provider usage or billing. Weight definitions follow the named protocol; the historical v2 post-launch clarification remains documented separately.'
         summary['complete_request_ratios'] = []
         for strategy in ('full', 'cfg', 'legacy_backward', 'adaptive'):
-            for phase in ('all', 'after_gain'):
+            for phase in ('all', 'initial', 'after_gain', 'after_rotation', 'postgain'):
                 module_ratios = []
                 for name in sorted({config['target_file'] for config in configs.values()}):
-                    items = [row for row in complete if row.get('strategy') == strategy and row['module'] == name and (phase == 'all' or row['phase'] == phase)]
+                    items = [row for row in complete if row.get('strategy') == strategy and row['module'] == name and (phase == 'all' or row['phase'] == phase or phase == 'postgain' and row['phase'] in {'after_gain', 'after_rotation'})]
                     denominator = sum(row['full_source_serialized_payload_tokens'] for row in items)
                     module_ratios.append({'module': name, 'requests': len(items), 'ratio_of_sums': sum(row['counterfactual_serialized_payload_tokens'] for row in items) / denominator if denominator else None})
                 observed = [row['ratio_of_sums'] for row in module_ratios if row['ratio_of_sums'] is not None]

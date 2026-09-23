@@ -17,6 +17,11 @@ from typing import Any
 from adaptive_testgen.analysis.source import select_target
 from adaptive_testgen.context import LLMLingua2Compressor, LLMLingua2Config, build_context
 from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
+from adaptive_testgen.context.criterion_groups import (
+    choose_criterion,
+    completed_attempt,
+    initial_group_state,
+)
 from adaptive_testgen.context.dependencies import StaticDependencyProvider
 from adaptive_testgen.context.targets import render_targets, target_anchors
 from adaptive_testgen.execution import Runner
@@ -37,6 +42,7 @@ class RunConfig:
     history: str = "reset"
     dependencies: str = "prefetch"
     support_policy: str = "native"
+    criterion_policy: str = "all_remaining"
     max_rounds: int = 20
     max_stagnation: int = 5
     max_format_repairs: int = 2
@@ -67,6 +73,10 @@ class RunConfig:
             raise ValueError("Compression configuration required")
         if min(self.max_usd, self.max_tokens, self.max_calls, self.wall_seconds) <= 0:
             raise ValueError("Run budgets must be positive")
+        if self.criterion_policy not in {"all_remaining", "branch_focus"}:
+            raise ValueError("Unknown criterion policy")
+        if self.criterion_policy == "branch_focus" and self.history != "reset":
+            raise ValueError("branch_focus requires history=reset")
         if self.history not in {"retain", "reset"}:
             raise ValueError("Unknown history policy")
         if self.dependencies not in {"prefetch", "demand", "hybrid"}:
@@ -81,6 +91,14 @@ class RunConfig:
         target = (root / self.target_file).resolve()
         if not target.is_relative_to(root) or not target.is_file():
             raise ValueError("Target must be a file inside the project")
+
+
+def config_dict(config: RunConfig) -> dict[str, Any]:
+    """Canonical config identity preserves historical all-remaining run IDs."""
+    value = asdict(config)
+    if value['criterion_policy'] == 'all_remaining':
+        value.pop('criterion_policy')
+    return value
 
 
 def project_hashes(root: Path) -> dict[str, str]:
@@ -166,7 +184,7 @@ class GenerationRun:
         self.runner = Runner(self.root, config.python, config.timeout, backend=config.backend)
         self.provider = StaticDependencyProvider(self.root)
         self.execution_semaphore = execution_semaphore or asyncio.Semaphore(1)
-        self.run_id = stable_hash(asdict(config))[:24]
+        self.run_id = stable_hash(config_dict(config))[:24]
         self.compressor: LLMLingua2Compressor | SubprocessLLMLingua2Compressor | None = None
         if config.compression:
             if config.compression_runtime:
@@ -315,8 +333,12 @@ class GenerationRun:
             },
         )
 
-    def prompt(self, coverage: Coverage) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    def prompt(self, coverage: Coverage, *, requested: set[Target] | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         active_qualname, active_missing, selection = self.active_context_target(coverage)
+        if requested is not None:
+            if not requested <= active_missing:
+                raise ValueError("Focused criteria must remain in the active callable")
+            active_missing = requested
         view = build_context(
             self.source,
             active_qualname,
@@ -386,6 +408,31 @@ class GenerationRun:
             },
         }
 
+    def focus_context(self, state: dict[str, Any], reason: str, *, rotate: bool = False) -> bool:
+        coverage = Coverage.from_dict(state['coverage'])
+        _, missing, _ = self.active_context_target(coverage)
+        groups = state['criterion_groups']
+        current = Target(**groups['current']) if groups['current'] else None
+        chosen = choose_criterion(missing, groups['attempts'], exclude=current if rotate else None)
+        if rotate and (chosen is None or chosen == current):
+            return False
+        groups['enabled'] = True
+        groups['current'] = chosen.to_dict() if chosen else None
+        groups['consecutive_failures'] = 0
+        requested = {chosen} if chosen else missing
+        messages, context = self.prompt(coverage, requested=requested)
+        context.update(requested_targets=Coverage(requested).to_dict()['universe'],
+                       coverage_snapshot=coverage.to_dict(), generation_round=state['round'],
+                       reason=reason)
+        state['archived_sessions'].append({'messages': state['messages'],
+                                          'context_index': len(state['contexts']) - 1,
+                                          'reason': reason, 'generation_round': state['round']})
+        state['contexts'].append(context)
+        state['messages'] = messages
+        state['session'] += 1
+        state['tool_rounds'] = 0
+        return True
+
     def save(self, store: RunStore, state: dict[str, Any]) -> None:
         if isinstance(self.model, ReplayModel):
             state["replay_index"] = self.model.index
@@ -394,7 +441,7 @@ class GenerationRun:
     async def run(self) -> dict[str, Any]:
         invocation_started = time.time()
         fingerprints = {
-            "config": stable_hash(asdict(self.config)),
+            "config": stable_hash(config_dict(self.config)),
             "project": project_hashes(self.root),
             "generator": code_provenance(),
         }
@@ -456,7 +503,7 @@ class GenerationRun:
                 state = {
                     "run_id": self.run_id,
                     "fingerprints": fingerprints,
-                    "config": asdict(self.config),
+                    "config": config_dict(self.config),
                     "round": 0,
                     "session": 0,
                     "stagnation": 0,
@@ -472,7 +519,14 @@ class GenerationRun:
                     "started_at": invocation_started,
                     "initialization_seconds": time.time() - invocation_started,
                 }
-                atomic_json(self.output / "config.json", asdict(self.config))
+                if self.config.criterion_policy == "branch_focus":
+                    state['criterion_groups'] = initial_group_state()
+                    state['archived_sessions'] = []
+                    _, requested, _ = self.active_context_target(coverage)
+                    context.update(requested_targets=Coverage(requested).to_dict()['universe'],
+                                   coverage_snapshot=coverage.to_dict(), generation_round=0,
+                                   reason='initial')
+                atomic_json(self.output / "config.json", config_dict(self.config))
                 self.save(store, state)
             stop = "round_limit"
             while state["round"] < self.config.max_rounds:
@@ -639,22 +693,34 @@ class GenerationRun:
                         {"limits": snapshot["limits"], "requests": own}
                     )
                 state["candidates"].append(candidate)
+                if self.config.criterion_policy == 'branch_focus':
+                    completed_attempt(state['criterion_groups'], accepted=candidate['accepted'],
+                                      executed='execution' in candidate)
                 if candidate["accepted"]:
                     state["stagnation"] = 0
                     state["tool_rounds"] = 0
-                    updated = Coverage.from_dict(state["coverage"])
-                    messages, context = self.prompt(updated)
-                    state["contexts"].append(context)
-                    if self.config.history == "reset":
-                        state["session"] += 1
-                        state["messages"] = messages
+                    if self.config.criterion_policy == 'branch_focus':
+                        self.focus_context(state, 'coverage_gain')
                     else:
-                        state["messages"].append(
-                            {"role": "user", "content": messages[1]["content"]}
-                        )
+                        updated = Coverage.from_dict(state["coverage"])
+                        messages, context = self.prompt(updated)
+                        state["contexts"].append(context)
+                        if self.config.history == "reset":
+                            state["session"] += 1
+                            state["messages"] = messages
+                        else:
+                            state["messages"].append(
+                                {"role": "user", "content": messages[1]["content"]}
+                            )
                 else:
                     state["stagnation"] += 1
                     state["messages"].append({"role": "user", "content": feedback})
+                    if (self.config.criterion_policy == 'branch_focus'
+                            and state['criterion_groups']['enabled']
+                            and state['criterion_groups']['consecutive_failures'] >= 2
+                            and state['stagnation'] < self.config.max_stagnation
+                            and state['round'] < self.config.max_rounds):
+                        self.focus_context(state, 'criterion_rotation', rotate=True)
                 self.save(store, state)
                 store.event(
                     "candidate",
@@ -683,7 +749,7 @@ class GenerationRun:
             result_dict = {
                 "schema_version": 1,
                 "run_id": self.run_id,
-                "config": asdict(self.config),
+                "config": config_dict(self.config),
                 "fingerprints": fingerprints,
                 "stop_reason": stop,
                 "provider_failure": state.get("provider_failure"),

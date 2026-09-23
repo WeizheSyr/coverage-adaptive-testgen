@@ -42,8 +42,12 @@ contexts remain distinct.
 Historical V2–V7 branch analyses are supplementary and retrospective. Their
 original token/source/coverage gate decisions remain unchanged. The new V8
 protocol treats branch problem-size reduction as a primary objective and complete
-token/call/cost usage as secondary efficiency evidence. A branch threshold is
-still pending; no branch measurement authorizes a paid launch by itself.
+token/call/cost usage as secondary efficiency evidence. The user confirmed a prospective threshold of at least10%. For V8, aggregate
+actually sent postgain contexts including rotations, sum counts within each
+module, then use the fixedmodule macro. A module with no postgain branch
+opportunity retains an NA observed rate and contributes0 to the decision;
+structurally branch-free modules remain separately disclosed NA. No branch
+measurement authorizes a paid launch by itself.
 
 Implementation: `src/adaptive_testgen/evaluation/branch_size.py`. Integration:
 `scripts/decompose-elimination-tokens.py`, whose context rows and module summaries

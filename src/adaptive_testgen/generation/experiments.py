@@ -7,7 +7,13 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any
 
-from adaptive_testgen.generation.engine import GET_INFO, GenerationRun, RunConfig, project_hashes
+from adaptive_testgen.generation.engine import (
+    GET_INFO,
+    GenerationRun,
+    RunConfig,
+    config_dict,
+    project_hashes,
+)
 from adaptive_testgen.generation.models import Model, ReplayModel
 from adaptive_testgen.schema import Coverage, stable_hash
 
@@ -26,7 +32,7 @@ def expand_matrix(
                     base, **settings, repeat=repeat, max_usd=budget, budget_label=f"usd-{budget:g}"
                 )
                 config.validate()
-                result.append(asdict(config))
+                result.append(config_dict(config))
     ids = [stable_hash(row) for row in result]
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate experiment cells")
@@ -162,7 +168,7 @@ def history_interventions(checkpoint: Path, *, model_name: str,
     relevant, transform = tokenizer.match(relevant_source, count)
     seeds = {"clean": [], "history": [{"role": "user", "content": transcript}],
              "relevant": [{"role": "user", "content": relevant}]}
-    runs = [asdict(replace(base, history_seed=seed, intervention=label)) for label, seed in seeds.items()]
+    runs = [config_dict(replace(base, history_seed=seed, intervention=label)) for label, seed in seeds.items()]
     return {**provenance, "common_suite_hash": stable_hash(state["suite"]),
             "common_coverage": state["coverage"], "common_coverage_hash": stable_hash(state["coverage"]),
             "historical_messages": historical, "normalization": "canonical_json_transcript_in_one_user_message",

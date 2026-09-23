@@ -142,3 +142,11 @@ is a primary problem-size metric. Modest token savings need not veto effectivene
 report actual token/call/cost outcomes separately. Define original-branch exposure,
 source+anchor union, and requested-target retention before V8 paidlaunch. Historical
 gates remain historical; read memory/2026-09-23_branch_problem_size_requirement.md.
+
+V8 branch_focus is opt-in, reset-only, shared across allarms; default config_dict
+omits all_remaining to preserve historical runIDs. Explicit context rounds and
+coverage snapshots are authoritative for rotation audits. Archive reset sessions;
+keep global budgets and universe unchanged. User confirmed prospective branch
+reduction>=10%, source+anchor original alternative exposure with fixedmodulemacro,
+no-opportunity contribution0 and 100%requestedbranch evidence retention. See
+memory/2026-09-23_v8_branch_focus.md and prospective V8 protocol. No paidlaunch yet.

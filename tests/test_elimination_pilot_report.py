@@ -105,3 +105,19 @@ def test_complete_payload_counterfactual_preserves_history_and_tools(tmp_path, m
     assert all(row['full_source_serialized_payload_tokens'] == expected for row in rows)
     assert rows[0]['local_token_delta_vs_full'] == 0
     assert request_path.read_bytes() == before
+
+
+def test_rotation_and_gain_counts_combine_in_postgain_without_dropping_phases():
+    base = {'strategy': 'adaptive', 'module': 'm.py', 'active_request_count': 1,
+            'common_prompt_tokens': 180, 'full_common_prompt_tokens': 200}
+    rows = [{**base, 'phase': 'after_gain', 'state_key': 'a',
+             'source_tokens': 50, 'source_token_retention_ratio': .5},
+            {**base, 'phase': 'after_rotation', 'state_key': 'b',
+             'source_tokens': 80, 'source_token_retention_ratio': .8}]
+    result = module.module_reduction_summary(rows, ['m.py'])
+    observed = {r['phase']: r for r in result['module_ratios']
+                if r['strategy'] == 'adaptive' and r['weighting'] == 'context_occurrence'}
+    assert observed['postgain']['source_ratio_of_sums'] == .65
+    assert observed['postgain']['eligible_context_count'] == 2
+    assert observed['after_gain']['eligible_context_count'] == 1
+    assert observed['after_rotation']['eligible_context_count'] == 1

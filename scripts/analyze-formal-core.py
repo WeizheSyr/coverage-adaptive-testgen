@@ -160,10 +160,9 @@ def main():
         if hashlib.sha256(Path(path).read_bytes()).hexdigest() != digest:
             raise ValueError('Changed gate provenance: ' + path)
     expected = json.loads(args.expected_core.read_text())['runs']
-    from adaptive_testgen.generation.engine import RunConfig
+    from adaptive_testgen.generation.engine import RunConfig, config_dict
     from adaptive_testgen.schema import stable_hash
-    from dataclasses import asdict
-    expected_configs = {stable_hash(asdict(RunConfig(**r)))[:24]: asdict(RunConfig(**r)) for r in expected}
+    expected_configs = {stable_hash(config_dict(RunConfig(**r)))[:24]: config_dict(RunConfig(**r)) for r in expected}
     expected_ids = set(expected_configs)
     patterns = defaultdict(set)
     for c in expected_configs.values():

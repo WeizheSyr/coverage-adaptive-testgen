@@ -1,5 +1,5 @@
 {
-  "scope": "Prospective V8 development on six exposed modules. Primary branch-before/after problem-size metric and numeric threshold pending; 100% target retention and coverage quality required. Complete token/call/cost efficiency remains secondary. Launch held; historical V2-V7 gates unchanged.",
+  "scope": "Prospective V8 development on six exposed modules; common bounded branch_focus selection across all four arms. Primary original branch exposure reduction at least10%, target retention100%, original-SUT coverage quality. Efficiency secondary; historical gates unchanged. Guarded until final runtime/preflight.",
   "dry_run_only": true,
   "runtime_commit": "PENDING_FINAL_V8_FREEZE",
   "runtime_path": "PENDING_ABSOLUTE_CLEAN_V8_WORKTREE",
@@ -31,7 +31,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -51,7 +52,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -71,7 +73,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -91,7 +94,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -111,7 +115,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -131,7 +136,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -151,7 +157,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -171,7 +178,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -191,7 +199,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -211,7 +220,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -231,7 +241,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -251,7 +262,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -271,7 +283,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -291,7 +304,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -311,7 +325,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -331,7 +346,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -351,7 +367,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -371,7 +388,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -391,7 +409,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -411,7 +430,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -431,7 +451,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -451,7 +472,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -471,7 +493,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -491,7 +514,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -511,7 +535,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -531,7 +556,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -551,7 +577,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -571,7 +598,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -591,7 +619,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -611,7 +640,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -631,7 +661,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -651,7 +682,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -671,7 +703,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -691,7 +724,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -711,7 +745,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -731,7 +766,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -751,7 +787,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -771,7 +808,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -791,7 +829,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -811,7 +850,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -831,7 +871,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -851,7 +892,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -871,7 +913,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -891,7 +934,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -911,7 +955,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -931,7 +976,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -951,7 +997,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -971,7 +1018,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -991,7 +1039,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1011,7 +1060,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1031,7 +1081,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1051,7 +1102,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1071,7 +1123,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1091,7 +1144,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1111,7 +1165,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1131,7 +1186,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1151,7 +1207,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1171,7 +1228,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1191,7 +1249,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/python-string-utils",
@@ -1211,7 +1270,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1231,7 +1291,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1251,7 +1312,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1271,7 +1333,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1291,7 +1354,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1311,7 +1375,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1331,7 +1396,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1351,7 +1417,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1371,7 +1438,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1391,7 +1459,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1411,7 +1480,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1431,7 +1501,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1451,7 +1522,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1471,7 +1543,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1491,7 +1564,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1511,7 +1585,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1531,7 +1606,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1551,7 +1627,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1571,7 +1648,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1591,7 +1669,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -1611,7 +1690,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -1631,7 +1711,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -1651,7 +1732,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -1671,7 +1753,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -1691,7 +1774,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1711,7 +1795,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1731,7 +1816,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1751,7 +1837,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1771,7 +1858,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -1791,7 +1879,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -1811,7 +1900,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -1831,7 +1921,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -1851,7 +1942,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1871,7 +1963,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1891,7 +1984,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1911,7 +2005,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -1931,7 +2026,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1951,7 +2047,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1971,7 +2068,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -1991,7 +2089,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/PySnooper",
@@ -2011,7 +2110,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -2031,7 +2131,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -2051,7 +2152,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -2071,7 +2173,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/ansible/lib",
@@ -2091,7 +2194,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -2111,7 +2215,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -2131,7 +2236,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -2151,7 +2257,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/codetiming",
@@ -2171,7 +2278,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -2191,7 +2299,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -2211,7 +2320,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -2231,7 +2341,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/black/src",
@@ -2251,7 +2362,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2271,7 +2383,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2291,7 +2404,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2311,7 +2425,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2331,7 +2446,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2351,7 +2467,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2371,7 +2488,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2391,7 +2509,8 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     },
     {
       "project_root": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/benchmarks/sources/flutils",
@@ -2411,24 +2530,31 @@
       "max_calls": 28,
       "max_tokens": 250000,
       "max_usd": 0.25,
-      "wall_seconds": 1800
+      "wall_seconds": 1800,
+      "criterion_policy": "branch_focus"
     }
   ],
   "launch_hold_reasons": [
-    "pending_branch_metric_definition",
-    "pending_prospective_branch_threshold",
     "pending_final_runtime_freeze_and_preflight"
   ],
   "evaluation_plan": {
-    "status": "pending_definition_and_threshold_before_launch",
+    "status": "user_confirmed_threshold_before_launch",
     "primary_metric": "original_branch_problem_size_before_after",
-    "branch_definition": null,
-    "branch_reduction_threshold": null,
+    "branch_definition": "original-branch-exposure-v1",
+    "branch_reduction_threshold": 0.1,
     "target_retention_required": 1.0,
     "coverage_macro_line_difference_min_percentage_points": -5.0,
     "coverage_macro_branch_difference_min_percentage_points": -5.0,
     "efficiency_role": "secondary_complete_input_output_tokens_calls_cost_and_unknown_bounds",
     "complete_input_ratio_below_one_is_sole_veto": false,
-    "historical_v2_v7_gates_unchanged": true
+    "historical_v2_v7_gates_unchanged": true,
+    "branch_definition_document": "docs/branch-problem-size.md",
+    "branch_threshold_authority": "explicit_user_reply_at_least_10_percent",
+    "primary_scope": "source_and_anchors",
+    "primary_population": "actually_sent_adaptive_after_gain_and_after_rotation_context_instances",
+    "primary_aggregation": "sum_counts_within_module_then_fixed_module_macro",
+    "no_postgain_opportunity_decision_contribution": 0.0,
+    "structural_zero_branch_rate": null,
+    "structural_zero_branch_decision_contribution": 0.0
   }
 }

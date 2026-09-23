@@ -16,6 +16,7 @@ from adaptive_testgen.generation.engine import (
     GenerationRun,
     RunConfig,
     code_provenance,
+    config_dict,
     project_hashes,
 )
 from adaptive_testgen.generation.models import OpenAIResponsesModel
@@ -133,7 +134,7 @@ def validate(manifest: dict[str, Any], campaign: Path, *,
                     or run_config.model_identity != 'gpt-6-luna:none'
                     or not (root / run_config.target_file).resolve().is_relative_to(root)):
                 raise ValueError('Formal engine scope/model/sandbox mismatch')
-            rid = stable_hash(asdict(run_config))[:24]
+            rid = stable_hash(config_dict(run_config))[:24]
         elif row['runner_kind'] == 'native_coverup':
             values = {**values, 'module_files': tuple(values.get('module_files', []))}
             native = CoverUpConfig(**values)

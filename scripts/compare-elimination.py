@@ -175,7 +175,7 @@ def build_comparison(audit_path: Path) -> dict[str, Any]:
                                       'missing': decode_target_payload(target_json)}, sort_keys=True).encode()).hexdigest()
         for result in compare_state(source, qualname, missing, config['target_file'], historical):
             rows.append({**result, 'run_id': run_id, 'context_index': index, 'context_creation_round': historical['generation_round'],
-                         'phase': 'initial' if index == 0 else 'after_gain', 'module': config['target_file'],
+                         'phase': 'after_rotation' if saved.get('reason') == 'criterion_rotation' else 'initial' if index == 0 else 'after_gain', 'module': config['target_file'],
                          'original_strategy': config['strategy'], 'original_history': config['history'],
                          'source_path': str(source_path), 'state_key': state_key,
                          'active_request_count': active, 'all_prompt_occurrences': occurrences,

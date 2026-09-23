@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from adaptive_testgen.baselines.coverup import UPSTREAM_COMMIT, CoverUpConfig
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.schema import stable_hash
 
 
@@ -92,7 +92,7 @@ def main():
             values.update(compression=compressor['compression'], compression_runtime=compressor['compression_runtime'])
         config = RunConfig(**values)
         config.validate()
-        values = asdict(config)
+        values = config_dict(config)
         rid = stable_hash(values)[:24]
         engine.append(values)
         expected.append({'run_id': rid, 'runner_kind': 'engine', 'target_id': t['target_id'],

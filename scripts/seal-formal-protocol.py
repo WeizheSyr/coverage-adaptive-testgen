@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
-from adaptive_testgen.generation.engine import RunConfig, code_provenance
+from adaptive_testgen.generation.engine import RunConfig, code_provenance, config_dict
 from adaptive_testgen.runtime.formal import validate
 from adaptive_testgen.schema import stable_hash
 
@@ -51,7 +51,6 @@ def verify_files(files: dict[str, str]) -> dict[str, str]:
 
 def decision_evidence(decision: dict[str, Any], runtime: dict[str, Any],
                       method_commit: str = METHOD_COMMIT) -> dict[str, str]:
-    from dataclasses import asdict
     if (decision.get('method_locked') is not True or decision.get('heldout_completed') != 60
             or decision.get('heldout_expected') != 60 or not decision.get('rationale')
             or decision.get('original_method_commit') != method_commit
@@ -62,7 +61,7 @@ def decision_evidence(decision: dict[str, Any], runtime: dict[str, Any],
         if str(Path(decision[key]).resolve()) not in files:
             raise ValueError('Decision lacks hash-linked ' + key)
     configs = read(Path(decision['heldout_expected_path']))['runs']
-    ids = {stable_hash(asdict(RunConfig(**c)))[:24] for c in configs}
+    ids = {stable_hash(config_dict(RunConfig(**c)))[:24] for c in configs}
     completion = read(Path(decision['heldout_completion_path']))
     if (len(configs) != 60 or len(ids) != 60 or not isinstance(completion, list)
             or len(completion) != 60 or {r['task_id'] for r in completion} != ids
@@ -79,8 +78,8 @@ def decision_evidence(decision: dict[str, Any], runtime: dict[str, Any],
             or not method.get('source_files')):
         raise ValueError('Original method provenance must identify clean chosen source')
     design = read(Path(decision['validation_design_path']))
-    design_configs = [asdict(RunConfig(**c)) for c in design['runs']]
-    normalized = [asdict(RunConfig(**c)) for c in configs]
+    design_configs = [config_dict(RunConfig(**c)) for c in design['runs']]
+    normalized = [config_dict(RunConfig(**c)) for c in configs]
     if design_configs != normalized or design.get('candidate_runtime') != method_commit:
         raise ValueError('Validation matrix differs from hash-linked prospective design')
     result_root = Path(decision['heldout_results_root'])

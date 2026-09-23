@@ -207,7 +207,8 @@ def build(audit_paths: list[Path], mode: str, strategies: list[str]) -> dict[str
                     path=config['target_file'], anchors=saved.get('target_anchors'))
                 row.update(run_id=rid, context_index=index, strategy=strategy, original_strategy=config['strategy'],
                            module_id=config['project_root']+'::'+config['target_file'], module=config['target_file'],
-                           qualname=qualname, state_key=state_key, phase='initial' if index == 0 else 'after_gain',
+                           qualname=qualname, state_key=state_key,
+                           phase='after_rotation' if saved.get('reason') == 'criterion_rotation' else 'initial' if index == 0 else 'after_gain',
                            missing_target_count=len(missing), **request_weights(audit['requests'], rid, index),
                            generation_round=context['generation_round'], mode=mode)
                 contexts.append(row)

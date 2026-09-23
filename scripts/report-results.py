@@ -5,11 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
-from dataclasses import asdict
 from pathlib import Path
 
 from adaptive_testgen.evaluation import build_report, write_report
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.schema import stable_hash
 
 
@@ -34,7 +33,7 @@ def main() -> None:
     metadata = {}
     if args.expected_matrix:
         matrix = json.loads(Path(args.expected_matrix).read_text())
-        expected = [stable_hash(asdict(RunConfig(**row)))[:24] for row in matrix["runs"]]
+        expected = [stable_hash(config_dict(RunConfig(**row)))[:24] for row in matrix["runs"]]
         metadata = {
             (row["project"], row["target_file"], row.get("qualname")): row["labels"]
             for row in matrix.get("target_metadata", [])

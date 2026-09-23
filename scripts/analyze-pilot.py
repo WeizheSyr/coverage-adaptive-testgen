@@ -7,14 +7,13 @@ import argparse
 import itertools
 import json
 from collections import Counter, defaultdict
-from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
 from statistics import mean, stdev
 
 from adaptive_testgen.evaluation import build_report, write_report
 from adaptive_testgen.evaluation.trajectories import write_trajectories
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.schema import stable_hash
 
 
@@ -27,7 +26,7 @@ def main():
     parser.add_argument("--batch-status", default="artifacts/pilot-v1/batch-status.json")
     args = parser.parse_args()
     protocol = json.loads(Path(args.protocol).read_text())
-    expected = {stable_hash(asdict(RunConfig(**r)))[:24] for r in protocol["runs"]}
+    expected = {stable_hash(config_dict(RunConfig(**r)))[:24] for r in protocol["runs"]}
     paths = sorted(Path(args.results).glob("*/result.json"))
     raw = [json.loads(p.read_text()) for p in paths]
     if {r["run_id"] for r in raw} != expected or len(raw) != len(expected):

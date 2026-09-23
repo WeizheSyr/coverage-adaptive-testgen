@@ -42,23 +42,46 @@ def reconstruct(state: dict[str, Any]) -> list[dict[str, Any]]:
     rounds = [0, *[c["round"] + 1 for c in state["candidates"] if c["accepted"]]]
     module = config.get("module_name") or config["target_file"].removeprefix("src/").removesuffix(".py").replace("/", ".")
     module = module.removesuffix(".__init__")
-    output = []
+    output: list[dict[str, Any]] = []
     for index, context in enumerate(state["contexts"]):
+        explicit = config.get('criterion_policy') == 'branch_focus'
+        generation_round = rounds[index] if index < len(rounds) else None
+        snapshot = snapshots[index] if index < len(snapshots) else None
+        if explicit:
+            generation_round = context.get('generation_round')
+            if (type(generation_round) is not int or not 0 <= generation_round <= len(state['candidates'])
+                    or output and generation_round < output[-1]['generation_round']):
+                raise ValueError('Focused context requires an explicit generation round')
+            preceding = [c for c in state['candidates'] if c['round'] < generation_round]
+            expected = preceding[-1]['coverage_after'] if preceding else state['initial_coverage']
+            snapshot = context.get('coverage_snapshot')
+            if not isinstance(snapshot, dict) or Coverage.from_dict(snapshot).to_dict() != Coverage.from_dict(expected).to_dict():
+                raise ValueError('Focused context coverage differs from candidate chronology')
+            if 'requested_targets' not in context:
+                raise ValueError('Focused context requires explicit requested targets')
         view = context["view"]
         support = view.get("metadata", {}).get("support_context", "")
         dependencies = dependency_text(context)
         content = None
-        if index < len(snapshots):
-            missing = {t for t in Coverage.from_dict(snapshots[index]).missing if t.path == config["target_file"]}
+        if snapshot is not None:
+            missing = {t for t in Coverage.from_dict(snapshot).missing if t.path == config["target_file"]}
+            if explicit:
+                selected = Coverage.from_dict({'universe': context['requested_targets'], 'covered': []}).universe
+                if not selected <= missing:
+                    raise ValueError('Focused targets are not a subset of the original missing universe')
+                missing = selected
             selection = context.get("active_target", {})
             qualname = selection.get("qualname", config.get("qualname"))
             if qualname is not None and config.get("qualname") is None:
                 if "start_line" not in selection or "end_line" not in selection:
-                    output.append({"index": index, "generation_round": rounds[index] if index < len(rounds) else None,
+                    output.append({"index": index, "generation_round": generation_round,
                                    "content": None, "support": support, "source": view["text"],
                                    "dependency": dependencies, "view": view, "dependency_literal_evidence": dependency_literals(context)})
                     continue
-                missing = {t for t in missing if selection["start_line"] <= t.line <= selection["end_line"]}
+                scoped_missing = {t for t in missing if selection["start_line"] <= t.line <= selection["end_line"]}
+                if explicit and scoped_missing != missing:
+                    raise ValueError('Focused targets escape the recorded callable scope')
+                missing = scoped_missing
             targets = Coverage(missing).to_dict()["universe"]
             target_text = (render_targets(missing, config["target_file"], anchors=context["target_anchors"])
                            if context.get("target_encoding") == "compact_v3_anchors"
@@ -68,7 +91,7 @@ def reconstruct(state: dict[str, Any]) -> list[dict[str, Any]]:
             content = (f"Module: {module}\nTarget: {qualname or '<module>'}\n"
                        f"Remaining original targets: {target_text}\n"
                        f"Module/class support:\n{support}\nSource view:\n{view['text']}\nDependency summary:\n{dependencies}")
-        output.append({"index": index, "generation_round": rounds[index] if index < len(rounds) else None,
+        output.append({"index": index, "generation_round": generation_round,
                        "content": content, "support": support, "source": view["text"],
                        "dependency": dependencies, "view": view, "dependency_literal_evidence": dependency_literals(context)})
     return output
@@ -100,6 +123,12 @@ def _duplicate_context_index(
     if any(value < started for value in times) or any(a >= b for a, b in zip(times, times[1:], strict=False)):
         return None
     accepted = []
+    focused = state['config'].get('criterion_policy') == 'branch_focus'
+    context_rounds = [c.get('generation_round') for c in state['contexts']] if focused else []
+    if focused and (not context_rounds or context_rounds[0] != 0
+                    or any(type(r) is not int for r in context_rounds)
+                    or any(a >= b for a, b in zip(context_rounds, context_rounds[1:], strict=False))):
+        return None
     prior_calls, prior_elapsed = 0, -1.0
     for candidate in state.get("candidates", []):
         calls = candidate.get("budget_after", {}).get("calls")
@@ -115,7 +144,8 @@ def _duplicate_context_index(
         if calls < len(times) and times[calls] <= boundary + 1e-6:
             return None
         prior_calls, prior_elapsed = calls, elapsed
-        if candidate.get("accepted"):
+        if ((focused and candidate.get('round', -2) + 1 in context_rounds[1:])
+                or not focused and candidate.get("accepted")):
             accepted.append((calls, boundary))
     if len(state["contexts"]) != len(accepted) + 1:
         return None
@@ -260,7 +290,7 @@ def audit_sent_contexts(run_roots: list[Path], audit_dir: Path, ledger_path: Pat
                        "purpose": record.get("purpose"), "strategy": config["strategy"], "history_policy": config["history"],
                        "target_file": config["target_file"], "qualname": config.get("qualname"),
                        "match_status": "exact_unique" if active else "ambiguous" if hits else "unmatched",
-                       "match_resolution": "accepted_event_chronology" if chronology_index is not None else "unique_prompt_bytes" if active else None,
+                       "match_resolution": ("context_event_chronology" if state['config'].get('criterion_policy') == 'branch_focus' else "accepted_event_chronology") if chronology_index is not None else "unique_prompt_bytes" if active else None,
                        "context_resolution": {"method": "candidate_call_and_time_boundaries_v1", "original_indices": original_active_indices} if chronology_index is not None else None,
                        "context_indices_in_history": [indices for _, indices in hits],
                        "active_context_index": active["index"] if active else None,
@@ -307,7 +337,7 @@ def audit_sent_contexts(run_roots: list[Path], audit_dir: Path, ledger_path: Pat
                          "unknown_usage_requests": sum(row["actual_api_input_tokens"] is None for row in own_rows),
                          "component_local_tokens": {name: sum(row["components"][name]["local_tokens"] for row in own_rows) for name in ("source", "support", "dependency", "history", "tool", "system", "scaffolding", "unknown")}})
     return {"schema_version": 1, "paid_calls": 0, "encoding": "o200k_base",
-            "measurement_note": "Local tokens are component estimates, not provider billing; independently tokenized component totals need not equal serialized payload tokens. Exact equality uses frozen historical prompt format and saved active-target coordinates. Request ordinal is not generation round. Reset session index follows accepted-context sequence; retain session remains zero.",
+            "measurement_note": "Local tokens are component estimates, not provider billing; independently tokenized component totals need not equal serialized payload tokens. Exact equality uses frozen historical prompt format and saved active-target coordinates. Request ordinal is not generation round. Reset sessions follow explicit focused-context events or historical accepted-context sequence; retain session remains zero.",
             "ledger_path": str(ledger_path), "ledger_sha256": sha256(ledger_path.read_bytes()).hexdigest(),
             "summary": {"runs": len(runs), "requests": len(requests), "matches": dict(Counter(row["match_status"] for row in requests)),
                         "contexts": dict(Counter(row["status"] for row in contexts)),

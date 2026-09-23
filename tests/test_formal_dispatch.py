@@ -4,7 +4,7 @@ from dataclasses import asdict
 
 import pytest
 
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.runtime.formal import dispatch, file_hash, validate
 from adaptive_testgen.schema import stable_hash
 
@@ -13,7 +13,7 @@ def fixture(tmp_path):
     root = tmp_path / 'sut'
     root.mkdir()
     (root / 'm.py').write_text('VALUE=1\n')
-    config = asdict(RunConfig(project_root=str(root), target_file='m.py', python='/fake/python', model_identity='gpt-6-luna:none'))
+    config = config_dict(RunConfig(project_root=str(root), target_file='m.py', python='/fake/python', model_identity='gpt-6-luna:none'))
     rid = stable_hash(config)[:24]
     source = {'m.py': file_hash(root / 'm.py')}
     limits = {'usd': 200, 'calls': 10000, 'tokens': 100000000, 'wall_seconds': 2592000}

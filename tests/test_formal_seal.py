@@ -1,12 +1,11 @@
 """Offline seal publication gates; validators are fake and no clients are constructed."""
 import importlib.util
 import json
-from dataclasses import asdict
 from pathlib import Path
 
 import pytest
 
-from adaptive_testgen.generation.engine import RunConfig
+from adaptive_testgen.generation.engine import RunConfig, config_dict
 from adaptive_testgen.schema import stable_hash
 
 
@@ -43,7 +42,7 @@ def fixture(tmp_path, monkeypatch):
                         'projects': {}, 'environments': {},
                         'rows': [{**script.reference(underlying), 'passed': True}],
                         'preflights': {r['run_id']: script.reference(attest) for r in rows}})
-    heldout_configs = [asdict(RunConfig(project_root='/heldout', target_file='sut.py', repeat=i)) for i in range(60)]
+    heldout_configs = [config_dict(RunConfig(project_root='/heldout', target_file='sut.py', repeat=i)) for i in range(60)]
     expected = write(tmp_path / 'heldout-expected.json', {'runs': heldout_configs})
     completed = write(tmp_path / 'completed.json', [{'task_id': stable_hash(c)[:24], 'status': 'completed'} for c in heldout_configs])
     method = {'commit': script.METHOD_COMMIT, 'dirty': False,
