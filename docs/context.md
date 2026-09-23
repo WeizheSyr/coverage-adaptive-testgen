@@ -91,3 +91,30 @@ contract tests. Model sizes and APIs checked against official sources:
 - https://huggingface.co/microsoft/llmlingua-2-xlm-roberta-large-meetingbank/tree/main
 - https://github.com/microsoft/LLMLingua/blob/main/llmlingua/prompt_compressor.py
 - https://github.com/microsoft/LLMLingua/blob/main/setup.py
+
+## Verified separate Conda runtime
+
+The production bridge is `SubprocessLLMLingua2Compressor(config, python=..., cache_dir=...,
+timeout=180, threads=2)` from `adaptive_testgen.context.compression`. Runtime interpreter
+and cache paths are separate from the model algorithm configuration. Core imports
+never load Torch/Transformers. Input/output use temporary JSON files with source,
+input-prompt and output-prompt SHA-256 verification. The worker receives a minimal
+environment without inherited API keys, explicit local model/tokenizer caches,
+Hugging Face offline flags, and two CPU threads by default. Each call is a fresh
+process, so bridge wall time includes Python startup and model loading; this cold
+loading behavior must remain the same across compared runs.
+
+Use `scripts/prepare-compressor.py` once in the optional Conda environment to download
+the fixed checkpoint and tokenizer resources. Verify with `--verify --python PATH` from
+the core Conda environment. Exact linux-64 Conda and pip locks, including compatible
+Transformers 4.44.2 and CPU Torch 2.6.0+cpu, are under `env-locks/compressor/`.
+
+2026-09-23 real local validation: checkpoint
+`5f0c82792b7ea14c6484e015b6a072009496b7f2`, LLMLingua 0.2.2, BERT CPU,
+requested rate 0.5. The source fixture compressed from 66 to 41 tokenizer tokens;
+the target rate is approximate. Fresh-process wall time was 2.57 s. A clean Conda
+reconstruction from the locks produced the same 66→41 result in 2.42 s; 34 installed
+package versions matched exactly and both `pip check` runs passed. These are local
+compression smoke results, not unit-test-generation performance results. Evidence:
+`artifacts/compressor/proof-v1.json`, `proof-rebuild-v1.json`,
+`model-manifest.json`, `reconstruction-validation.json`. No generation API calls.

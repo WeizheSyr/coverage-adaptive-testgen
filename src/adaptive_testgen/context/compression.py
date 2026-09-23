@@ -106,3 +106,79 @@ class LLMLingua2Compressor:
                     "input_line_map": view.metadata.get("line_map"),
                     "line_map": None, "retained_line_mapping": "unavailable after token compression"}
         return ContextView(text, "llmlingua2", [], view.source_hash, None, metadata)
+
+
+class SubprocessLLMLingua2Compressor:
+    """File-based JSON bridge to an isolated Conda compressor interpreter."""
+
+    def __init__(self, config: LLMLingua2Config, *, python: str, cache_dir: str,
+                 timeout: float = 180, threads: int = 2):
+        from pathlib import Path
+        if not Path(python).is_file():
+            raise ValueError('Compressor Python executable does not exist')
+        if timeout <= 0 or threads < 1:
+            raise ValueError('Invalid compressor runtime limits')
+        if not config.local_files_only:
+            raise ValueError('Subprocess compression is offline; prepare model cache separately')
+        self.config = config
+        self.python, self.cache_dir = str(Path(python).resolve()), str(Path(cache_dir).resolve())
+        self.timeout, self.threads = timeout, threads
+
+    def compress(self, view: ContextView, *, cost_metadata: dict[str, Any] | None = None) -> ContextView:
+        import json
+        import os
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        if view.strategy != 'full':
+            raise ValueError('Generic baseline requires a full context view')
+        cache = Path(self.cache_dir)
+        source_root = Path(__file__).resolve().parents[2]
+        environment = {
+            'PATH': os.defpath, 'PYTHONPATH': str(source_root),
+            'HF_HOME': str(cache / 'hf'), 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
+            'NLTK_DATA': str(cache / 'nltk'), 'TIKTOKEN_CACHE_DIR': str(cache / 'tiktoken'),
+            'TOKENIZERS_PARALLELISM': 'false', 'OMP_NUM_THREADS': str(self.threads),
+            'MKL_NUM_THREADS': str(self.threads), 'PYTHONHASHSEED': '0',
+        }
+        start = perf_counter()
+        with tempfile.TemporaryDirectory(prefix='adaptive-compressor-') as temporary:
+            input_path, output_path = Path(temporary) / 'input.json', Path(temporary) / 'output.json'
+            input_path.write_text(json.dumps({'config': asdict(self.config), 'view': asdict(view),
+                                             'cost_metadata': cost_metadata or {}}, allow_nan=False))
+            process = subprocess.run(
+                [self.python, '-c', 'from adaptive_testgen.context.compression import compressor_worker; compressor_worker()',
+                 '--input', str(input_path), '--output', str(output_path)],
+                env=environment, capture_output=True, text=True, timeout=self.timeout,
+            )
+            if process.returncode:
+                raise RuntimeError(f'Compressor subprocess failed ({process.returncode}): {process.stderr[-8000:]}')
+            result = ContextView(**json.loads(output_path.read_text()))
+        if result.source_hash != view.source_hash:
+            raise ValueError('Compressor worker source fingerprint mismatch')
+        provenance = result.metadata['compression']
+        if provenance['input_text_sha256'] != sha256(view.text.encode()).hexdigest():
+            raise ValueError('Compressor worker prompt fingerprint mismatch')
+        if provenance['output_text_sha256'] != sha256(result.text.encode()).hexdigest():
+            raise ValueError('Compressor worker output fingerprint mismatch')
+        provenance['bridge'] = {'python': self.python, 'cache_dir': self.cache_dir,
+                                'threads': self.threads, 'subprocess_wall_seconds': perf_counter() - start,
+                                'worker_source_sha256': sha256(Path(__file__).read_bytes()).hexdigest(),
+                                'fresh_process_per_call': True}
+        return result
+
+
+def compressor_worker() -> None:
+    """Internal subprocess entry point; trusted caller passes local JSON file paths."""
+    import argparse
+    import json
+    from pathlib import Path
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--input', required=True)
+    parser.add_argument('--output', required=True)
+    args = parser.parse_args()
+    data = json.loads(Path(args.input).read_text())
+    config = LLMLingua2Config(**data['config'])
+    result = LLMLingua2Compressor(config).compress(ContextView(**data['view']),
+                                                 cost_metadata=data.get('cost_metadata'))
+    Path(args.output).write_text(json.dumps(asdict(result), sort_keys=True, indent=2, allow_nan=False) + '\n')

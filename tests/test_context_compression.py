@@ -45,3 +45,51 @@ def test_does_not_pass_off_pruning_as_generic_compression():
     view = build_context("def f(x):\n    return x\n", "f", set(), "cfg")
     with pytest.raises(ValueError, match="full context"):
         compressor.compress(view)
+
+
+def test_subprocess_bridge_isolated_environment_and_integrity(tmp_path, monkeypatch):
+    import json
+    import subprocess
+    import sys
+    from hashlib import sha256
+    from pathlib import Path
+
+    from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
+
+    monkeypatch.setenv('OPENAI_API_KEY', 'must-not-reach-compressor')
+    view = build_context('def f(x):\n    return x\n', 'f', set(), 'full')
+    seen = {}
+
+    def run(command, **kwargs):
+        seen.update(kwargs)
+        data = json.loads(Path(command[command.index('--input') + 1]).read_text())
+        output = data['view']
+        output['strategy'] = 'llmlingua2'
+        output['metadata']['compression'] = {
+            'input_text_sha256': sha256(view.text.encode()).hexdigest(),
+            'output_text_sha256': sha256(view.text.encode()).hexdigest(),
+        }
+        Path(command[command.index('--output') + 1]).write_text(json.dumps(output))
+        return subprocess.CompletedProcess(command, 0, '', '')
+
+    monkeypatch.setattr(subprocess, 'run', run)
+    bridge = SubprocessLLMLingua2Compressor(LLMLingua2Config('a' * 40),
+                                           python=sys.executable, cache_dir=str(tmp_path))
+    result = bridge.compress(view)
+    assert 'OPENAI_API_KEY' not in seen['env']
+    assert seen['env']['HF_HUB_OFFLINE'] == '1'
+    assert seen['timeout'] == 180
+    assert result.metadata['compression']['bridge']['fresh_process_per_call']
+
+
+def test_subprocess_rejects_online_or_missing_interpreter(tmp_path):
+    import sys
+
+    from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
+
+    with pytest.raises(ValueError, match='offline'):
+        SubprocessLLMLingua2Compressor(LLMLingua2Config('a' * 40, local_files_only=False),
+                                      python=sys.executable, cache_dir=str(tmp_path))
+    with pytest.raises(ValueError, match='does not exist'):
+        SubprocessLLMLingua2Compressor(LLMLingua2Config('a' * 40),
+                                      python=str(tmp_path / 'missing'), cache_dir=str(tmp_path))
