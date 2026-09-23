@@ -1,0 +1,390 @@
+{
+  "api_calls": 0,
+  "scope": "handwritten_fixture_integration_not_benchmark_results",
+  "runs": [
+    {
+      "diagnosis": {
+        "category": "completed",
+        "returncode": 0,
+        "generated_test_files": 1,
+        "import_failure_hint": false,
+        "validated_by_shared_runner": true,
+        "coverage": {
+          "universe": [
+            {
+              "path": "subject.py",
+              "line": 1,
+              "end": null
+            },
+            {
+              "path": "subject.py",
+              "line": 2,
+              "end": null
+            }
+          ],
+          "covered": [
+            {
+              "path": "subject.py",
+              "line": 1,
+              "end": null
+            },
+            {
+              "path": "subject.py",
+              "line": 2,
+              "end": null
+            }
+          ]
+        },
+        "coverage_na_reason": null,
+        "validation_outcome": "passed"
+      },
+      "tests": {
+        "test_subject.py": "#  This file is part of Pynguin.\n#\n#  SPDX-FileCopyrightText: 2019\u20132026 Pynguin Contributors\n#\n#  SPDX-License-Identifier: MIT\n#\n#  This file was automatically generated using Pynguin.\n\nimport sys\nimport subject\n\nsubject_ = sys.modules[\"subject\"]\nfrom subject import value\n\n\ndef test_0():\n    var_0 = subject_.value()\n    assert var_0 == 42\n"
+      },
+      "validation": {
+        "outcome": "passed",
+        "coverage": {
+          "universe": [
+            {
+              "path": "subject.py",
+              "line": 1,
+              "end": null
+            },
+            {
+              "path": "subject.py",
+              "line": 2,
+              "end": null
+            }
+          ],
+          "covered": [
+            {
+              "path": "subject.py",
+              "line": 1,
+              "end": null
+            },
+            {
+              "path": "subject.py",
+              "line": 2,
+              "end": null
+            }
+          ]
+        },
+        "collected": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "duration": 0.33056074299747706,
+        "stdout": ".                                                                        [100%]\n1 passed in 0.00s\n",
+        "stderr": "",
+        "returncode": 0,
+        "details": {
+          "backend": "bubblewrap",
+          "isolated": true,
+          "source_hashes": {
+            "subject.py": "5d7ac155c93d1ff81127f8f98fd0a81910a1242b2cc9809da547549930119975"
+          },
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "source_unchanged": true,
+          "raw_coverage": {
+            "universe": [
+              {
+                "path": "subject.py",
+                "line": 1,
+                "end": null
+              },
+              {
+                "path": "subject.py",
+                "line": 2,
+                "end": null
+              }
+            ],
+            "covered": [
+              {
+                "path": "subject.py",
+                "line": 1,
+                "end": null
+              },
+              {
+                "path": "subject.py",
+                "line": 2,
+                "end": null
+              }
+            ]
+          },
+          "replay": [
+            {
+              "outcome": "passed",
+              "duration": 0.1653738249988237,
+              "coverage": {
+                "universe": [
+                  {
+                    "path": "subject.py",
+                    "line": 1,
+                    "end": null
+                  },
+                  {
+                    "path": "subject.py",
+                    "line": 2,
+                    "end": null
+                  }
+                ],
+                "covered": [
+                  {
+                    "path": "subject.py",
+                    "line": 1,
+                    "end": null
+                  },
+                  {
+                    "path": "subject.py",
+                    "line": 2,
+                    "end": null
+                  }
+                ]
+              }
+            },
+            {
+              "outcome": "passed",
+              "duration": 0.16518691799865337,
+              "coverage": {
+                "universe": [
+                  {
+                    "path": "subject.py",
+                    "line": 1,
+                    "end": null
+                  },
+                  {
+                    "path": "subject.py",
+                    "line": 2,
+                    "end": null
+                  }
+                ],
+                "covered": [
+                  {
+                    "path": "subject.py",
+                    "line": 1,
+                    "end": null
+                  },
+                  {
+                    "path": "subject.py",
+                    "line": 2,
+                    "end": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "duration": 1.0280962369979534,
+      "stdout": "",
+      "stderr": "",
+      "details": {
+        "tool": "pynguin",
+        "required_version": "0.47.0",
+        "command": [
+          "/root/miniconda3/envs/adaptive-pynguin/bin/python3.10",
+          "-m",
+          "pynguin",
+          "--project-path",
+          "/project",
+          "--module-name",
+          "subject",
+          "--output-path",
+          "/generated",
+          "--algorithm",
+          "DYNAMOSA",
+          "--maximum-search-time",
+          "1",
+          "--seed",
+          "42"
+        ],
+        "seed": 42,
+        "search_seconds": 1,
+        "wall_seconds_limit": 30,
+        "token_budget": null,
+        "backend": "bubblewrap",
+        "network": "private_namespace",
+        "validation_python": "/root/miniconda3/envs/adaptive-testgen/bin/python",
+        "validation_environment": "explicit_shared_evaluator",
+        "environment": {
+          "version": "0.47.0",
+          "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+          "requires_python": ">=3.10,<3.15"
+        },
+        "source_hashes": {
+          "subject.py": "5d7ac155c93d1ff81127f8f98fd0a81910a1242b2cc9809da547549930119975"
+        },
+        "stdout_truncated": false,
+        "stderr_truncated": false,
+        "source_unchanged": true,
+        "generation_seconds": 0.6961098079991643
+      },
+      "fixture": "constant",
+      "fixture_source": "def value() -> int:\n    return 42\n"
+    },
+    {
+      "diagnosis": {
+        "category": "completed",
+        "returncode": 0,
+        "generated_test_files": 1,
+        "import_failure_hint": false,
+        "validated_by_shared_runner": true,
+        "coverage": null,
+        "coverage_na_reason": "shared_runner_skipped",
+        "validation_outcome": "skipped"
+      },
+      "tests": {
+        "test_subject.py": "#  This file is part of Pynguin.\n#\n#  SPDX-FileCopyrightText: 2019\u20132026 Pynguin Contributors\n#\n#  SPDX-License-Identifier: MIT\n#\n#  This file was automatically generated using Pynguin.\n\nimport pytest\nimport sys\nimport subject\n\nsubject_ = sys.modules[\"subject\"]\nfrom subject import value\n\n\n@pytest.mark.xfail(strict=True)\ndef test_0():\n    subject_.value()\n"
+      },
+      "validation": {
+        "outcome": "skipped",
+        "coverage": {
+          "universe": [
+            {
+              "path": "subject.py",
+              "line": 1,
+              "end": null
+            },
+            {
+              "path": "subject.py",
+              "line": 2,
+              "end": null
+            }
+          ],
+          "covered": []
+        },
+        "collected": 1,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 1,
+        "duration": 0.3308668530007708,
+        "stdout": "x                                                                        [100%]\n1 xfailed in 0.01s\n",
+        "stderr": "",
+        "returncode": 0,
+        "details": {
+          "backend": "bubblewrap",
+          "isolated": true,
+          "source_hashes": {
+            "subject.py": "f9efbf8c01c72291bf67b37b92d516f19095f9a40b7640884b5d1d60d02720e3"
+          },
+          "stdout_truncated": false,
+          "stderr_truncated": false,
+          "source_unchanged": true,
+          "raw_coverage": {
+            "universe": [
+              {
+                "path": "subject.py",
+                "line": 1,
+                "end": null
+              },
+              {
+                "path": "subject.py",
+                "line": 2,
+                "end": null
+              }
+            ],
+            "covered": [
+              {
+                "path": "subject.py",
+                "line": 1,
+                "end": null
+              },
+              {
+                "path": "subject.py",
+                "line": 2,
+                "end": null
+              }
+            ]
+          },
+          "replay": [
+            {
+              "outcome": "skipped",
+              "duration": 0.1654399020007986,
+              "coverage": {
+                "universe": [
+                  {
+                    "path": "subject.py",
+                    "line": 1,
+                    "end": null
+                  },
+                  {
+                    "path": "subject.py",
+                    "line": 2,
+                    "end": null
+                  }
+                ],
+                "covered": []
+              }
+            },
+            {
+              "outcome": "skipped",
+              "duration": 0.16542695099997218,
+              "coverage": {
+                "universe": [
+                  {
+                    "path": "subject.py",
+                    "line": 1,
+                    "end": null
+                  },
+                  {
+                    "path": "subject.py",
+                    "line": 2,
+                    "end": null
+                  }
+                ],
+                "covered": []
+              }
+            }
+          ]
+        }
+      },
+      "duration": 1.0284049839974614,
+      "stdout": "",
+      "stderr": "",
+      "details": {
+        "tool": "pynguin",
+        "required_version": "0.47.0",
+        "command": [
+          "/root/miniconda3/envs/adaptive-pynguin/bin/python3.10",
+          "-m",
+          "pynguin",
+          "--project-path",
+          "/project",
+          "--module-name",
+          "subject",
+          "--output-path",
+          "/generated",
+          "--algorithm",
+          "DYNAMOSA",
+          "--maximum-search-time",
+          "1",
+          "--seed",
+          "42"
+        ],
+        "seed": 42,
+        "search_seconds": 1,
+        "wall_seconds_limit": 30,
+        "token_budget": null,
+        "backend": "bubblewrap",
+        "network": "private_namespace",
+        "validation_python": "/root/miniconda3/envs/adaptive-testgen/bin/python",
+        "validation_environment": "explicit_shared_evaluator",
+        "environment": {
+          "version": "0.47.0",
+          "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+          "requires_python": ">=3.10,<3.15"
+        },
+        "source_hashes": {
+          "subject.py": "f9efbf8c01c72291bf67b37b92d516f19095f9a40b7640884b5d1d60d02720e3"
+        },
+        "stdout_truncated": false,
+        "stderr_truncated": false,
+        "source_unchanged": true,
+        "generation_seconds": 0.6961144729975786
+      },
+      "fixture": "unexpected_exception",
+      "fixture_source": "def value() -> int:\n    return 1 // 0\n"
+    }
+  ]
+}

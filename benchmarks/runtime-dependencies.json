@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "policy": "Python 3.11; shared pytest 8.4.2/SlipCover 1.1.0; dependencies selected from source setup metadata and observed module imports, separate from historical generator toolchain. Fully resolved locks recorded after install.",
+  "common": [
+    "setuptools==75.8.2"
+  ],
+  "projects": {
+    "PySnooper": [
+      "ipython==8.18.1"
+    ],
+    "ansible": [
+      "jinja2==3.1.4",
+      "PyYAML==6.0.2",
+      "cryptography==43.0.1",
+      "packaging==24.1",
+      "resolvelib==0.5.4",
+      "requests==2.32.3",
+      "urllib3==1.26.20",
+      "pexpect==4.9.0",
+      "toml==0.10.2"
+    ],
+    "apimd": [
+      "colorlog==6.8.2"
+    ],
+    "black": [
+      "click==7.1.2",
+      "appdirs==1.4.4",
+      "toml==0.10.2",
+      "typed-ast==1.5.5",
+      "regex==2024.9.11",
+      "pathspec==0.12.1",
+      "typing_extensions==4.12.2",
+      "mypy_extensions==1.0.0"
+    ],
+    "cookiecutter": [
+      "binaryornot==0.4.4",
+      "Jinja2==3.0.3",
+      "click==7.1.2",
+      "PyYAML==6.0.2",
+      "jinja2-time==0.2.0",
+      "python-slugify==8.0.4",
+      "requests==2.32.3"
+    ],
+    "dataclasses-json": [
+      "marshmallow==3.22.0",
+      "marshmallow-enum==1.5.1",
+      "typing-inspect==0.9.0",
+      "stringcase==1.2.0"
+    ],
+    "docstring_parser": [],
+    "flutes": [
+      "tqdm==4.66.5",
+      "psutil==6.0.0",
+      "termcolor==2.4.0",
+      "numpy==1.26.4",
+      "typing_extensions==4.12.2"
+    ],
+    "httpie": [
+      "requests[socks]==2.32.3",
+      "urllib3==1.26.20",
+      "requests-toolbelt==0.9.1",
+      "colorama==0.4.6"
+    ],
+    "isort": [
+      "colorama==0.4.6"
+    ],
+    "py-backwards": [
+      "typed-ast==1.5.5",
+      "autopep8==1.7.0",
+      "colorama==0.4.6",
+      "py-backwards-astunparse==1.5.0.post3",
+      "pathlib2==2.3.7.post1",
+      "future==1.0.0",
+      "six==1.16.0"
+    ],
+    "pyMonet": [],
+    "pypara": [
+      "python-dateutil==2.9.0.post0"
+    ],
+    "python-semantic-release": [
+      "click==7.1.2",
+      "click_log==0.4.0",
+      "gitpython==3.1.43",
+      "invoke==1.7.3",
+      "semver==2.13.0",
+      "twine==3.8.0",
+      "requests==2.32.3",
+      "python-gitlab==2.10.1",
+      "tomlkit==0.7.2",
+      "dotty-dict==1.3.1"
+    ],
+    "pytutils": [
+      "PyYAML==6.0.2"
+    ],
+    "sty": [],
+    "thonny": [
+      "jedi==0.17.2",
+      "parso==0.7.1",
+      "asttokens==2.4.1",
+      "pylint==2.17.7",
+      "mypy==1.11.2",
+      "docutils==0.16",
+      "pyserial==3.5",
+      "Send2Trash==1.8.3",
+      "websockets==12.0"
+    ],
+    "tornado": [
+      "colorama==0.4.6"
+    ],
+    "tqdm": [
+      "ipython==8.18.1",
+      "ipywidgets==8.1.5",
+      "matplotlib==3.9.2",
+      "requests==2.32.3",
+      "rich==13.8.1"
+    ],
+    "typesystem": [
+      "PyYAML==6.0.2"
+    ],
+    "youtube-dl": [
+      "pycryptodome==3.20.0"
+    ],
+    "codetiming": [],
+    "python-string-utils": [],
+    "flutils": []
+  }
+}

@@ -1,0 +1,9 @@
+name: adaptive-sut-flutils
+channels:
+  - defaults
+dependencies:
+  - python=3.11.16
+  - pip
+  - pip:
+    - pytest==8.4.2
+    - slipcover==1.1.0

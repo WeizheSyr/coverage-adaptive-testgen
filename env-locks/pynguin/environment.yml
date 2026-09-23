@@ -1,0 +1,9 @@
+name: adaptive-pynguin
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - pynguin==0.47.0
+      - slipcover==1.1.0

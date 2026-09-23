@@ -1,0 +1,9 @@
+setuptools==75.8.2
+click==7.1.2
+appdirs==1.4.4
+toml==0.10.2
+typed-ast==1.5.5
+regex==2024.9.11
+pathspec==0.12.1
+typing_extensions==4.12.2
+mypy_extensions==1.0.0

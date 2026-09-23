@@ -1,0 +1,11 @@
+setuptools==75.8.2
+click==7.1.2
+click_log==0.4.0
+gitpython==3.1.43
+invoke==1.7.3
+semver==2.13.0
+twine==3.8.0
+requests==2.32.3
+python-gitlab==2.10.1
+tomlkit==0.7.2
+dotty-dict==1.3.1

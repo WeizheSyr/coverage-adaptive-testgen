@@ -1,0 +1,428 @@
+{
+  "project": "codetiming",
+  "environment": "adaptive-sut-codetiming",
+  "source_commit": "17a4c2a2ecb40b60e32a7e4a437db03573612f11",
+  "upstream_requirements": "package2.txt",
+  "upstream_requirements_sha256": "91e41be714df81ac2940c62aa67beb64ed591180bb12a7abb2f5c8bfbc250cb2",
+  "python": "3.11.16",
+  "python_deviation": "Python 3.11 selected for shared harness; historical image equivalence not claimed",
+  "sut_installation": "No pip installation or original source mutation; PYTHONPATH points at read-only pinned project root",
+  "deviations": [
+    {
+      "package": "MarkupSafe",
+      "upstream": "2.1.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "aiohappyeyeballs",
+      "upstream": "2.4.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "aiohttp",
+      "upstream": "3.10.5",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "aiolimiter",
+      "upstream": "1.1.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "aiosignal",
+      "upstream": "1.3.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "annotated-types",
+      "upstream": "0.7.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "anyio",
+      "upstream": "4.4.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "async-timeout",
+      "upstream": "4.0.3",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "asyncio",
+      "upstream": "3.4.3",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "attrs",
+      "upstream": "24.2.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "certifi",
+      "upstream": "2022.6.15",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "charset-normalizer",
+      "upstream": "2.0.12",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "click",
+      "upstream": "8.1.7",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "distro",
+      "upstream": "1.9.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "exceptiongroup",
+      "upstream": "1.2.2",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "filelock",
+      "upstream": "3.15.4",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "frozenlist",
+      "upstream": "1.4.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "fsspec",
+      "upstream": "2024.9.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "h11",
+      "upstream": "0.14.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "httpcore",
+      "upstream": "1.0.5",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "httpx",
+      "upstream": "0.27.2",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "huggingface-hub",
+      "upstream": "0.24.6",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "hypothesis",
+      "upstream": "6.111.2",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "idna",
+      "upstream": "3.3",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "importlib-metadata",
+      "upstream": "8.4.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "iniconfig",
+      "upstream": "1.1.1",
+      "pilot": "2.3.0",
+      "reason": "shared harness pinned runtime compatibility"
+    },
+    {
+      "package": "jinja2",
+      "upstream": "3.1.2",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "jiter",
+      "upstream": "0.5.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "jsonschema",
+      "upstream": "4.23.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "jsonschema-specifications",
+      "upstream": "2023.12.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "litellm",
+      "upstream": "1.44.16",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "mock",
+      "upstream": "5.1.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "multidict",
+      "upstream": "6.0.5",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "openai",
+      "upstream": "1.43.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "packaging",
+      "upstream": "21.3",
+      "pilot": "26.3",
+      "reason": "shared harness pinned runtime compatibility"
+    },
+    {
+      "package": "pluggy",
+      "upstream": "1.0.0",
+      "pilot": "1.6.0",
+      "reason": "shared harness pinned runtime compatibility"
+    },
+    {
+      "package": "py",
+      "upstream": "1.11.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pydantic",
+      "upstream": "2.8.2",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pydantic-core",
+      "upstream": "2.20.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pyparsing",
+      "upstream": "3.0.9",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pytest",
+      "upstream": "7.1.2",
+      "pilot": "8.4.2",
+      "reason": "shared harness pinned runtime compatibility"
+    },
+    {
+      "package": "pytest-cleanslate",
+      "upstream": "1.0.6",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pytest-datadir",
+      "upstream": "1.5.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pytest-forked",
+      "upstream": "1.6.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pytest-mock",
+      "upstream": "3.14.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pytest-repeat",
+      "upstream": "0.9.3",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "python-dotenv",
+      "upstream": "1.0.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "pyyaml",
+      "upstream": "6.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "referencing",
+      "upstream": "0.35.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "regex",
+      "upstream": "2024.7.24",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "requests",
+      "upstream": "2.32.3",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "responses",
+      "upstream": "0.25.3",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "rpds-py",
+      "upstream": "0.20.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "slipcover",
+      "upstream": "1.0.15",
+      "pilot": "1.1.0",
+      "reason": "shared harness pinned runtime compatibility"
+    },
+    {
+      "package": "sniffio",
+      "upstream": "1.3.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "sortedcontainers",
+      "upstream": "2.4.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "tabulate",
+      "upstream": "0.9.0",
+      "pilot": "0.10.0",
+      "reason": "shared harness pinned runtime compatibility"
+    },
+    {
+      "package": "tiktoken",
+      "upstream": "0.7.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "tokenizers",
+      "upstream": "0.20.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "tomli",
+      "upstream": "2.0.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "tqdm",
+      "upstream": "4.64.0",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "typing-extensions",
+      "upstream": "4.12.2",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "urllib3",
+      "upstream": "1.26.9",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "yarl",
+      "upstream": "1.9.8",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    },
+    {
+      "package": "zipp",
+      "upstream": "3.20.1",
+      "pilot": null,
+      "reason": "excluded from minimal SUT runner environment; upstream file bundles LLM/generation/test tooling not needed by tested modules"
+    }
+  ],
+  "probe_returncode": 0,
+  "imported_benchmark_modules": [
+    "codetiming._timers",
+    "codetiming._timer"
+  ],
+  "coverage_summary": {
+    "covered_lines": 55,
+    "missing_lines": 233,
+    "covered_branches": 4,
+    "missing_branches": 12,
+    "percent_covered": 19.407894736842106,
+    "percent_covered_display": "19"
+  },
+  "probe_artifacts": "artifacts/benchmarks/environment-probes-v2/codetiming",
+  "scope": "All selected project benchmark modules import plus one behavioral smoke; not complete upstream test suite or complete CM+PY readiness",
+  "source_manifest": "artifacts/benchmarks/cm-py-pilot-v2.json",
+  "coverage_scope": "Probe coverage source is entire vendored source root including nonbenchmark modules; coverage summary is not a benchmark denominator or method-comparison result.",
+  "reproducible_probe_script": "benchmarks/probe_pilot_environments.py",
+  "pip_freeze_caveat": "Raw pip freeze contains a Conda build-local pip reference. Rebuild from Conda explicit plus pip-requirements.txt (only PyPI-installed packages); raw freeze preserved as evidence.",
+  "clean_reconstruction": {
+    "environment": "adaptive-sut-rebuild-check",
+    "result": "passed",
+    "locks_identical_across_three_pilot_projects": true,
+    "scope": "Conda explicit + PyPI-only requirements reconstruction; all 19 import/behavior probes pass",
+    "artifacts": "artifacts/benchmarks/environment-probes-rebuild-v1"
+  }
+}

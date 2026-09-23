@@ -1,0 +1,142 @@
+{
+  "repository": "https://github.com/plasma-umass/codamosa",
+  "commit": "17a4c2a2ecb40b60e32a7e4a437db03573612f11",
+  "projects": {
+    "PySnooper": {
+      "tree_sha": "1734beb4b6b3687a65f9002164514be344e97311",
+      "path": "replication/test-apps/PySnooper"
+    },
+    "ansible": {
+      "tree_sha": "aeb758b49eb091c7c0d5eeafc18207d18d4666ea",
+      "path": "replication/test-apps/ansible"
+    },
+    "apimd": {
+      "tree_sha": "25e150df47008e197e5261df4785e48909f3c6d2",
+      "path": "replication/test-apps/apimd"
+    },
+    "black": {
+      "tree_sha": "e5aae53e84655faedaf5109fd8ed57a052e6a10d",
+      "path": "replication/test-apps/black"
+    },
+    "codetiming": {
+      "tree_sha": "428065c21e9655cfbfc9b8a7953c3d82432fbce5",
+      "path": "replication/test-apps/codetiming"
+    },
+    "cookiecutter": {
+      "tree_sha": "74896d95ed7132015032d5680832888ef1589955",
+      "path": "replication/test-apps/cookiecutter"
+    },
+    "dataclasses-json": {
+      "tree_sha": "538b682c20bd686dc50e65078f31b8e3808afbad",
+      "path": "replication/test-apps/dataclasses-json"
+    },
+    "docstring_parser": {
+      "tree_sha": "054485a8f2063342a30e8fb028d86cb9cd91f18a",
+      "path": "replication/test-apps/docstring_parser"
+    },
+    "fastapi": {
+      "tree_sha": "0d9c966779d090b0fa27f510707003311efc7588",
+      "path": "replication/test-apps/fastapi"
+    },
+    "flutes": {
+      "tree_sha": "d8202997aa7f3021b2f1654e16638d1e6d3b0910",
+      "path": "replication/test-apps/flutes"
+    },
+    "flutils": {
+      "tree_sha": "050044838c90a42d7f386f36f0d479076fd9431a",
+      "path": "replication/test-apps/flutils"
+    },
+    "httpie": {
+      "tree_sha": "8efa2f1e539dce898daba9e0a336110fe3ce3881",
+      "path": "replication/test-apps/httpie"
+    },
+    "isort": {
+      "tree_sha": "3c496c6df4041025745153d43cdec7f9762884a7",
+      "path": "replication/test-apps/isort"
+    },
+    "keras": {
+      "tree_sha": "4776b97f743eb4245137dffb789eb6bf23380927",
+      "path": "replication/test-apps/keras"
+    },
+    "luigi": {
+      "tree_sha": "ffd9ee872712337f93d69ece8ed00e12d191f45e",
+      "path": "replication/test-apps/luigi"
+    },
+    "matplotlib": {
+      "tree_sha": "542ab09181b3dea95a5c76a0368d85fc09344b3c",
+      "path": "replication/test-apps/matplotlib"
+    },
+    "mimesis": {
+      "tree_sha": "1ea38150e64990f43688bb53261040e506ad7b44",
+      "path": "replication/test-apps/mimesis"
+    },
+    "pandas": {
+      "tree_sha": "7c9ef0e2d38c9046da3a15b6a02174be89216848",
+      "path": "replication/test-apps/pandas"
+    },
+    "py-backwards": {
+      "tree_sha": "c09a2a45813cbe0aba815e9c431c458e340c6aea",
+      "path": "replication/test-apps/py-backwards"
+    },
+    "pyMonet": {
+      "tree_sha": "e373904d39cc13b46c4567639375774428f7c5b8",
+      "path": "replication/test-apps/pyMonet"
+    },
+    "pypara": {
+      "tree_sha": "b402f6855e2a07635a308b23bfae3ff43cfe438c",
+      "path": "replication/test-apps/pypara"
+    },
+    "python-semantic-release": {
+      "tree_sha": "cdd162d089748bed610693117cc8732fe9a60e92",
+      "path": "replication/test-apps/python-semantic-release"
+    },
+    "python-string-utils": {
+      "tree_sha": "c9b707cb29392a720dd0782b4ce942ecdf5b95da",
+      "path": "replication/test-apps/python-string-utils"
+    },
+    "pytutils": {
+      "tree_sha": "17196028544dcccfba60ee07c089b1d979c9e237",
+      "path": "replication/test-apps/pytutils"
+    },
+    "sanic": {
+      "tree_sha": "87c7b8019d5a2f0abbea861446a1a7db0470f7a5",
+      "path": "replication/test-apps/sanic"
+    },
+    "scrapy": {
+      "tree_sha": "00464b07f226c82b2f8838471a0cd8805347cf27",
+      "path": "replication/test-apps/scrapy"
+    },
+    "spaCy": {
+      "tree_sha": "3024df8b7fca98344bfc2956a4b944ada85db803",
+      "path": "replication/test-apps/spaCy"
+    },
+    "sty": {
+      "tree_sha": "5cbc00697f4020117c7a1ffa99aec35561f62717",
+      "path": "replication/test-apps/sty"
+    },
+    "thefuck": {
+      "tree_sha": "1a09981bd9f966bd5c04467f10dac1dcb2bd29cf",
+      "path": "replication/test-apps/thefuck"
+    },
+    "thonny": {
+      "tree_sha": "7ab19de6aa90891408cd80b4dc0400249ce4f104",
+      "path": "replication/test-apps/thonny"
+    },
+    "tornado": {
+      "tree_sha": "0841549bd44dde0856855c7e6a431f5174d0ea0b",
+      "path": "replication/test-apps/tornado"
+    },
+    "tqdm": {
+      "tree_sha": "0960fbf1fd30fab167f7c77ba3125cc5b0bb4920",
+      "path": "replication/test-apps/tqdm"
+    },
+    "typesystem": {
+      "tree_sha": "cd2f8b0a24d7a2637e9842b5a025447397e851e6",
+      "path": "replication/test-apps/typesystem"
+    },
+    "youtube-dl": {
+      "tree_sha": "03bd5278cfb2c454d0a6b94810516e1238cd156b",
+      "path": "replication/test-apps/youtube-dl"
+    }
+  }
+}

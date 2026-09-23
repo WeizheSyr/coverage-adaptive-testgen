@@ -1,0 +1,6 @@
+setuptools==75.8.2
+tqdm==4.66.5
+psutil==6.0.0
+termcolor==2.4.0
+numpy==1.26.4
+typing_extensions==4.12.2

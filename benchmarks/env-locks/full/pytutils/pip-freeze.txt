@@ -1,0 +1,11 @@
+iniconfig==2.3.0
+packaging==26.3
+pip @ file:///home/task_178792879927882/croot/pip_1787928831568/work
+pluggy==1.6.0
+Pygments==2.21.0
+pytest==8.4.2
+PyYAML==6.0.2
+setuptools==75.8.2
+slipcover==1.1.0
+tabulate==0.10.0
+wheel==0.47.0

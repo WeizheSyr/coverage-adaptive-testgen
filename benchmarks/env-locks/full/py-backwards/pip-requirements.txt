@@ -1,0 +1,16 @@
+autopep8==1.7.0
+colorama==0.4.6
+future==1.0.0
+iniconfig==2.3.0
+pathlib2==2.3.7.post1
+pluggy==1.6.0
+py-backwards-astunparse==1.5.0.post3
+pycodestyle==2.15.0
+pygments==2.21.0
+pytest==8.4.2
+setuptools==75.8.2
+six==1.16.0
+slipcover==1.1.0
+tabulate==0.10.0
+toml==0.10.2
+typed-ast==1.5.5

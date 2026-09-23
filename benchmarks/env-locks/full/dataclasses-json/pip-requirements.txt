@@ -1,0 +1,13 @@
+iniconfig==2.3.0
+marshmallow==3.22.0
+marshmallow-enum==1.5.1
+mypy-extensions==1.1.0
+pluggy==1.6.0
+pygments==2.21.0
+pytest==8.4.2
+setuptools==75.8.2
+slipcover==1.1.0
+stringcase==1.2.0
+tabulate==0.10.0
+typing-extensions==4.16.0
+typing-inspect==0.9.0

@@ -1,0 +1,15 @@
+{
+  "track": "original_coverup",
+  "repository": "https://github.com/plasma-umass/coverup",
+  "commit": "130238ebedff38c7671a4a7d47fbea942f13b527",
+  "evaluation_repository": "https://github.com/plasma-umass/coverup-eval",
+  "evaluation_commit": "f3173196b90181974b0b684600ffde42ac36672c",
+  "historical_model": "gpt-4o-2024-05-13",
+  "historical_prompt": "gpt-v2",
+  "accumulating_passes": 3,
+  "independent_repeats": false,
+  "native_dollar_budget": false,
+  "luna_backend_compatibility": "unverified",
+  "network_policy": "dependency preparation occurs before execution; dynamic install behavior requires an explicitly documented controlled deviation",
+  "status": "configuration_prepared_not_executed"
+}

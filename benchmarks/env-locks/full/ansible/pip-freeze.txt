@@ -1,0 +1,25 @@
+certifi==2026.7.22
+cffi==2.1.1
+charset-normalizer==3.5.1
+cryptography==43.0.1
+idna==3.20
+iniconfig==2.3.0
+Jinja2==3.1.4
+MarkupSafe==3.0.3
+packaging==24.1
+pexpect==4.9.0
+pip @ file:///home/task_178792879927882/croot/pip_1787928831568/work
+pluggy==1.6.0
+ptyprocess==0.7.0
+pycparser==3.0
+Pygments==2.21.0
+pytest==8.4.2
+PyYAML==6.0.2
+requests==2.32.3
+resolvelib==0.5.4
+setuptools==75.8.2
+slipcover==1.1.0
+tabulate==0.10.0
+toml==0.10.2
+urllib3==1.26.20
+wheel==0.47.0

@@ -1,0 +1,14 @@
+name: adaptive-sut-pymonet-full-v1
+channels:
+  - defaults
+dependencies:
+  - python=3.11.16
+  - pip
+  - pip:
+    - iniconfig==2.3.0
+    - pluggy==1.6.0
+    - pygments==2.21.0
+    - pytest==8.4.2
+    - setuptools==75.8.2
+    - slipcover==1.1.0
+    - tabulate==0.10.0

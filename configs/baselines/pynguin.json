@@ -1,0 +1,18 @@
+{
+  "track": "pynguin_diagnostic",
+  "repository": "https://github.com/se2p/pynguin",
+  "algorithm": "DYNAMOSA",
+  "environment": "separate_conda_required",
+  "environment_variable": {
+    "PYNGUIN_DANGER_AWARE": "1"
+  },
+  "budget_unit": "wall_time_seconds",
+  "token_budget": null,
+  "coverage_evaluator": "shared_original_source_runner",
+  "version_status": "release_pinned_compatibility_not_executed",
+  "status": "command_and_diagnosis_adapter_prepared_not_executed",
+  "version": "0.47.0",
+  "release_metadata": "https://pypi.org/pypi/pynguin/0.47.0/json",
+  "wheel_sha256": "94d0c82f7271ced37f1132ef83e60d7a72365915cfe2922cdf9ecb46b1e3e5dc",
+  "python": "3.10"
+}
