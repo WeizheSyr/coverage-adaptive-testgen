@@ -1,6 +1,7 @@
 """Pytest reporting plugin executed inside the restricted child, under SlipCover."""
 from __future__ import annotations
 
+import ast
 import json
 import re
 import sys
@@ -8,6 +9,9 @@ from pathlib import Path
 from typing import TypedDict
 
 import pytest
+from slipcover import Slipcover
+from slipcover.branch import preinstrument
+from slipcover.config import read_config
 
 
 class ReportData(TypedDict):
@@ -61,7 +65,22 @@ class Reporter:
 
 
 def main() -> None:
-    project, tests, report_path, config_path = sys.argv[1:]
+    project, tests, report_path, config_path, target_json = sys.argv[1:]
+    # Compile only: imports/annotations/user code must not execute to define the
+    # denominator. dont_inherit prevents this harness's future annotations flag
+    # from leaking into SUT code; source-declared future flags still take effect.
+    # The CLI exports exclusion patterns only for its -m pytest path, whereas
+    # this harness is a script. Resolve the same already-validated project config.
+    coverage_config = read_config()
+    static = Slipcover(branch=True, exclude_lines=coverage_config.get("exclude-lines"),
+                       exclude_also=coverage_config.get("exclude-also"))
+    for relative in json.loads(target_json):
+        filename = str(Path(project) / relative)
+        tree = preinstrument(ast.parse(Path(filename).read_bytes(), filename=filename))
+        compiled = compile(tree, filename, "exec", dont_inherit=True)
+        static.code_lines[filename] = set(Slipcover.lines_from_code(compiled))
+        static.code_branches[filename] = set(Slipcover.branches_from_code(compiled))
+    Path(report_path).with_name("universe.json").write_text(json.dumps(static.get_coverage()))
     sys.path[:0] = [project, str(Path(project) / "src")]
     reporter = Reporter()
     code = pytest.main([

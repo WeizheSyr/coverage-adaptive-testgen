@@ -8,6 +8,7 @@ from hashlib import sha256
 from typing import Any
 
 import networkx as nx
+import tiktoken
 
 from adaptive_testgen.analysis.source import select_target
 from adaptive_testgen.schema import ContextView, Target
@@ -54,8 +55,8 @@ def _render(lines: list[str], selected: set[int], path: str | None) -> tuple[str
     return "\n".join(output) + ("\n" if output else ""), mapping
 
 
-def build_adaptive_context(source: str, qualname: str | None, missing: set[Target],
-                           *, path: str | None = None) -> ContextView:
+def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Target],
+                             *, path: str | None = None, force_full: bool = False) -> ContextView:
     """Keep coverage predecessors and output evidence, with local opaque regions.
 
     Unsupported control flow stays atomic. Output expressions are explicitly incomplete evidence,
@@ -162,8 +163,14 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
         reason = "unresolved coverage targets"
     elif not missing:
         reason = "no remaining targets; full reference view"
+    if force_full:
+        reason = reason or "no source token saving"
     kept = set(seeds) | destinations
     predecessor_lines: set[int] = set()
+    allowed: set[int] = set()
+    definition_lines: set[int] = set()
+    effect_lines: set[int] = set()
+    unresolved_output_locals: list[dict[str, Any]] = []
     if not reason:
         for seed in seeds:
             kept.update(nx.ancestors(graph, seed))
@@ -172,8 +179,69 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
         outputs = {line for seed in seeds for line in nx.descendants(graph, seed)
                    if isinstance(nodes[line], (ast.Return, ast.Raise))}
         kept.update(outputs)
-        # These output expressions are evidence only: expanding all their reaching
-        # definitions at a join would reintroduce already covered sibling paths.
+        # Bound output closure to the criterion region. Ancestors of a return
+        # alone would pull in already covered sibling assignments at every join.
+        allowed = set(seeds)
+        for seed in seeds:
+            allowed.update(nx.ancestors(graph, seed))
+            allowed.update(nx.descendants(graph, seed))
+
+        loads: dict[int, set[str]] = {}
+        writes: dict[int, set[str]] = {}
+        effect_names: dict[int, set[str]] = {}
+        aliases: dict[str, set[str]] = {}
+        for line, node in nodes.items():
+            region = _header(node) if isinstance(node, _CONTROLS) else _span(node)
+            children = [child for child in ast.walk(node) if getattr(child, "lineno", line) in region]
+            loads[line] = {child.id for child in children if isinstance(child, ast.Name) and isinstance(child.ctx, ast.Load)}
+            writes[line] = {child.id for child in children if isinstance(child, ast.Name) and isinstance(child.ctx, ast.Store)}
+            if isinstance(node, ast.AugAssign):
+                loads[line].update(writes[line])
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                writes[line].add(node.name)
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                writes[line].update(alias.asname or alias.name.split(".")[0] for alias in node.names)
+            effect_names[line] = set()
+            for child in children:
+                if isinstance(child, ast.Call) or isinstance(child, (ast.Attribute, ast.Subscript)) and isinstance(child.ctx, (ast.Store, ast.Del)):
+                    effect_names[line].update(ref.id for ref in ast.walk(child) if isinstance(ref, ast.Name))
+            # Only direct local aliases are inferred; arbitrary Python aliasing
+            # remains outside the explicit heuristic contract.
+            if line in allowed and isinstance(node, (ast.Assign, ast.AnnAssign)) and isinstance(node.value, ast.Name):
+                for name in writes[line]:
+                    aliases.setdefault(name, set()).add(node.value.id)
+                    aliases.setdefault(node.value.id, set()).add(name)
+        locals_ = set().union(*writes.values()) if writes else set()
+        arguments = getattr(target, "args", None)
+        parameters = {arg.arg for arg in ast.walk(arguments) if isinstance(arg, ast.arg)} if arguments else set()
+        pending = [(line, name) for line in outputs for name in loads[line]]
+        visited: set[tuple[int, str]] = set()
+        while pending:
+            consumer, name = pending.pop()
+            if (consumer, name) in visited:
+                continue
+            visited.add((consumer, name))
+            related_names = {name}
+            frontier = [name]
+            while frontier:
+                current = frontier.pop()
+                for alias in aliases.get(current, set()) - related_names:
+                    related_names.add(alias)
+                    frontier.append(alias)
+            candidates = {line for line in allowed if line != consumer and nx.has_path(graph, line, consumer)}
+            definitions = {line for line in candidates if writes[line] & related_names}
+            effects = {line for line in candidates if effect_names[line] & related_names}
+            if name in locals_ and name not in parameters and not any(name in writes[line] for line in definitions):
+                unresolved_output_locals.append({"consumer_line": consumer, "name": name,
+                                                  "reason": "no_definition_in_criterion_region_reaches_consumer"})
+            definition_lines.update(definitions)
+            effect_lines.update(effects)
+            for line in definitions | effects:
+                kept.add(line)
+                pending.extend((line, read) for read in loads[line])
+                for parent_line in parents[line]:
+                    kept.add(parent_line)
+                    pending.extend((parent_line, read) for read in loads[parent_line])
         for line in list(kept):
             kept.update(parents[line])
         retained = _header(target)
@@ -269,11 +337,10 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
         text, mapping = _render(lines, retained - output_lines, path)
         if output_lines:
             output_text, output_map = _render(lines, output_lines, path)
-            text += "# Output evidence only; intermediate definitions/effects may be omitted\n" + output_text
+            text += "# Output evidence only; bounded local dependencies, other effects may be omitted\n" + output_text
             mapping += [None, *output_map]
     support_text, support_map = _render(lines, support, path)
-    return ContextView(text, "adaptive", sorted(retained), sha256(source.encode()).hexdigest(), reason,
-                       {"algorithm_version": "adaptive_predecessors_v2", "qualname": qualname,
+    metadata: dict[str, Any] = {"algorithm_version": "adaptive_bounded_output_v3", "qualname": qualname,
                         "path": path, "line_map": mapping, "support_context": support_text,
                         "support_line_map": support_map, "support_retained_lines": sorted(support),
                         "resolved_targets": resolved, "unresolved_targets": unresolved,
@@ -281,7 +348,12 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
                         "retained_reference_names": sorted(references),
                         "header_target_lines": sorted(header_targets),
                         "output_evidence_lines": sorted(output_lines),
-                        "output_evidence_policy": "exact reachable exit snippets without definition/effect closure",
+                        "output_evidence_policy": "criterion-region bounded local definitions/effects for reachable exits; no alias/effect completeness claim",
+                        "output_allowed_statement_lines": sorted(allowed),
+                        "output_definition_statement_lines": sorted(definition_lines),
+                        "output_effect_statement_lines": sorted(effect_lines),
+                        "output_alias_policy": "direct local Name aliases only; arbitrary Python aliasing remains unresolved",
+                        "unresolved_output_locals": sorted(unresolved_output_locals, key=lambda item: (item["consumer_line"], item["name"])),
                         "predecessor_statement_lines": sorted(predecessor_lines),
                         "output_added_statement_lines": sorted(kept - predecessor_lines) if not reason else [],
                         "retained_statement_lines": sorted({n.lineno for n in ast.walk(target)
@@ -289,4 +361,35 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
                         "original_statement_lines": sorted({n.lineno for n in ast.walk(target)
                             if isinstance(n, ast.stmt)}),
                         "cfg_edges": sorted(graph.edges), "prompt_only": True,
-                        "semantics": "coverage predecessor and output evidence heuristic; local opaque regions; no semantic equivalence guarantee"})
+                        "semantics": "coverage predecessor and output evidence heuristic; local opaque regions; no semantic equivalence guarantee"}
+    return ContextView(text, "adaptive", sorted(retained), sha256(source.encode()).hexdigest(), reason, metadata)
+
+
+def build_adaptive_context(source: str, qualname: str | None, missing: set[Target],
+                           *, path: str | None = None) -> ContextView:
+    """Select reduction only when its rendered source uses fewer local tokens."""
+    proposal = _build_adaptive_proposal(source, qualname, missing, path=path)
+    full = _build_adaptive_proposal(source, qualname, missing, path=path, force_full=True)
+    encoding = tiktoken.get_encoding("o200k_base")
+    proposed_tokens = len(encoding.encode(proposal.text, disallowed_special=()))
+    full_tokens = len(encoding.encode(full.text, disallowed_special=()))
+    use_proposal = proposed_tokens < full_tokens
+    chosen = proposal if use_proposal else full
+    chosen.fallback_reason = proposal.fallback_reason or (None if use_proposal else "no source token saving")
+    chosen.metadata.update(source_token_encoding="o200k_base", proposed_source_tokens=proposed_tokens,
+                           full_source_tokens=full_tokens, selected_source_tokens=proposed_tokens if use_proposal else full_tokens,
+                           source_selection_policy="use proposal only when strictly fewer local source tokens than full",
+                           source_selection_reason="strict source token saving" if use_proposal else "no source token saving",
+                           proposal_used=use_proposal,
+                           proposed_deleted_statement_heads=len(proposal.metadata["original_statement_lines"]) - len(proposal.metadata["retained_statement_lines"]))
+    if not use_proposal:
+        chosen.metadata["unused_reduction_proposal"] = {
+            "evidence_status": "constructed_but_not_selected",
+            "source_tokens": proposed_tokens,
+            "deleted_statement_heads": chosen.metadata["proposed_deleted_statement_heads"],
+            **{key: proposal.metadata[key] for key in (
+                "output_evidence_lines", "output_allowed_statement_lines", "output_definition_statement_lines",
+                "output_effect_statement_lines", "unresolved_output_locals", "predecessor_statement_lines",
+                "output_added_statement_lines", "retained_statement_lines")},
+        }
+    return chosen

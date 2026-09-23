@@ -167,7 +167,8 @@ class Runner:
                 project_view, tests_view, harness_view, output_view = map(str, (project, test_dir, harness, output))
             command = [self.python, "-m", "slipcover", "--branch", "--source", project_view,
                        "--json", "--out", f"{output_view}/coverage.json", f"{harness_view}/_worker.py",
-                       project_view, tests_view, f"{output_view}/report.json", f"{harness_view}/pytest.ini"]
+                       project_view, tests_view, f"{output_view}/report.json", f"{harness_view}/pytest.ini",
+                       json.dumps(targets)]
             environment = {"PATH": f"{Path(self.python).parent}:/usr/bin:/bin", "HOME": "/tmp",
                            "LANG": "C.UTF-8", "PYTHONHASHSEED": "0", "PYTHONDONTWRITEBYTECODE": "1",
                            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "TMPDIR": "/tmp"}
@@ -227,13 +228,29 @@ class Runner:
             try:
                 report = json.loads((output / "report.json").read_text())
                 raw_coverage = json.loads((output / "coverage.json").read_text())
-                result.coverage = _coverage(raw_coverage, project_view, targets)
+                measured = _coverage(raw_coverage, project_view, targets)
+                canonical = _coverage(json.loads((output / "universe.json").read_text()), project_view, targets)
+                if canonical.covered:
+                    raise ValueError("Static universe unexpectedly contains execution hits")
+                result.details["raw_coverage"] = measured.to_dict()
+                unexpected = measured.universe - canonical.universe
+                if unexpected:
+                    result.details["unexpected_runtime_targets"] = Coverage(unexpected).to_dict()["universe"]
+                    raise ValueError("Runtime coverage exceeds original-source canonical universe")
+                result.details["coverage_universe_policy"] = "original_source_compile_dont_inherit_v2"
+                result.details["measurement_schema"] = "canonical-source-v2"
+                result.details["canonical_source_hashes"] = {name: before[name] for name in targets}
+                result.details["canonical_universe_sha256"] = sha256(
+                    json.dumps(Coverage(canonical.universe).to_dict(), sort_keys=True).encode()
+                ).hexdigest()
+                result.details["canonical_targets_absent_from_raw"] = Coverage(
+                    canonical.universe - measured.universe).to_dict()["universe"]
+                result.coverage = Coverage(canonical.universe, measured.covered)
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 result.stderr += f"\nMissing/invalid execution report: {exc}"
                 return result
             for key in ("collected", "passed", "failed", "skipped"):
                 setattr(result, key, int(report[key]))
-            result.details["raw_coverage"] = result.coverage.to_dict()
             errors = report["errors"]
             if errors:
                 result.outcome = next((kind for kind in ("syntax", "import", "collection", "assertion", "runtime")

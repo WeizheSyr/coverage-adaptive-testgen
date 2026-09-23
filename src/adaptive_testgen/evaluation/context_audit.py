@@ -14,6 +14,7 @@ from typing import Any
 
 import tiktoken
 
+from adaptive_testgen.context.targets import render_targets
 from adaptive_testgen.schema import Coverage
 
 
@@ -54,8 +55,11 @@ def reconstruct(state: dict[str, Any]) -> list[dict[str, Any]]:
                     continue
                 missing = {t for t in missing if selection["start_line"] <= t.line <= selection["end_line"]}
             targets = Coverage(missing).to_dict()["universe"]
+            target_text = (render_targets(missing, config["target_file"])
+                           if context.get("target_encoding") == "compact_v2"
+                           else json.dumps(targets))
             content = (f"Module: {module}\nTarget: {qualname or '<module>'}\n"
-                       f"Remaining original targets: {json.dumps(targets)}\n"
+                       f"Remaining original targets: {target_text}\n"
                        f"Module/class support:\n{support}\nSource view:\n{view['text']}\nDependency summary:\n{dependencies}")
         output.append({"index": index, "generation_round": rounds[index] if index < len(rounds) else None,
                        "content": content, "support": support, "source": view["text"],

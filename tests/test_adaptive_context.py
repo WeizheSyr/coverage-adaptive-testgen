@@ -4,13 +4,15 @@ from hashlib import sha256
 
 import pytest
 
-from adaptive_testgen.context.adaptive import build_adaptive_context
+from adaptive_testgen.context.adaptive import _build_adaptive_proposal, build_adaptive_context
 from adaptive_testgen.context.views import build_context
 from adaptive_testgen.schema import Target
 
 
 def context(source, criterion, *, name="f", end=None):
-    return build_adaptive_context(source, name, {Target("fixture.py", criterion, end)}, path="fixture.py")
+    # Mechanism tests inspect the reduction proposal separately from the public
+    # deterministic selection gate, tested below with actual chosen views.
+    return _build_adaptive_proposal(source, name, {Target("fixture.py", criterion, end)}, path="fixture.py")
 
 
 def check_maps(source, view):
@@ -63,7 +65,7 @@ def test_opaque_try_and_with_preserved_whole_without_global_fallback(region):
     opaque_end = 3 + len(region.splitlines())
     assert set(range(4, opaque_end + 1)) <= set(view.retained_lines)
     assert 3 not in view.retained_lines
-    assert opaque_end + 1 not in view.retained_lines
+    assert opaque_end + 1 in view.retained_lines  # Unknown call may affect the returned object.
     check_maps(source, view)
 
 
@@ -85,12 +87,12 @@ def test_exit_branch_and_multiline_predicate_coordinates():
     check_maps(source, view)
 
 
-def test_output_snippet_explicitly_omits_intermediate_definitions_and_effects():
+def test_output_closure_restores_needed_definition_but_omits_irrelevant_assignment():
     source = "def f(x):\n    x += 1\n    y = x * 2\n    irrelevant = 123\n    return y\n"
     view = context(source, 2)
-    assert set(view.retained_lines) == {1, 2, 5}
+    assert set(view.retained_lines) == {1, 2, 3, 5}
     assert "Output evidence only" in view.text
-    assert view.metadata["output_evidence_lines"] == [5]
+    assert view.metadata["output_evidence_lines"] == [3, 5]
     check_maps(source, view)
 
 
@@ -142,7 +144,7 @@ def test_async_await_does_not_force_whole_callable_fallback():
     source = "async def f(x):\n    if x is None:\n        return 0\n    result = await x\n    log(result)\n    return result\n"
     view = context(source, 4)
     assert view.fallback_reason is None
-    assert set(view.retained_lines) == {1, 2, 4, 6}
+    assert set(view.retained_lines) == {1, 2, 4, 5, 6}
     check_maps(source, view)
     ast.parse(source)
 
@@ -165,7 +167,7 @@ def test_decorator_and_nested_function_are_retained_locally():
     view = context(source, 8)
     assert view.fallback_reason is None
     assert {2, 3, 4, 5, 6, 8, 10} <= set(view.retained_lines)
-    assert 7 not in view.retained_lines and 9 not in view.retained_lines
+    assert 7 not in view.retained_lines and 9 in view.retained_lines
     assert "from decorators import wrap" in view.metadata["support_context"]
     check_maps(source, view)
 
@@ -206,8 +208,8 @@ def test_join_output_does_not_reintroduce_covered_sibling_definitions():
     source = ("def f(x):\n    if x:\n        out = 1\n    else:\n        out = 2\n"
               "    result = str(out)\n    return result\n")
     view = context(source, 3)
-    assert set(view.retained_lines) == {1, 2, 3, 7}
-    assert view.metadata["output_added_statement_lines"] == [7]
+    assert set(view.retained_lines) == {1, 2, 3, 6, 7}
+    assert view.metadata["output_added_statement_lines"] == [6, 7]
     assert "Output evidence only" in view.text
     check_maps(source, view)
 
@@ -245,4 +247,98 @@ def test_nested_elif_spaced_else_and_comments_have_correct_ownership():
     assert {4, 5, 8, 9} <= set(view.retained_lines)
     assert 7 not in view.retained_lines
     assert "    else : # actual separator" in view.text
+    check_maps(source, view)
+
+
+
+def test_output_closure_includes_mutation_calls_aliases_and_augmented_assignments():
+    source = ("def f(x):\n    hold = []\n    if x < 0:\n        return []\n"
+              "    marker = x + 1\n    alias = hold\n    alias.append(marker)\n"
+              "    mutate(hold)\n    ignored('unrelated')\n    out = str(hold)\n    return out\n")
+    view = context(source, 5)
+    assert {2, 6, 7, 8, 10, 11} <= set(view.retained_lines)
+    assert 4 not in view.retained_lines and 9 not in view.retained_lines
+    assert {7, 8} <= set(view.metadata["output_effect_statement_lines"])
+    check_maps(source, view)
+    augmented = "def f(x):\n    value = 2\n    marker = x\n    value += marker\n    return value\n"
+    assert set(context(augmented, 3).retained_lines) == {1, 2, 3, 4, 5}
+
+
+def test_omitted_sibling_definition_is_explicitly_unresolved_not_restored():
+    source = "def f(x):\n    if x:\n        marker = 1\n    else:\n        value = 2\n    return value\n"
+    view = context(source, 3)
+    assert 5 not in view.retained_lines
+    assert {"consumer_line": 6, "name": "value", "reason": "no_definition_in_criterion_region_reaches_consumer"} in view.metadata["unresolved_output_locals"]
+    check_maps(source, view)
+
+
+def test_slug_and_snake_output_definition_chains_are_restored():
+    slug = ("def f(value, separator):\n    if not value:\n        return False\n"
+            "    rex = '^a' + escape(separator) + '*$'\n    return match(rex, value) is not None\n")
+    view = context(slug, 2)
+    assert 4 in view.retained_lines
+    assert not view.metadata["unresolved_output_locals"]
+    snake = ("def f(value, separator):\n    if value:\n        re_map = {'_': DEFAULT}\n"
+             "        template = '[a-z]+{sign}'\n        r = re_map.get(separator, compile(template.format(sign=escape(separator))))\n"
+             "        return r.match(value) is not None\n    return False\n")
+    view = context(snake, 2)
+    assert {3, 4, 5, 6} <= set(view.retained_lines)
+    assert not view.metadata["unresolved_output_locals"]
+    check_maps(snake, view)
+
+
+@pytest.mark.parametrize("run_id,round_id,required", [
+    ("9328122fb8583f67763ab5c7", 10, {550}),
+    ("33d38032db22d24d42e47ac6", 7, {330, 334, 335}),
+    ("1e74c6f492f17c11651ff9f8", 5, {291}),
+])
+def test_actual_dev_v2_failure_snapshots_restore_output_definitions(run_id, round_id, required):
+    import json
+    from pathlib import Path
+
+    from adaptive_testgen.schema import Coverage
+
+    root = Path(__file__).parents[1]
+    evidence = root / "artifacts/reports/module-elimination-dev-v2-extra-request-diagnosis/candidates.json"
+    if not evidence.exists():
+        pytest.skip("Optional original paid-run artifact; synthetic output regressions always run")
+    row = next(item for item in json.loads(evidence.read_text()) if item["run_id"] == run_id and item["round"] == round_id)
+    state = json.loads((root / row["checkpoint_path"]).read_text())["state"]
+    request = json.loads((root / row["request_path"]).read_text())["request"]
+    content = next(message["content"] for message in reversed(request["input"]) if message.get("role") == "user" and "Remaining original targets: " in message.get("content", ""))
+    targets = json.loads(content.split("Remaining original targets: ", 1)[1].split("\nModule/class support:", 1)[0])
+    missing = Coverage.from_dict({"universe": targets, "covered": []}).universe
+    source = (Path(state["config"]["project_root"]) / row["module"]).read_text()
+    view = build_adaptive_context(source, row["context_qualname"], missing, path=row["module"])
+    assert required <= set(view.retained_lines)
+    check_maps(source, view)
+    if "flutils" in row["module"]:
+        assert len(view.metadata["retained_statement_lines"]) < 30  # Full function has 39.
+        assert 255 not in view.retained_lines  # Covered sibling minor-prerelease result.
+
+
+
+def test_public_no_expansion_gate_uses_full_source_and_truthful_selected_maps():
+    source = "def f(x):\n    if x:\n        out = 1\n    else:\n        out = 2\n    result = str(out)\n    return result\n"
+    view = build_adaptive_context(source, "f", {Target("fixture.py", 3)}, path="fixture.py")
+    assert view.text == source and view.retained_lines == list(range(1, 8))
+    assert view.metadata["line_map"] == list(range(1, 8))
+    assert view.fallback_reason == "no source token saving"
+    assert not view.metadata["proposal_used"]
+    assert view.metadata["selected_source_tokens"] <= view.metadata["proposed_source_tokens"]
+    assert view.metadata["retained_statement_lines"] == view.metadata["original_statement_lines"]
+    assert view.metadata["output_added_statement_lines"] == []
+    assert view.metadata["unused_reduction_proposal"]["deleted_statement_heads"] == 1
+    assert 5 not in view.metadata["unused_reduction_proposal"]["retained_statement_lines"]
+    assert build_adaptive_context(source, "f", {Target("fixture.py", 3)}, path="fixture.py") == view
+    check_maps(source, view)
+
+
+def test_public_gate_preserves_fallback_precedence_and_special_token_literals():
+    source = 'LABEL = "<|endoftext|>"\ndef f(): return LABEL\n'
+    view = build_adaptive_context(source, None, {Target("fixture.py", 1)}, path="fixture.py")
+    assert view.text == source
+    assert view.fallback_reason == "module/class reference view"
+    assert view.metadata["source_selection_reason"] == "no source token saving"
+    assert set(view.retained_lines) == {1, 2}
     check_maps(source, view)

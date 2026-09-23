@@ -18,6 +18,7 @@ from adaptive_testgen.analysis.source import select_target
 from adaptive_testgen.context import LLMLingua2Compressor, LLMLingua2Config, build_context
 from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
 from adaptive_testgen.context.dependencies import StaticDependencyProvider
+from adaptive_testgen.context.targets import render_targets
 from adaptive_testgen.execution import Runner
 from adaptive_testgen.generation.models import Model, ProviderFailure, ReplayModel
 from adaptive_testgen.runtime.budget import BudgetExhausted
@@ -228,6 +229,25 @@ class GenerationRun:
         result.coverage = self.scoped(result.coverage)
         return result
 
+    def check_universe(self, result: ExecutionResult, expected: Coverage, stage: str) -> None:
+        """Do not admit or report measurements whose target set changed mid-run."""
+        observed = result.coverage.universe
+        if observed == expected.universe:
+            return
+        # Syntax/timeout failures may have no coverage report and cannot gain coverage.
+        if not observed and result.outcome not in {"passed", "no_tests"}:
+            return
+        evidence = {
+            "stage": stage,
+            "expected_universe": Coverage(expected.universe).to_dict(),
+            "execution": result.to_dict(),
+            "reason": "coverage universe changed",
+        }
+        path = self.output / f"measurement-failure-{stage}-{stable_hash(evidence)[:16]}.json"
+        if not path.exists():
+            atomic_json(path, evidence)
+        raise ValueError(f"Coverage universe changed during {stage}; measurement evidence saved")
+
     def active_context_target(
         self, coverage: Coverage
     ) -> tuple[str | None, set[Target], dict[str, Any]]:
@@ -319,7 +339,7 @@ class GenerationRun:
         bundle = self.provider.provide(
             self.config.target_file, active_qualname, self.config.dependencies
         )
-        targets = Coverage(active_missing).to_dict()["universe"]
+        targets = render_targets(active_missing, self.config.target_file)
         module = self.config.module_name or self.config.target_file.removeprefix(
             "src/"
         ).removesuffix(".py").replace("/", ".")
@@ -330,11 +350,13 @@ class GenerationRun:
             "or a Python fenced block. Import the original module; never paste/reimplement the SUT. "
             "Keep meaningful assertions. Do not modify source files or access network. "
             "The view is a possibly incomplete prompt-only excerpt, not executable replacement code. "
-            "Use the remaining line/branch targets to seek new coverage. Tests run in fresh processes."
+            "Use the remaining line/branch targets to seek new coverage. "
+            "Branch pairs are [source line, destination line]; nonpositive destinations denote exits. "
+            "Tests run in fresh processes."
         )
         content = (
             f"Module: {module}\nTarget: {active_qualname or '<module>'}\n"
-            f"Remaining original targets: {json.dumps(targets)}\n"
+            f"Remaining original targets: {targets}\n"
             f"Module/class support:\n{view.metadata.get('support_context', '')}\n"
             f"Source view:\n{view.text}\nDependency summary:\n{bundle.text}"
         )
@@ -342,6 +364,7 @@ class GenerationRun:
             {"role": "system", "content": instructions},
             {"role": "user", "content": content},
         ], {
+            "target_encoding": "compact_v2",
             "view": asdict(view),
             "active_target": selection,
             "dependencies": {
@@ -410,6 +433,8 @@ class GenerationRun:
                     raise ValueError("No executable coverage targets")
                 initial = self.config.initial_tests or {}
                 baseline = await self.execute(initial, stable=True) if initial else None
+                if baseline:
+                    self.check_universe(baseline, universe, "initial_suite")
                 if baseline and baseline.outcome != "passed":
                     raise ValueError(f"Initial suite invalid: {baseline.outcome}")
                 coverage = baseline.coverage if baseline else universe
@@ -539,11 +564,13 @@ class GenerationRun:
                         isinstance(n, ast.Assert) for n in ast.walk(ast.parse(code))
                     )
                     result = await self.execute({name: code}, stable=False)
+                    self.check_universe(result, coverage, f"candidate_{round_id}")
                     candidate["execution"] = result.to_dict()
                     candidate["outcome"] = result.outcome
                     gain = result.coverage.covered - coverage.covered
                     if result.outcome == "passed" and gain:
                         replay = await self.execute(proposed, stable=True)
+                        self.check_universe(replay, coverage, f"admission_{round_id}")
                         candidate["suite_replay"] = replay.to_dict()
                         if (
                             replay.outcome == "passed"
@@ -605,6 +632,10 @@ class GenerationRun:
                 stop = "targets_complete"
             # Final metric is a fresh whole-suite replay, never a union of candidate coverage.
             final = await self.execute(state["suite"], stable=True) if state["suite"] else None
+            if final:
+                self.check_universe(
+                    final, Coverage.from_dict(state["initial_coverage"]), "final_suite"
+                )
             final_coverage = (
                 final.coverage
                 if final and final.outcome == "passed"

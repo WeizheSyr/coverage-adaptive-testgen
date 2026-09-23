@@ -23,6 +23,15 @@ from adaptive_testgen.generation.engine import RunConfig
 from adaptive_testgen.schema import Coverage, stable_hash
 
 
+def decode_target_payload(text: str) -> list[dict[str, Any]]:
+    """Historical list and compact-v2 dict; works with frozen old core imports."""
+    value = json.loads(text)
+    if isinstance(value, list):
+        return value
+    return ([{"path": value["path"], "line": line, "end": None} for line in value["lines"]]
+            + [{"path": value["path"], "line": line, "end": end} for line, end in value["branches"]])
+
+
 def spending(ledger: dict[str, Any], run_ids: set[str]) -> dict[str, Any]:
     records = [row for row in ledger['requests'].values() if row.get('run_id') in run_ids]
     charged = [row for row in records if row.get('actual_usd') is not None]
@@ -147,7 +156,7 @@ def complete_request_counterfactual(sent: dict[str, Any]) -> list[dict[str, Any]
             raise ValueError("Source component boundary changed")
         config = state["config"]
         target_json = original.split("Remaining original targets: ", 1)[1].split("\nModule/class support:", 1)[0]
-        missing = Coverage.from_dict({"universe": json.loads(target_json), "covered": []}).universe
+        missing = Coverage.from_dict({"universe": decode_target_payload(target_json), "covered": []}).universe
         saved = state["contexts"][request["active_context_index"]]
         qualname = saved.get("active_target", {}).get("qualname", config.get("qualname"))
         source = (Path(config["project_root"]) / config["target_file"]).read_text()
@@ -172,8 +181,32 @@ def complete_request_counterfactual(sent: dict[str, Any]) -> list[dict[str, Any]
     return output
 
 
+def request_diagnostics(sent: dict[str, Any]) -> list[dict[str, Any]]:
+    records = []
+    for strategy in sorted({row["strategy"] for row in sent["runs"]}):
+        for name in sorted({row["target_file"] for row in sent["runs"]}):
+            runs = [row for row in sent["runs"] if row["strategy"] == strategy and row["target_file"] == name]
+            ids = {row["run_id"] for row in runs}
+            requests = [row for row in sent["requests"] if row["run_id"] in ids]
+            candidates = []
+            stops = []
+            for row in runs:
+                state = json.loads(Path(row["checkpoint"]).read_text())["state"]
+                candidates.extend(state["candidates"])
+                stops.append((state.get("result") or {}).get("stop_reason"))
+            records.append({"strategy": strategy, "module": name, "requests": len(requests),
+                            "purpose": dict(Counter(row["purpose"] for row in requests)),
+                            "attempt": dict(Counter(row["attempt"] for row in requests)),
+                            "request_status": dict(Counter(row["request_status"] for row in requests)),
+                            "candidate_count": len(candidates), "accepted_candidates": sum(row["accepted"] for row in candidates),
+                            "candidate_outcomes": dict(Counter(row["outcome"] for row in candidates)),
+                            "stop_reasons": dict(Counter(stops))})
+    return records
+
+
 def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_dir: Path,
-                 output: Path, allow_incomplete: bool = False, compare: bool = True) -> dict[str, Any]:
+                 output: Path, allow_incomplete: bool = False, compare: bool = True,
+                 generation_results: Path | None = None) -> dict[str, Any]:
     if output.exists():
         raise FileExistsError(f'Preserve prior output: {output}')
     protocol = json.loads(protocol_path.read_text())
@@ -181,7 +214,8 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
     if len(configs) != len(protocol['runs']):
         raise ValueError('Duplicate expected run identity')
     expected = set(configs)
-    status_path = results / 'batch-status.json'
+    generation_results = generation_results or results
+    status_path = generation_results / 'batch-status.json'
     statuses = json.loads(status_path.read_text()) if status_path.exists() else []
     terminal = {row['task_id'] for row in statuses if row['status'] in {'completed', 'failed', 'cancelled'}}
     if terminal != expected and not allow_incomplete:
@@ -189,13 +223,16 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
     paths = sorted(results.glob('*/result.json'))
     if not paths:
         raise ValueError('No completed result files; preserve batch/ledger evidence and analyze after at least one result exists')
-    report = build_report(paths, ledger_paths=(ledger_path,), expected_run_ids=sorted(expected),
+    report_paths: list[str | Path] = list(paths)
+    report = build_report(report_paths, ledger_paths=(ledger_path,), expected_run_ids=sorted(expected),
                           batch_status_paths=(status_path,) if status_path.exists() else ())
     if report['completion']['unexpected_result_run_ids']:
         raise ValueError('Unexpected results in pilot directory')
     ledger_bytes = ledger_path.read_bytes()
     ledger = json.loads(ledger_bytes)
     summary = {'protocol_path': str(protocol_path), 'protocol_sha256': sha256(protocol_path.read_bytes()).hexdigest(),
+               'generation_results': str(generation_results), 'measurement_results': str(results),
+               'measurement_schemas': sorted({json.loads(path.read_text()).get('measurement_schema', 'historical') for path in paths}),
                'expected_runs': len(expected), 'observed_results': len(report['runs']),
                'evaluated_context_implementation': str(Path(inspect.getfile(build_context)).resolve()),
                'terminal_tasks': len(terminal), 'partial': terminal != expected,
@@ -208,9 +245,10 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
     snapshot = output / 'ledger-snapshot.json'
     snapshot.write_bytes(ledger_bytes)
     write_report(report, output / 'metrics', plots=True)
-    sent = audit_sent_contexts([results], audit_dir, snapshot)
+    sent = audit_sent_contexts([generation_results], audit_dir, snapshot)
     write_audit(sent, output / 'sent-contexts')
     summary['sent_contexts'] = sent['summary']
+    summary['request_count_diagnostics'] = request_diagnostics(sent)
     summary['sent_context_components_local_tokens'] = {key: sum(row['components'][key]['local_tokens'] for row in sent['requests']) for key in ('source', 'support', 'dependency', 'scaffolding', 'history', 'tool', 'system', 'unknown')}
     if compare:
         spec = importlib.util.spec_from_file_location('elimination_comparison', Path(__file__).with_name('compare-elimination.py'))
@@ -245,6 +283,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--protocol', type=Path, default=Path('configs/module-elimination-dev-v2.json'))
     parser.add_argument('--results', type=Path, default=Path('artifacts/module-elimination-dev-v2'))
+    parser.add_argument('--generation-results', type=Path, help='Original checkpoints/status when results are canonical derived evaluations')
     parser.add_argument('--ledger', type=Path, default=Path('artifacts/api-budget.json'))
     parser.add_argument('--audit-dir', type=Path, default=Path('artifacts/api-calls'))
     parser.add_argument('--output', type=Path, required=True)
@@ -252,7 +291,7 @@ def main() -> None:
     parser.add_argument('--skip-comparison', action='store_true')
     args = parser.parse_args()
     result = run_analysis(args.protocol, args.results, args.ledger, args.audit_dir, args.output,
-                          args.allow_incomplete, not args.skip_comparison)
+                          args.allow_incomplete, not args.skip_comparison, args.generation_results)
     print(json.dumps({key: result[key] for key in ('expected_runs', 'observed_results', 'partial', 'campaign_spending', 'sent_contexts')}, indent=2))
 
 

@@ -108,6 +108,16 @@ class StaticDependencyProvider:
         else:
             signature = symbol
         nodes = list(ast.walk(node))
+        # Remove only actual AST docstring nodes. The same string may also be a
+        # behavior-relevant constant elsewhere and must remain in that case.
+        docstrings = {
+            id(item.body[0].value)
+            for item in nodes
+            if isinstance(item, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+            and item.body and isinstance(item.body[0], ast.Expr)
+            and isinstance(item.body[0].value, ast.Constant)
+            and isinstance(item.body[0].value.value, str)
+        }
         return DependencyRecord(
             module_path,
             symbol,
@@ -129,7 +139,8 @@ class StaticDependencyProvider:
                     if isinstance(n, ast.Raise)
                 }
             ),
-            sorted({ast.unparse(n) for n in nodes if isinstance(n, ast.Constant)}),
+            sorted({ast.unparse(n) for n in nodes
+                    if isinstance(n, ast.Constant) and id(n) not in docstrings}),
             sorted(
                 {
                     ast.unparse(n)

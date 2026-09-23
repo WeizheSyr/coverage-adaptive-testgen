@@ -13,7 +13,7 @@ Original paper numbers are trend references only. Prior release is preserved bel
 - [ ] Improve if needed using development evidence, then validate held-out modules.
 - [ ] Freeze formal protocol; update project/Vault memory and verified Git handoff.
 
-Status: frozen5fb88af passed202tests/4optional skips, Ruff/mypy in cleanworktree.36-run module development pilot running under canonical campaign.
+Status: v2 all36 complete. Actualadaptiveinput +11.46%; fixed-denominator report blocked by upstream future-flag mismatch. Correcting canonical coverage, replaying accepted prefixes, and repairing output dependencies before v3 pilot.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
 Code elimination means actual removal of original statements/regions. Callable selection,
@@ -57,3 +57,10 @@ See docs/IMPLEMENTATION_STATUS.md, docs/release-evidence.json and the dated inte
 V2 verification note: first integrated check187passed/4skipped; one new comparison fixture had positional ContextView arguments reversed, now corrected by owner. Full verification pending final source freeze.
 
 Second development check199passed/4skipped; finalizer correctly rejected a concurrent tracked-file change during replay. All owners are now frozen; rerun complete checks from a detached clean worktree before paid generation.
+
+## Evidence-driven v3 iteration (in progress)
+- [x] Trace extraadaptivecalls toactualtest/prompt/errors, retainfullcounterexamples.
+- [ ] Canonical source-derived universe andfail-closed generationguards verified.
+- [ ] Offlinecanonical remeasurement ofall36 withoutrewritinggenerationevents.
+- [ ] Boundedoutput prerequisites +no-token-expansion gate +commonauxiliaryfixes.
+- [ ] Freezev3 pilotbeforepaidgeneration; oldheldoutplan preservedunlaunched.

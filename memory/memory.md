@@ -3,7 +3,13 @@
 2026-09-23: Code elimination v2 goal active after v0.1.0 release. Read
 2026-09-23_code_elimination_v2.md, task_plan.md, docs/sent-context-audit.md and
 docs/legacy-comparison-audit.md. User specifically prioritizes legacy code
-elimination. Current implementation/pilot work is not yet a validated improvement.
+elimination. V2 completed36runs: adaptive actualinput +11.46% versusfull;
+no live efficiency improvement established. Canonical compiler-flag coverage fix
+and bounded output dependencies/no-expansion source selection are being verified.
+V3 design docs/module-elimination-v3-protocol.md declares60developmentruns, USD15
+summed ceilings under the same cumulativeUSD200ledger; not yet launched.
+Historical509module denominator verification below predates canonical-source-v2;
+do not assume it establishes the corrected universe for formal experiments.
 
 # Current status
 

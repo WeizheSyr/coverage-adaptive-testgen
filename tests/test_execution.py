@@ -146,3 +146,58 @@ def test_missing_isolation_never_falls_back(runner, monkeypatch):
     assert result.outcome == "infrastructure"
     assert "Bubblewrap" in result.stderr
     assert not result.coverage.covered
+
+
+@pytest.mark.parametrize("future", [False, True])
+def test_multiline_annotation_universe_is_fixed_before_import_and_execution(runner, future):
+    prefix = "from __future__ import annotations\n" if future else ""
+    source = prefix + (
+        "from typing import Generator\n"
+        "def values(\n"
+        "        value: int,\n"
+        ") -> Generator[int, None, None]:\n"
+        "    if value:\n"
+        "        yield value\n"
+        "    else:\n"
+        "        yield 0\n"
+    )
+    (runner.project_root / "annotated.py").write_text(source)
+    targets = ["annotated.py"]
+    initial = runner.probe(targets)
+    untouched = runner.run({"test_noimport.py": "def test_noimport(): assert True\n"}, targets)
+    imported = runner.run({"test_import.py": "import annotated\ndef test_import(): assert callable(annotated.values)\n"}, targets)
+    called = runner.stable_suite({"test_call.py": "from annotated import values\ndef test_call():\n    assert list(values(2)) == [2]\n    assert list(values(0)) == [0]\n"}, targets)
+    for result in (untouched, imported, called):
+        assert result.outcome == "passed", result.to_dict()
+        assert result.coverage.universe == initial.universe
+        assert result.details["measurement_schema"] == "canonical-source-v2"
+    assert not untouched.coverage.covered
+    assert imported.coverage.covered < called.coverage.covered
+    assert called.coverage.covered <= initial.universe
+    assert (runner.project_root / "annotated.py").read_text() == source
+    if not future:
+        annotation = Target("annotated.py", 4)
+        assert annotation in initial.universe
+        assert annotation in imported.coverage.covered
+        assert annotation in {Target(**t) for t in untouched.details["canonical_targets_absent_from_raw"]}
+
+
+def test_probe_compiles_without_evaluating_annotations_or_importing_source(runner):
+    source = "raise RuntimeError('must not import to probe')\ndef f(\n    x: missing_annotation,\n) -> int:\n    return x\n"
+    (runner.project_root / "dangerous.py").write_text(source)
+    initial = runner.probe(["dangerous.py"])
+    assert initial.universe and not initial.covered
+    result = runner.run({"test_import.py": "import dangerous\ndef test_x(): pass\n"}, ["dangerous.py"])
+    assert result.outcome == "collection"
+    assert result.coverage.universe == initial.universe
+    assert not result.coverage.covered
+
+
+def test_canonical_universe_respects_slipcover_project_exclusions(runner):
+    (runner.project_root / "pyproject.toml").write_text('[tool.slipcover]\nexclude-also = ["CUSTOM_IGNORE"]\n')
+    (runner.project_root / "excluded.py").write_text("def f():\n    return 1  # CUSTOM_IGNORE\n")
+    initial = runner.probe(["excluded.py"])
+    result = runner.run({"test_excluded.py": "from excluded import f\ndef test_x(): assert f() == 1\n"}, ["excluded.py"])
+    assert result.outcome == "passed", result.to_dict()
+    assert result.coverage.universe == initial.universe
+    assert Target("excluded.py", 2) not in initial.universe

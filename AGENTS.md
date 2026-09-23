@@ -32,3 +32,11 @@ For source-elimination comparisons use support_policy=shared_full so support and
 full-target dependency summaries are common; quantify auxiliary savings separately.
 Only actual sent contexts count toward realized reduction. Plans and gates are in
 docs/module-elimination-v2-protocol.md; preserve every offline/pilot iteration.
+
+V2 actual input increased despite local source savings. Current v3 protocol is
+docs/module-elimination-v3-protocol.md; do not describe development iterations as
+confirmation. Compact target coordinates and dependency docstring filtering are
+common auxiliary changes, separately accounted from original-statement deletion.
+Use canonical-source-v2 original-source compilation for new measurements. Legacy
+denominator migration is explicit via scripts/remeasure-canonical.py and preserves
+all raw generation records; never relax strict finalization or overwrite results.

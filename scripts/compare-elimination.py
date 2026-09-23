@@ -21,6 +21,15 @@ from adaptive_testgen.schema import ContextView, Coverage, Target
 STRATEGIES = ("full", "cfg", "legacy_backward", "adaptive")
 
 
+def decode_target_payload(text: str) -> list[dict[str, Any]]:
+    """Historical list and compact-v2 dict; works with frozen old core imports."""
+    value = json.loads(text)
+    if isinstance(value, list):
+        return value
+    return ([{"path": value["path"], "line": line, "end": None} for line in value["lines"]]
+            + [{"path": value["path"], "line": line, "end": end} for line, end in value["branches"]])
+
+
 def statement_counts(source: str, qualname: str | None, view: ContextView) -> dict[str, Any]:
     """Report original-coordinate evidence, never compare unparsed AST counts blindly."""
     target = analyze(source, qualname).target
@@ -157,13 +166,13 @@ def build_comparison(audit_path: Path) -> dict[str, Any]:
         if content is None:
             raise ValueError('Sent context reconstruction unexpectedly unavailable')
         target_json = content.split('Remaining original targets: ', 1)[1].split('\nModule/class support:', 1)[0]
-        missing = Coverage.from_dict({'universe': json.loads(target_json), 'covered': []}).universe
+        missing = Coverage.from_dict({'universe': decode_target_payload(target_json), 'covered': []}).universe
         qualname = saved.get('active_target', {}).get('qualname', config.get('qualname'))
         # Full equality audit provides actual active-prompt and retained-history frequencies separately.
         active = sum(row['run_id'] == run_id and row['active_context_index'] == index for row in requests)
         occurrences = sum(sum(indices == [index] for indices in row['context_indices_in_history']) for row in requests if row['run_id'] == run_id)
         state_key = sha256(json.dumps({'source_hash': saved['view']['source_hash'], 'qualname': qualname,
-                                      'missing': json.loads(target_json)}, sort_keys=True).encode()).hexdigest()
+                                      'missing': decode_target_payload(target_json)}, sort_keys=True).encode()).hexdigest()
         for result in compare_state(source, qualname, missing, config['target_file'], historical):
             rows.append({**result, 'run_id': run_id, 'context_index': index, 'context_creation_round': historical['generation_round'],
                          'phase': 'initial' if index == 0 else 'after_gain', 'module': config['target_file'],

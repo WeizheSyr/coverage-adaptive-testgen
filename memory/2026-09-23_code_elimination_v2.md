@@ -44,3 +44,30 @@ in threedevelopment SUTs; running5fb88af remains immutable. Separate corrected
 freeze required forheldout. See docs/context-edgecase-review.md.
 Analysis helper scripts record actually imported library paths/hashes so explicit
 frozenPYTHONPATH counterfactuals cannot be mislabeled as currentmain implementation.
+
+Development v2 complete36/36. Frozen5fb88af context-only report:
+artifacts/reports/module-elimination-dev-v2-context-only.205actualrequests;
+adaptive62 vsfull43,193624 vs173709knowninputtokens (+11.46%). Matchedpostgain
+sourcecounterfactual saves17.14%, completepayload5.01%; notend-to-end efficacy.
+
+Strictreport refused ALL12flutils cases:initialuniverse228 vsfinal230,adding
+annotationlines55/132. RootcauseSlipCoverunseen-source compile inherits future
+annotations whileactualimportdoesnot. Originalrawfinalcoverage unaltered; correct
+canonical-source-v2 Runner andexplicitprefix/finalremeasurement inprogress.
+Generationnowgetsfail-closed denominator checks atinitial/candidate/admission/final.
+
+Evidence-specific nextmethodrepair: omittedrex/r construction causesactualslug/
+snakegenerationerrors. Boundedoutputdependency/effectclosure retainsnecessary
+valueswithincriterionpredecessor/descendantregion; stillprunesbump_versionsiblings.
+Commonall-arm optimizations:compacttargetJSON pathonce andAST-docstring-only removal
+fromdependencyconstants. These auxiliarysavings mustnotbe labeledcode elimination.
+HeldoutNOTlaunched;4befa99 candidatepassed217tests butsupersededbymeasurementfix.
+
+V3 bounded closure/source-token gate passes scoped67tests (one opt-in integration
+skipped); common compactcoordinates/docstringfilter appliedtoALLarms. Historical
+selected-context offlinecomparison:17/112contexts reduced,zerosourceexpansions;
+postgain modulemacro source12.392%lower,whole serializedrequest3.591%lower.
+These are local counterfactuals,NOTprovider/live savings. New60run/5repeat matrix
+configs/module-elimination-dev-v3.json anddocs/module-elimination-v3-protocol.md
+declaredbeforev3generation. Canonicalreplayhelper audited36checkpoints/109accepted
+prefixes; requiresactualRunnermeasurement_schema andcleanfreezebefore362replays.

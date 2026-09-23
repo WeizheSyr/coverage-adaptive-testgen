@@ -48,8 +48,8 @@ async def test_module_active_callable_moves_after_gain_and_retains_shared_suite(
     assert contexts[1]["view"]["fallback_reason"] is None
     second_prompt = model.requests[1]["messages"][1]["content"]
     assert "Target: second@6" in second_prompt
-    assert "\"line\": 7" in second_prompt
-    assert "\"line\": 2" not in second_prompt
+    assert '"lines":[7]' in second_prompt
+    assert '"lines":[2' not in second_prompt
     coverage = Coverage.from_dict(result["coverage"])
     assert coverage.rates() == {"line": 1.0, "branch": 1.0}
     assert {Target("subject.py", 2, 3), Target("subject.py", 2, 4), Target("subject.py", 7)} <= coverage.covered
