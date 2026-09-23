@@ -1,9 +1,9 @@
 # Formal v5 protocol
 
-Status: finalization candidate. All source/environment/capacity preparation has
-passed; the locked method's 60-run held-out validation is still running. The
-external sealing receipt, final launch manifest and completed held-out decision
-will establish the actual freeze. No formal paid generation has started.
+Status: unsealed candidate; V5 held-out validation failed coverage and actual
+code-elimination gates after all60runs. Preparatory source/environment/capacity
+checks pass but do not establish method effectiveness. Continue method development
+and revise this candidate before any final freeze. No formal paid generation has started.
 
 ## Research questions and treatment
 

@@ -72,3 +72,8 @@ all56execution and96initialpayload checks pass. Olddrafts/environments stay
 preserved. Seal only with all60originalheldout IDs and exactmethod/protocol/
 analysis/evidence hashes; use scripts/seal-formal-protocol.py. Formal paid work
 is not launched by preparatory checks or by protocol sealing.
+
+V5 heldout60 is complete and FAILED coverage and actualcodeelimination gates.
+Read docs/module-elimination-heldout-v5-decision.md before further work. No seal.
+Alladaptive sentheldout views deletezerooriginalstatementheads; do not attribute
+inputpass to elimination. Subsequent tuning onthese6modules is development.

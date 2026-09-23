@@ -13,7 +13,10 @@ Original paper numbers are trend references only. Prior release is preserved bel
 - [ ] Improve if needed using development evidence, then validate held-out modules.
 - [ ] Freeze formal protocol; update project/Vault memory and verified Git handoff.
 
-Status: v2 all36 canonically remeasured;109acceptedprefixesverified. V3all60complete:
+Status: V5 heldout60 completed; coverage and genuine elimination gates FAIL.
+Do not seal. Diagnose and improve; subsequent use of heldout is development.
+
+Historical progression: v2 all36 canonically remeasured;109acceptedprefixesverified. V3all60complete:
 actualsourcegatepasses13.66%ownpostgain,butinputgatefails robustly(+1.634–4.563%
 modulemacroinputbounds). V4renderer-only improvement keepsgraph/statementproposals
 fixed,selects55vs20of142historicalcontextswith genuinepruning. Protocol60runs,
@@ -21,8 +24,9 @@ concurrency1,hashedmethodorder declaredbeforepaidgeneration. Clean20bbfb6verifie
 243tests/7optionalskips;v4paid60runpilotcomplete artifacts/module-elimination-dev-v4.
 V4sourcegatepasses19.06%, inputgatefails[1.012663,1.026557], coveragepasses.
 V5commonstaticdependencybindingfix frozen91845ac,280tests/7optionalskips;
-108initialcapacitycheckspass;60paidrunsactive(serial). No history/scopefilter changes.
-Heldoutgenerationnotlaunched;all3canonical/importpreflightspassed.
+108initialcapacitycheckspass;60developmentrunscomplete, all declared gates pass.
+No history/scopefilter changes. Heldout60 now running unchanged91845ac after
+6canonical execution/12capacity checks; final formal tooling4b67097 is verified.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
 Code elimination means actual removal of original statements/regions. Callable selection,

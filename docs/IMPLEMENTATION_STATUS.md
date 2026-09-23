@@ -2,7 +2,10 @@
 
 The M0–M6 delivery below is a preserved release milestone. Current development is
 on `feat/code-elimination-v2`: v5 method91845ac passed the three development gates
-and entered fixed held-out validation (60 cells, protocol1ea7f02). See
+but FAILED the completed fixed held-out validation (60 cells, protocol1ea7f02).
+Input passes, coverage and actual-source-elimination fail; adaptive deleteszero
+originalstatementheads in heldout sentviews. Continue development; do not seal.
+See [heldout decision](module-elimination-heldout-v5-decision.md),
 [module-elimination-v5-decision.md](module-elimination-v5-decision.md) and the
 [actual code-elimination example](code-elimination-v5-worked-example.md).
 
@@ -10,7 +13,8 @@ Final tooling freeze4b67097 passes353tests/3artifact-only skips, Ruff and mypy,
 including actual canonical and nativeCoverUp sandbox integration. The shared
 Thonny compatibility issue was corrected in two preserved Conda clones; final
 56execution checks and96initialpayload checks all pass. The480-cell protocol
-awaits complete held-out analysis and sealing; no formal generation has started.
+remains an unsealed candidate pending further method development; no formal
+generation has started. Preparatory correctness checks do not establish efficacy.
 
 ---
 

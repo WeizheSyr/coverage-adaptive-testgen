@@ -234,3 +234,17 @@ freshoutput artifacts/reports/module-elimination-heldout-v5. Do notrunanother
 analysisintothesameoutput orresumepaidrunswithmainmutablecode.
 V5actualcodeexample docs/code-elimination-v5-worked-example.md preserves
 actual39→31heads vscontrolledlegacycounterfactual39→19atsamestate.
+
+## V5 held-out outcome: failed, do not seal
+
+All60 original IDs completed at frozen91845ac. Report:
+artifacts/reports/module-elimination-heldout-v5/gate-audit.json.
+Independent audit verifies459request joins. Input adaptive/fullbounds
+[0.9334489108,0.9764208745] pass, but line/branch differences
+-6.913757/-7.047491pp fail5pp tolerance. Ownpostgain source reduction
+1.6055% fails10%;32adaptivecontexts/114requests,3shorterviews allformat-only,
+zero original statement heads deleted. Adaptive/legacyinputratio1.1339446.
+V5 is not accepted for formal sealing. Preserve all evidence; diagnose black
+parser zero-accepted failures and elimination closure independently. Any further
+changes using this set are development; it cannot remain untouched confirmation.
+Formal480 candidate and preflights remain preparatory, no paid formal launch.

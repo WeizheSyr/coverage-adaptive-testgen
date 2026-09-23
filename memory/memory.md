@@ -1,3 +1,12 @@
+# Latest decision: V5 held-out failed
+
+60/60 heldout complete; input gate passes but coverage and actual code-elimination
+gates fail. No original statement deletion in heldout adaptive sentcontexts;
+source reduction1.6055% is format-only. Adaptive/legacyinputratio1.133945.
+Do not seal formal protocol. Continue general method diagnosis/improvement;
+this heldout now becomes development evidence for any subsequent tuning.
+See memory/2026-09-23_code_elimination_v2.md and final heldout gate report.
+
 # Latest active work
 
 2026-09-23: Code elimination v2 goal active after v0.1.0 release. Read
