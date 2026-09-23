@@ -11,13 +11,36 @@
   "model_identity": "gpt-6-luna:none",
   "unit": "whole_original_module",
   "mechanism_variants": [
-    {"name": "full-retain-prefetch", "strategy": "full", "history": "retain", "dependencies": "prefetch"},
-    {"name": "full-reset-prefetch", "strategy": "full", "history": "reset", "dependencies": "prefetch"},
-    {"name": "cfg-retain-prefetch", "strategy": "cfg", "history": "retain", "dependencies": "prefetch"},
-    {"name": "cfg-reset-prefetch", "strategy": "cfg", "history": "reset", "dependencies": "prefetch"}
+    {
+      "name": "full-retain-prefetch",
+      "strategy": "full",
+      "history": "retain",
+      "dependencies": "prefetch"
+    },
+    {
+      "name": "full-reset-prefetch",
+      "strategy": "full",
+      "history": "reset",
+      "dependencies": "prefetch"
+    },
+    {
+      "name": "cfg-retain-prefetch",
+      "strategy": "cfg",
+      "history": "retain",
+      "dependencies": "prefetch"
+    },
+    {
+      "name": "cfg-reset-prefetch",
+      "strategy": "cfg",
+      "history": "reset",
+      "dependencies": "prefetch"
+    }
   ],
   "independent_repeats": 3,
-  "independent_usd_budgets": [0.01, 0.03],
+  "independent_usd_budgets": [
+    0.01,
+    0.03
+  ],
   "max_rounds": 20,
   "max_calls": 40,
   "max_tokens": 100000,
@@ -32,5 +55,12 @@
   "proposed_sum_run_usd_ceilings": 244.32,
   "current_authorization_scope": "$200 cumulative implementation and verification pilot, not this formal campaign",
   "budget_warning": "Small per-run budgets may reject the first request reservation for long modules. Keep those run outcomes; do not silently remove them.",
-  "formal_launch_gate": "A separately authorized campaign, verified frozen code/config/model/pricing, and current budget headroom are required before changing dry_run_only. This file grants no authority."
+  "formal_launch_gate": "A separately authorized campaign, verified frozen code/config/model/pricing, and current budget headroom are required before changing dry_run_only. This file grants no authority.",
+  "module_complexity_rule": {
+    "population": "all methods in the frozen manifest extraction, including nested and async methods",
+    "complex": "at least one manifested method has stratum complex (decision proxy >=10 or source span >=50)",
+    "ordinary": "at least one manifested method and none are complex",
+    "no_callable": "zero manifested methods",
+    "timing": "declared before formal module experiment; not inferred from formal outcomes"
+  }
 }

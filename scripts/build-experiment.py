@@ -78,6 +78,7 @@ def build_matrix(manifest: dict[str, Any], protocol: dict[str, Any], *, source_d
         raise ValueError("Mechanism variant names are not unique")
     runs: list[dict[str, Any]] = []
     provenance = []
+    target_metadata = []
     ids = set()
     for target in selected:
         validation = target["runtime_validation"]
@@ -90,6 +91,14 @@ def build_matrix(manifest: dict[str, Any], protocol: dict[str, Any], *, source_d
         if not project_root.is_relative_to(original_root) or not original_file.is_relative_to(project_root):
             raise ValueError("Source mapping escapes pinned project")
         target_file = str(original_file.relative_to(project_root))
+        methods = target.get("methods", [])
+        if any(method.get("stratum") not in {"complex", "ordinary"} for method in methods):
+            raise ValueError("Manifest contains unrecognized method complexity labels")
+        module_stratum = "no_callable" if not methods else "complex" if any(method["stratum"] == "complex" for method in methods) else "ordinary"
+        target_metadata.append({"project": str(project_root), "target_file": target_file,
+                                "qualname": None, "target_id": target["target_id"],
+                                "labels": {"complexity": module_stratum, "suite": target["suite"],
+                                           "benchmark_project": target["project"]}})
         environment = validation["environment"]
         python = (conda_envs / environment / "bin/python").resolve()
         if verify_files:
@@ -119,7 +128,7 @@ def build_matrix(manifest: dict[str, Any], protocol: dict[str, Any], *, source_d
                     runs.append(values)
                     provenance.append({"config_sha256": run_id, "target_id": target["target_id"],
                                        "suite": target["suite"], "project": target["project"],
-                                       "variant": variant["name"], "environment": environment,
+                                       "variant": variant["name"], "environment": environment, "module_stratum": module_stratum,
                                        "original_project_root": str(original_root), "original_target_file": target["file"],
                                        "source_root": source_root, "source_sha256": target["source_sha256"],
                                        "target_universe_sha256": validation.get("target_universe_sha256"),
@@ -133,7 +142,8 @@ def build_matrix(manifest: dict[str, Any], protocol: dict[str, Any], *, source_d
             "budgets_usd": [float(budget) for budget in budgets_decimal], "run_count": len(runs),
             "required_sum_run_usd_ceilings": float(ceiling),
             "initial_suite": "empty_for_every_independent_run; no generated-test or history reuse",
-            "budget_warning": protocol["budget_warning"], "runs": runs, "run_provenance": provenance}
+            "budget_warning": protocol["budget_warning"], "module_complexity_rule": protocol.get("module_complexity_rule"),
+            "target_metadata": target_metadata, "runs": runs, "run_provenance": provenance}
 
 
 def main() -> None:

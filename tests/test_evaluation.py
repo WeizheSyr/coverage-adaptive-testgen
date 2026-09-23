@@ -172,7 +172,7 @@ def test_repair_validity_denominators_and_safe_exports(tmp_path):
     assert validity["by_stage"]["format_repair"]["outcomes"] == {"assertion": 1}
     assert validity["by_stage"]["runtime_repair"]["outcomes"] == {"passed": 1}
     outputs = write_report(report, tmp_path / "report")
-    assert len(outputs) == 3
+    assert len(outputs) == 4
     assert (tmp_path / "report" / "runs.csv").read_text().startswith("run_id,")
     with pytest.raises(FileExistsError):
         write_report(report, tmp_path / "report")
@@ -191,3 +191,95 @@ def test_module_names_are_target_identity_not_separate_protocol(tmp_path):
     report = build_report(paths)
     assert len(report["paired"]) == 1
     assert report["paired"][0]["line"]["project_n"] == 2
+
+
+def test_repeat_variability_is_within_fixed_task_and_preserves_missingness(tmp_path):
+    paths = []
+    for repeat, covered in enumerate([0, 2, 4]):
+        path = tmp_path / str(repeat) / "result.json"
+        result(path, "p1", "cfg", covered, repeat=repeat)
+        paths.append(path)
+    path = tmp_path / "single/result.json"
+    result(path, "p2", "cfg", 1)
+    paths.append(path)
+    report = build_report(paths)
+    cells = {cell["project"]: cell for cell in report["repeat_variability"]}
+    metric = cells["p1"]["metrics"]["line_rate"]
+    assert metric["n"] == 3 and metric["mean"] == 0.5
+    assert metric["sample_sd"] == 0.5
+    assert metric["median"] == 0.5 and metric["min"] == 0 and metric["max"] == 1
+    assert [observation["repeat"] for observation in metric["observations"]] == [0, 1, 2]
+    assert cells["p2"]["metrics"]["line_rate"]["sample_sd"] is None
+    assert cells["p1"]["metrics"]["branch_rate"]["n"] == 0
+    assert len(cells["p1"]["metrics"]["branch_rate"]["excluded"]) == 3
+    assert cells["p1"]["metrics"]["actual_usd"]["mean"] is None
+    write_report(report, tmp_path / "report")
+    assert "sample_sd" in (tmp_path / "report/repeat_variability.csv").read_text()
+
+
+def test_registered_zero_request_run_has_evidenced_zero_cost(tmp_path):
+    path = tmp_path / "result.json"
+    value = result(path, "p1", "cfg", 0)
+    ledger_path = tmp_path / "ledger.json"
+    ledger = BudgetLedger(ledger_path, 1)
+    ledger.configure_run(value["run_id"], max_usd=0.001, max_calls=1, max_tokens=100, wall_seconds=10)
+    report = build_report([path], ledger_paths=(ledger_path,))
+    cost = report["runs"][0]["cost"]
+    assert cost["actual_usd"] == 0 and cost["reserved_usd"] == 0
+    assert cost["calls"] == 0 and cost["cost_na_reason"] is None
+    assert "registered" in cost["zero_request_evidence"]
+    assert report["repeat_variability"][0]["metrics"]["actual_usd"]["mean"] == 0
+
+
+def test_generic_labels_support_predeclared_subgroup_comparison(tmp_path):
+    paths = []
+    for project in ["p1", "p2"]:
+        for variant in ["full", "cfg"]:
+            path = tmp_path / f"{project}-{variant}.json"
+            result(path, project, variant, 2)
+            paths.append(path)
+    report = build_report(paths, target_metadata={("p1", "sut.py", "f"): {"complexity": "complex"},
+                                                   ("p2", "sut.py", "f"): {"complexity": "ordinary"}})
+    assert {group["value"] for group in report["subgroups"]} == {"complex", "ordinary"}
+    for group in report["subgroups"]:
+        assert group["runs"] == 2 and len(group["summaries"]) == 2
+        assert group["paired"][0]["line"]["project_n"] == 1
+        assert group["unlabelled_run_ids"] == []
+
+
+def test_missing_tasks_remain_separate_from_observed_metric_rows(tmp_path):
+    path = tmp_path / "result.json"
+    value = result(path, "p1", "cfg", 1)
+    status = tmp_path / "batch-status.json"
+    status.write_text(json.dumps([{"task_id": value["run_id"], "status": "completed"},
+                                  {"task_id": "failed-run", "status": "failed", "error_type": "ValueError"}]))
+    report = build_report([path], expected_run_ids=[value["run_id"], "failed-run", "absent-run"],
+                          batch_status_paths=(status,))
+    completion = report["completion"]
+    assert completion["checked"] and completion["expected_count"] == 3
+    assert len(report["runs"]) == 1 and report["summaries"][0]["runs"] == 1
+    missing = {row["run_id"]: row for row in completion["missing_results"]}
+    assert missing["failed-run"]["reason"] == "task_failed_before_result"
+    assert missing["failed-run"]["error_type"] == "ValueError"
+    assert missing["absent-run"]["reason"] == "no_result_file"
+    assert build_report([path])["completion"]["checked"] is False
+
+
+def test_incomparable_wall_proxy_preserves_evidence_but_excludes_time_statistics(tmp_path):
+    path = tmp_path / "result.json"
+    value = result(path, "p1", "cfg", 2)
+    value.update(wall_time_comparable=False, wall_time_source="terminal_audit_mtime_proxy",
+                 timing_scope="offline_recovered", initialization_seconds=None)
+    path.write_text(json.dumps(value))
+    ledger_path = tmp_path / "ledger.json"
+    ledger = BudgetLedger(ledger_path, 1)
+    ledger.configure_run(value["run_id"], max_usd=0.001, max_calls=1, max_tokens=100, wall_seconds=10)
+    report = build_report([path], ledger_paths=(ledger_path,))
+    row = report["runs"][0]
+    assert row["wall_seconds"] == 2 and row["wall_time_comparable"] is False
+    assert row["wall_time_source"] == "terminal_audit_mtime_proxy"
+    metrics = report["repeat_variability"][0]["metrics"]
+    assert metrics["wall_seconds"]["n"] == 0
+    assert metrics["wall_seconds"]["excluded"][0]["reason"] == "incomparable_wall_time"
+    assert metrics["actual_usd"]["mean"] == 0
+    assert metrics["line_rate"]["mean"] == 0.5

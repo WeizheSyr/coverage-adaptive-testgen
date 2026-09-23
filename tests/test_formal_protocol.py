@@ -17,6 +17,7 @@ def sample_manifest():
             "targets": [{"project": "demo", "suite": "CM", "module": "demo." + name,
                          "file": f"lib/demo/{name}.py", "source_root": "lib", "source_sha256": "a" * 64,
                          "target_id": f"CM:demo:demo.{name}",
+                         "methods": [{"stratum": "complex"}] if name == "first" else [],
                          "runtime_validation": {"passed": True, "stable_target_universe": True,
                                                 "environment": "demo-env", "target_universe_sha256": "b" * 64}}
                         for name in ["first", "second"]]}
@@ -40,6 +41,7 @@ def test_matrix_whole_modules_unique_independent_and_correct_budget(tmp_path):
         assert run["max_rounds"] == 20 and run["max_calls"] == 40 and run["wall_seconds"] == 600
     assert matrix["dry_run_only"] and matrix["requires_separate_authorization"]
     assert not matrix["formal_run_started"]
+    assert [item["labels"]["complexity"] for item in matrix["target_metadata"]] == ["complex", "no_callable"]
 
 
 def test_subset_budget_does_not_authorize_launch(tmp_path):
@@ -82,3 +84,13 @@ def test_ledger_inspection_never_creates_or_mutates_ledger(tmp_path):
     assert not result["ledger_created_or_modified"]
     assert ledger.read_bytes() == before
     assert not ledger.with_suffix(".lock").exists()
+
+
+def test_module_stratum_uses_all_manifested_methods_and_explicit_empty_group(tmp_path):
+    manifest = sample_manifest()
+    manifest["targets"][0]["methods"] = [{"stratum": "ordinary"}, {"stratum": "complex"}]
+    manifest["targets"][1]["methods"] = [{"stratum": "ordinary"}]
+    matrix = builder.build_matrix(manifest, protocol(), source_directory=tmp_path,
+                                  conda_envs=tmp_path, verify_files=False)
+    assert [item["labels"]["complexity"] for item in matrix["target_metadata"]] == ["complex", "ordinary"]
+    assert all(item["qualname"] is None for item in matrix["target_metadata"])

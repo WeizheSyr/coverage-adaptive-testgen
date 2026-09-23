@@ -26,7 +26,7 @@ emits a new immutable JSON path with `dry_run_only: true`,
 `requires_separate_authorization: true` and `launch_authorized: false`. These
 remain true even for cheaper subsets.
 
-The completed generation check is `artifacts/benchmarks/formal-proposed-v1.json`:
+The completed generation check is `artifacts/benchmarks/formal-proposed-v2.json` (v1 preserved):
 509 modules, 12,216 configurations, $244.32 summed ceilings. It has not been run.
 The file snapshots current implementation ledger headroom using read-only JSON
 access. Charged usage and reservations for pending/unknown calls both reduce
@@ -72,6 +72,23 @@ silently discard. The formal pilot may motivate revised budgets, but changes
 must be versioned before formal outcomes are interpreted. $244.32 is the sum of
 per-run ceilings; provider billing anomalies or unknown calls remain separately
 visible in the durable ledger rather than being concealed by the plan.
+
+## Predeclared module complexity labels
+
+The frozen method extraction includes all manifested methods, including nested
+and async callables. A method is complex when its cyclomatic-complexity proxy is
+at least 10 **or** its source span is at least 50 lines. A module is `complex` if
+any manifested method is complex, `ordinary` if it has methods but none complex,
+and `no_callable` if no methods were extracted. These rules precede formal
+outcomes; `no_callable` modules remain in the matrix.
+
+The generated plan's `target_metadata` is one record per selected module:
+`{project, target_file, qualname, target_id, labels}`. Coordinates use the same
+rebased project root and target file as RunConfig; `qualname` is null. Labels
+include `complexity`, `suite`, and `benchmark_project`. Reporting joins records
+on `(project, target_file, qualname)` and passes each `labels` dictionary to
+`build_report(target_metadata=...)`. Every run's provenance also records its
+module stratum. Missing result reconciliation uses all planned run IDs.
 
 ## Subsets and alternative budget proposals
 

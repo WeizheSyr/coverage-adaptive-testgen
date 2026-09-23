@@ -8,9 +8,10 @@ import json
 import math
 import random
 from collections import Counter, defaultdict
+from collections.abc import Sequence
 from hashlib import sha256
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median, stdev
 from typing import Any
 
 from adaptive_testgen.schema import SCHEMA_VERSION, Coverage, stable_hash
@@ -64,12 +65,15 @@ def _usage_cost(usage: dict[str, Any], prices: dict[str, Any]) -> float:
 
 def _accounting(ledger_paths: list[Path], audit_dirs: list[Path]) -> dict[str, dict[str, Any]]:
     requests: dict[str, dict[str, Any]] = {}
+    registered_runs: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for path in ledger_paths:
         ledger = _load(path)
         if ledger.get("signature") != stable_hash(
             {"limits": ledger["limits"], "prices": ledger["prices"]}
         ):
             raise ValueError(f"Ledger signature mismatch: {path}")
+        for run_id in ledger.get("runs", {}):
+            registered_runs[run_id].append({"path": str(path), "prices": ledger["prices"]})
         for request_id, row in ledger["requests"].items():
             if request_id in requests:
                 raise ValueError(f"Duplicate ledger request id: {request_id}")
@@ -131,6 +135,16 @@ def _accounting(ledger_paths: list[Path], audit_dirs: list[Path]) -> dict[str, d
             },
             "source_paths": sorted({r.get("ledger_path") or r["audit_path"] for r in rows}),
         }
+    for run_id, ledgers in registered_runs.items():
+        if run_id not in result:
+            result[run_id] = {
+                "actual_usd": 0.0, "reserved_usd": 0.0, "cost_na_reason": None,
+                "calls": 0, "unknown_calls": 0, "input_tokens_known": 0, "output_tokens_known": 0,
+                "requests_with_usage": 0, "calls_by_purpose": {},
+                "price_snapshots": {stable_hash(item["prices"]): item["prices"] for item in ledgers},
+                "source_paths": sorted({item["path"] for item in ledgers}),
+                "zero_request_evidence": "Run registered in supplied ledger with no request records",
+            }
     return result
 
 
@@ -262,6 +276,11 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
         "stop_reason": result["stop_reason"],
         "accepted_count": accepted,
         "wall_seconds": _nonnegative(result["wall_seconds"], "wall seconds"),
+        "wall_time_comparable": result.get("wall_time_comparable", True),
+        "wall_time_source": result.get("wall_time_source", "recorded_run_timer"),
+        "timing_scope": result.get("timing_scope"),
+        "initialization_seconds": result.get("initialization_seconds"),
+        "wall_overrun_seconds": result.get("wall_overrun_seconds"),
         "validity": _validity(result["candidates"]),
         "cost": accounting.get(
             result["run_id"],
@@ -411,6 +430,60 @@ def _paired(rows: list[dict[str, Any]], seed: int, samples: int) -> list[dict[st
     return reports
 
 
+def _repeat_variability(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Descriptive variation within a fixed task/variant/budget, never across candidates."""
+    groups: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        key = tuple(row[name] for name in ("protocol_id", "variant_id", "project", "target_file", "qualname", "budget"))
+        groups[key].append(row)
+    reports = []
+    for key, members in sorted(groups.items(), key=lambda item: str(item[0])):
+        members.sort(key=lambda row: row["repeat"])
+        if len({row["repeat"] for row in members}) != len(members):
+            raise ValueError("Duplicate repeat ID within task/variant/budget")
+        for field in ("project_fingerprint", "environment_fingerprint", "universe_fingerprint",
+                      "initial_fingerprint", "initial_suite_fingerprint", "generator_fingerprint"):
+            if len({row[field] for row in members}) > 1:
+                raise ValueError(f"Conflicting repeat input {field}: {key}")
+        metrics: dict[str, Any] = {}
+        for metric in ("line_rate", "branch_rate", "actual_usd", "wall_seconds", "candidate_execution_validity"):
+            observations = []
+            excluded = []
+            for row in members:
+                reason = None
+                if metric in {"line_rate", "branch_rate"}:
+                    kind = metric.removesuffix("_rate")
+                    value, reason = row[kind]["rate"], row[kind]["na_reason"]
+                elif metric == "actual_usd":
+                    value = row["cost"]["actual_usd"]
+                    reason = row["cost"].get("cost_na_reason")
+                    if row["cost"].get("unknown_calls"):
+                        value, reason = None, "unknown_or_pending_spend"
+                elif metric == "candidate_execution_validity":
+                    value = row["validity"][metric]
+                    reason = row["validity"]["validity_na_reason"]
+                else:
+                    value = row[metric]
+                    if metric == "wall_seconds" and not row["wall_time_comparable"]:
+                        value, reason = None, "incomparable_wall_time"
+                if value is None:
+                    excluded.append({"run_id": row["run_id"], "repeat": row["repeat"], "reason": reason})
+                else:
+                    observations.append({"run_id": row["run_id"], "repeat": row["repeat"], "value": value})
+            values = [item["value"] for item in observations]
+            metrics[metric] = {"n": len(values), "mean": mean(values) if values else None,
+                               "sample_sd": stdev(values) if len(values) >= 2 else None,
+                               "median": median(values) if values else None,
+                               "min": min(values) if values else None, "max": max(values) if values else None,
+                               "sd_na_reason": None if len(values) >= 2 else "fewer_than_two_observed_repeats",
+                               "observations": observations, "excluded": excluded}
+        reports.append({**dict(zip(("protocol_id", "variant_id", "project", "target_file", "qualname", "budget"), key, strict=True)),
+                        "repeat_ids": [row["repeat"] for row in members], "run_count": len(members),
+                        "labels": members[0].get("labels", {}), "metrics": metrics,
+                        "scope": "Descriptive independent-run repeat variation within fixed task/variant/budget; no candidate-level replication"})
+    return reports
+
+
 def build_report(
     result_paths: list[str | Path],
     *,
@@ -419,6 +492,9 @@ def build_report(
     expected_hashes: dict[str, str] | None = None,
     seed: int = 0,
     bootstrap_samples: int = 2000,
+    target_metadata: dict[tuple[str, str, str | None], dict[str, str]] | None = None,
+    expected_run_ids: Sequence[str] | None = None,
+    batch_status_paths: tuple[str | Path, ...] = (),
 ) -> dict[str, Any]:
     if bootstrap_samples < 100:
         raise ValueError("At least 100 bootstrap samples required")
@@ -444,9 +520,46 @@ def build_report(
         if result["run_id"] in run_ids:
             raise ValueError(f"Duplicate run id: {result['run_id']}")
         run_ids.add(result["run_id"])
-        rows.append(_row(result, path, accounting))
+        row = _row(result, path, accounting)
+        key = (row["project"], row["target_file"], row["qualname"])
+        row["labels"] = dict((target_metadata or {}).get(key, {}))
+        if any(not isinstance(name, str) or not isinstance(value, str) for name, value in row["labels"].items()):
+            raise ValueError("Target labels must map strings to strings")
+        rows.append(row)
     rows.sort(key=lambda r: r["run_id"])
+    task_statuses: dict[str, dict[str, Any]] = {}
+    for status_path in batch_status_paths:
+        records = json.loads(Path(status_path).read_text())
+        if not isinstance(records, list):
+            raise ValueError("Batch status must be a list of task records")
+        for record in records:
+            task_id = record.get("task_id")
+            if not isinstance(task_id, str) or not task_id or record.get("status") not in {"completed", "failed", "pending", "running", "cancelled"}:
+                raise ValueError("Invalid batch task status record")
+            if task_id in task_statuses:
+                raise ValueError(f"Duplicate batch task id; supply only one status snapshot: {task_id}")
+            task_statuses[task_id] = {"status": record["status"], "error_type": record.get("error_type"),
+                                      "path": str(status_path)}
+    expected = set(expected_run_ids) if expected_run_ids is not None else set(task_statuses)
+    if expected_run_ids is not None and (len(expected) != len(expected_run_ids) or any(not isinstance(run_id, str) or not run_id for run_id in expected)):
+        raise ValueError("Expected run IDs must be unique nonempty strings")
+    completion_checked = expected_run_ids is not None or bool(batch_status_paths)
+    missing_results = []
+    for run_id in sorted(expected - run_ids):
+        status = task_statuses.get(run_id, {})
+        missing_results.append({"run_id": run_id, "reason": "task_failed_before_result" if status.get("status") == "failed"
+                                else "completed_status_missing_result_file" if status.get("status") == "completed"
+                                else "no_result_file", "scheduler_status": status.get("status"),
+                                "error_type": status.get("error_type"), "batch_status_path": status.get("path")})
+    completion = {"checked": completion_checked, "expected_count": len(expected) if completion_checked else None,
+                  "provided_result_count": len(rows), "missing_results": missing_results,
+                  "unexpected_result_run_ids": sorted(run_ids - expected) if completion_checked else [],
+                  "scheduler_failures": [{"run_id": run_id, **record} for run_id, record in sorted(task_statuses.items()) if record["status"] == "failed"],
+                  "scheduler_ids_outside_expected": sorted(set(task_statuses) - expected) if expected_run_ids is not None else [],
+                  "scope": "Missing tasks are separate evidence records, never fabricated coverage/cost rows"}
     recommendations = []
+    if missing_results:
+        recommendations.append(f"{len(missing_results)} expected runs lack result files; retain and investigate task failure/missing-output records before complete-matrix claims.")
     invalid = sum(not row["valid"] for row in rows)
     unknown = sum((row["cost"].get("unknown_calls") or 0) for row in rows)
     if invalid:
@@ -480,12 +593,23 @@ def build_report(
         recommendations.append(
             "Fewer than two projects: project-cluster confidence intervals are unavailable."
         )
+    subgroups = []
+    for label in sorted({name for row in rows for name in row["labels"]}):
+        for value in sorted({row["labels"][label] for row in rows if label in row["labels"]}):
+            subset = [row for row in rows if row["labels"].get(label) == value]
+            subgroups.append({"label": label, "value": value, "runs": len(subset),
+                              "summaries": _aggregate(subset), "paired": _paired(subset, seed, bootstrap_samples),
+                              "unlabelled_run_ids": [row["run_id"] for row in rows if label not in row["labels"]]})
     return {
         "schema_version": 1,
         "inputs": len(rows),
         "runs": rows,
+        "completion": completion,
         "summaries": _aggregate(rows),
         "paired": _paired(rows, seed, bootstrap_samples),
+        "repeat_variability": _repeat_variability(rows),
+        "subgroups": subgroups,
+        "label_scope": "Caller-provided target labels; thresholds must be predefined externally, not inferred from outcomes",
         "bootstrap": {
             "seed": seed,
             "samples": bootstrap_samples,
@@ -502,7 +626,7 @@ def build_report(
 def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = False) -> list[str]:
     directory = Path(output)
     directory.mkdir(parents=True, exist_ok=True)
-    names = ["report.json", "runs.csv", "table.md"]
+    names = ["report.json", "runs.csv", "table.md", "repeat_variability.csv"]
     if plots:
         names.extend(["coverage_endpoints.png", "coverage_endpoints.pdf"])
     if any((directory / name).exists() for name in names):
@@ -549,6 +673,11 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
         "candidate_execution_validity",
         "accepted_count",
         "wall_seconds",
+        "wall_time_comparable",
+        "wall_time_source",
+        "timing_scope",
+        "initialization_seconds",
+        "wall_overrun_seconds",
         "actual_usd",
         "reserved_usd",
         "cost_na_reason",
@@ -584,6 +713,16 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
             )
             writer.writerow(flat)
 
+    with (directory / "repeat_variability.csv").open("w", newline="") as stream:
+        fields = ["protocol_id", "variant_id", "project", "target_file", "qualname", "budget",
+                  "metric", "n", "mean", "sample_sd", "median", "min", "max", "sd_na_reason"]
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        for cell in report["repeat_variability"]:
+            for metric, statistics in cell["metrics"].items():
+                writer.writerow({**{name: cell[name] for name in fields[:6]}, "metric": metric,
+                                 **{name: statistics[name] for name in fields[7:]}})
+
     def percent(value: float | None) -> str:
         return "NA" if value is None else f"{100 * value:.2f}%"
 
@@ -609,7 +748,7 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
     table.extend(
         [
             "",
-            "See report.json for paired contrasts, cluster intervals, exclusions, repair stages and accounting provenance.",
+            "See repeat_variability.csv and report.json for within-task repeat spread, subgroup labels, paired contrasts, cluster intervals, exclusions, repair stages and accounting provenance.",
         ]
     )
     (directory / "table.md").write_text("\n".join(table) + "\n")
@@ -630,9 +769,10 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
                         for r in members
                         if r[kind]["rate"] is not None
                         and (
-                            dimension == "wall_seconds"
+                            (dimension == "wall_seconds" and r["wall_time_comparable"])
                             or (
-                                r["cost"]["actual_usd"] is not None
+                                dimension == "actual_usd"
+                                and r["cost"]["actual_usd"] is not None
                                 and r["cost"].get("unknown_calls") == 0
                             )
                         )
