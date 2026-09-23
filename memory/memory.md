@@ -1,5 +1,12 @@
 # Current: formal analysis integration
 
+Historical test failure resolved: main PYTHONPATH exposed local egg-info to pip
+freeze; test-only isolation keeps actual production gates. Six-file141tests and
+sealer/launcher/historical60tests pass. New sealer implemented, actualsource+final
+hash checks added; all576 exposure pipeline independentlyreviewed. Fullcheck
+30290 EXIT0:927passed,Ruff/mypy49pass; finalpreflight assembler pending and not
+covered by that collected test set. Budgetrevision previewonly, noformalAPI/seal.
+
 Primary72/control statistics cross-review fixes verified:76 focused tests pass;
 implementation verifier has14 tests after pytest-selection hardening. Raw576
 normalizer and formal offline orchestrator are being integrated, not yet sealed.

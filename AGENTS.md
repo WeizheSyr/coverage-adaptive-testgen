@@ -16,6 +16,24 @@ Read memory/memory.md before working. Development specification: docs/REDEVELOPM
 - Candidate code uses the fail-closed Bubblewrap runner. trusted-process is for hand-authored diagnostics only, never generated tests.
 - Preserve independent initial/candidate/accepted measurements and final whole-suite replay.
 
+## Formal648 analysis and sealing
+
+The new formal path uses `analyze-formal-paired.py`, the raw576 normalizer,
+primary72 paired coverage, and treatment-labelled auxiliary exposure. Existing
+Full is callable-focused; whole-module prompt_only remains a separate treatment.
+Do not replace unsupported structural mappings with zero deletion.
+
+Use `seal-formal-paired.py` for the new648 contract after final runtime/preflight
+and analysis verification. A provisional seal is check-only and must never start
+generation. Actual launch rechecks the current SUT source, target hashes, all
+sealed evidence and canonical budget before creating a provider. Implementation
+verification is not proof that formal outcomes already exist.
+
+Run final provenance checks from a clean frozen worktree. Main-worktree ignored
+`src/*.egg-info` can alter child `pip freeze` under `PYTHONPATH=src`; do not weaken
+environment equality to compensate. Historical regression tests isolate that
+development-only path; preflight and launch retain real environment checks.
+
 ## Verified handoff (2026-09-23)
 
 M0–M6 development complete; see docs/IMPLEMENTATION_STATUS.md and docs/release-evidence.json. Runtime a506148 passed159 tests in a rebuilt Conda environment. Preserve pilot c5a4dba and evaluation worktrees for exact historical recovery. Whole CM/PY formal campaign is draft-only,12216 runs/$244.32; do not bypass the current$200 campaign or draft guard.

@@ -66,3 +66,42 @@ environment (plugin autoload disabled) ran all four completed analysis test file
 **80 passed** (one harmless unknown asyncio_mode config warning). Raw576
 normalizer was delivered with27 new tests and real60 endpoint schema checks;
 its full CLI/integration is still being reviewed, not yet a formal raw proof.
+
+## Continuation: failure diagnosed, new sealer implemented
+
+The historical failure is **PYTHONPATH inheritance**, not cross-test mutation or
+installed dependency drift: main `PYTHONPATH=src` exposes ignored
+`src/coverage_adaptive_testgen.egg-info` to child pip freeze, adding the checkout
+distribution. The historical regression fixture now clears only that inherited
+variable using monkeypatch. The original six-file reproduction passes141 tests.
+Frozen absolute PYTHONPATH checks match fresh3canonical+1native and formal12
+canonical+1native environments. No production fingerprint gate or src changed.
+
+New `seal-formal-paired.py` runs actual implementation verification, builds a
+generation-disabled provisional seal, runs the frozen launcher's check-only, then
+publishes final seal only on success. Launcher now binds implementation inventory,
+verification/JUnit/protocol and rechecks actual SUT project+target hashes and all
+evidence immediately before receipt/output/model creation. Independent review
+found the missing actual SUT check; root fixed it and added drift negative tests.
+Sealer+launcher+historical regression:60 passed/2.53s; Ruff/mypy pass.
+
+Offline budget migration preview only:6202 used calls,18,012,026 accounted tokens,
+USD1.879594115 actual +USD0.069362 reserved,45 unknown calls. Proposed administrative
+caps20,000 calls/200M tokens retainUSD200 and original30-day start/limit. Preview
+reported applied=false; no ledger/config changes. Formal worst-case7776 calls
+cannot fit the old10,000-call total; final migration remains before actual seal.
+
+Orchestrator now includes all576 actual-context exposures by treatment, module
+and focused denominators, source+anchors+support, plus explicit NA for unsupported
+non-AST structural deletion; independent review pending. Its mocked-stage tests
+cover successful wiring, stage failure and unavailable native replay but are not
+real formal endpoint evidence. Full mutable-tree check30290 started after these
+changes; await terminal result. Final preflight assembly tool in progress under
+paper_status. No formal seal/API has been executed.
+
+Check30290 is now terminal EXIT0: **927 passed in116.65s**, Ruff passed and mypy
+passed49 src files. This is the main-worktree integration check, not final clean
+runtime attestation; preflight assembly files created afterwards remain outside
+this collected test scope. Independent benchmark review also passed38
+launcher/sealer/orchestrator tests with no remaining substantive blocker in those
+components. The final preflight assembly and actual seal are still pending.

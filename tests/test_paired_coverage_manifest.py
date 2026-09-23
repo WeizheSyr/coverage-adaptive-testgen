@@ -101,6 +101,12 @@ def test_preserved_v8_artifacts_loader_and_bounds_regression(tmp_path, monkeypat
     original = Path(__file__).parents[1]/'artifacts/coverup-matched-v8-canonical/comparison-manifest.json'
     if not original.is_file():
         pytest.skip('Optional preserved V8/native artifacts unavailable')
+    # Historical SUT fingerprints were captured without a source-checkout
+    # PYTHONPATH. Inherited `src` exposes this checkout's egg-info to the
+    # SUT's pip freeze despite no installed-environment change. Keep real
+    # fingerprint verification, but isolate this artifact fixture's subprocess
+    # search path from the test runner's package-loading convenience.
+    monkeypatch.delenv('PYTHONPATH', raising=False)
     from adaptive_testgen.evaluation.paired_bounds import evaluate_bounds
     old = module.read(original)
     original_hash = module.file_hash(original)

@@ -58,9 +58,23 @@ def verify_method_source(formal: dict[str, Any], fresh: dict[str, Any]) -> None:
             'Formal source differs from the validated fresh method')
 
 
+def verify_current_sources(expected: dict[str, Any], proof: dict[str, Any], reader: Any) -> None:
+    current: dict[str, Any] = {}
+    for tid, target in expected['target_metadata'].items():
+        root = target['project_root']
+        if root not in current:
+            current[root] = reader(Path(root))
+        require(current[root] == proof['projects'][root] == expected['source_inventory'][tid],
+                'Actual original project source changed since preflight')
+        require(file_hash(Path(root)/target['target_file']) == target['source_sha256'],
+                'Actual target source changed since selection')
+
+
 def run(args: argparse.Namespace, locked_ledger: Path) -> None:
     seal_path = args.seal.resolve(strict=True)
     seal = read(seal_path)
+    require(not seal.get('verification_only', False) or args.check_only,
+            'Provisional seal permits check-only, never generation')
     common.verify_hashes(seal['files'])
     manifest = reference(seal['manifest'])
     expected = reference(manifest['expected'])
@@ -83,13 +97,37 @@ def run(args: argparse.Namespace, locked_ledger: Path) -> None:
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(runtime/'src'))
     from adaptive_testgen.baselines.coverup import CoverUpConfig, run_coverup
-    from adaptive_testgen.generation.engine import GenerationRun, RunConfig, code_provenance
+    from adaptive_testgen.generation.engine import (
+        GenerationRun,
+        RunConfig,
+        code_provenance,
+        project_hashes,
+    )
     from adaptive_testgen.generation.models import OpenAIResponsesModel
     from adaptive_testgen.runtime.campaign import load_campaign
     from adaptive_testgen.runtime.formal import environment_fingerprint
     from adaptive_testgen.runtime.storage import atomic_json
 
     require(code_provenance() == manifest['runtime'], 'Loaded source differs from sealed runtime')
+    analysis_bundle = bound(seal['analysis_bundle'])
+    analysis_verification = bound(seal['analysis_verification'])
+    verifier = helper('verify-formal-analysis-bundle')
+    verifier.validate_contract(analysis_bundle, runtime, manifest['runtime'], verifier.inventory(runtime))
+    require(analysis_verification['status'] == 'implementation_verified' and
+            analysis_verification['bundle'] == seal['analysis_bundle'] and
+            analysis_verification['runtime'] == manifest['runtime'] and
+            analysis_verification['exit_code'] == analysis_verification['api_calls'] ==
+            analysis_verification['ledger_writes'] == 0 and
+            analysis_verification['formal_outcomes_verified'] is False,
+            'Formal analysis implementation verification differs')
+    for key in ('log', 'junit'):
+        value = analysis_verification[key]
+        require(seal['files'].get(str(Path(value['path']).resolve())) == value['sha256'] and
+                file_hash(Path(value['path'])) == value['sha256'], 'Unbound analysis test evidence')
+    verifier.validate_junit(Path(analysis_verification['junit']['path']))
+    protocol = seal['analysis_protocol']
+    require(seal['files'].get(str(Path(protocol['path']).resolve())) == protocol['sha256'] and
+            file_hash(Path(protocol['path'])) == protocol['sha256'], 'Unbound formal analysis protocol')
     inputs = {k: bound(manifest['matrix_inputs'][k]) for k in ('original', 'auxiliary', 'native_environments')}
     for value in manifest['matrix_inputs'].values():
         require(expected['provenance'].get(str(Path(value['path']).resolve())) == value['sha256'],
@@ -154,6 +192,8 @@ def run(args: argparse.Namespace, locked_ledger: Path) -> None:
     require(all(p.is_absolute() and not p.exists() for p in outputs) and len(set(outputs)) == 3,
             'Distinct fresh output roots required')
     require(not args.receipt.exists(), 'Formal launch already recorded')
+    common.verify_hashes(seal['files'])
+    verify_current_sources(expected, proof, project_hashes)
     if args.check_only:
         print(json.dumps({'passed': True, 'runs': 648, 'api_calls': 0, 'totals': totals}))
         return
