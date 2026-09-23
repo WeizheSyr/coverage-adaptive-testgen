@@ -47,7 +47,8 @@ def components(r: int, f: int, e: int, status: str) -> dict[str, Any]:
     return result
 
 
-def decompose(source: str, qualname: str | None, view: ContextView) -> dict[str, Any]:
+def decompose(source: str, qualname: str | None, view: ContextView,
+              anchors: dict[str, str] | None = None) -> dict[str, Any]:
     """F preserves the entire selected AST; E is the selected actual renderer output."""
     target = select_target(ast.parse(source), qualname)
     full = build_context(source, qualname, set(), 'full')
@@ -66,11 +67,26 @@ def decompose(source: str, qualname: str | None, view: ContextView) -> dict[str,
     origins = view.metadata.get('statement_origins')
     retained = (heads if e == r else {n['original_line'] for n in origins if n.get('original_line') is not None}
                 if isinstance(origins, list) else set(view.metadata.get('retained_statement_lines', view.retained_lines)))
+    anchor_heads: set[int] = set()
+    physical_lines = source.splitlines()
+    for number, text in (anchors or {}).items():
+        line = int(number)
+        if not 1 <= line <= len(physical_lines) or physical_lines[line - 1] != text:
+            raise ValueError('Anchor differs from original physical source')
+        owners = [n for n in nodes if n.lineno <= line <= (n.end_lineno or n.lineno)]
+        if owners:
+            smallest = min((n.end_lineno or n.lineno) - n.lineno for n in owners)
+            anchor_heads.update(n.lineno for n in owners if (n.end_lineno or n.lineno) - n.lineno == smallest)
+    exposed = heads & (retained | anchor_heads)
     return {'status': status, 'texts': {'R': r, 'F': f, 'E': e},
             'source_tokens': components(tokens(r), tokens(f), tokens(e), status),
             'original_statement_nodes': len(nodes), 'original_statement_heads': len(heads),
             'retained_original_statement_heads': len(heads & retained),
             'deleted_original_statement_heads': len(heads-retained),
+            'anchor_exposed_statement_heads': sorted(anchor_heads),
+            'source_plus_anchors_retained_heads': len(exposed),
+            'source_plus_anchors_deleted_heads': len(heads-exposed),
+            'anchor_accounting_scope': 'Original target statements; any anchored part counts as exposure; deduplicated with source. Support/dependencies are separate components.',
             'AST_F_equality_verified': True, 'renderer': view.metadata.get('renderer'),
             'fallback_reason': view.fallback_reason, 'rewrites': view.metadata.get('rewrites', []),
             'source_sha256': digest(source), 'R_sha256': digest(r), 'F_sha256': digest(f), 'E_sha256': digest(e)}
@@ -166,7 +182,7 @@ def build(audit_paths: list[Path], mode: str, strategies: list[str]) -> dict[str
             for strategy, view in views:
                 if mode == 'actual' and view.text != context['source']:
                     raise ValueError('Actual E differs from reconstructed sent source')
-                row = decompose(source, qualname, view)
+                row = decompose(source, qualname, view, saved.get('target_anchors'))
                 row.update(run_id=rid, context_index=index, strategy=strategy, original_strategy=config['strategy'],
                            module_id=config['project_root']+'::'+config['target_file'], module=config['target_file'],
                            qualname=qualname, state_key=state_key, phase='initial' if index == 0 else 'after_gain',

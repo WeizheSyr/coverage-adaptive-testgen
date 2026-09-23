@@ -94,7 +94,8 @@ def criterion_evidence(graph: Any, seed: int, nodes: dict[int, ast.stmt],
     # branch evidence instead of AST-pruning it into an unconditional suffix.
     guards = {line for line in kept if isinstance(nodes[line], (ast.If, ast.For, ast.While))}
     kept.update(line for line, node in nodes.items()
-                if isinstance(node, (ast.Return, ast.Raise)) and parents[line] & guards)
+                if isinstance(node, (ast.Return, ast.Raise)) and any(
+                    guard in parents[line] and nx.has_path(graph, guard, line) for guard in guards))
     if nodes:
         first = nodes[min(nodes)]
         if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
@@ -112,3 +113,74 @@ def criterion_evidence(graph: Any, seed: int, nodes: dict[int, ast.stmt],
             kept.add(line)
             pending.append(line)
     return kept
+
+
+def criterion_edge_graph(graph: Any, nodes: dict[int, ast.stmt], parents: dict[int, set[int]],
+                         resolved: list[dict[str, Any]]) -> tuple[Any, dict[str, Any]]:
+    """Restrict optional evidence to explicit, unambiguous acyclic If edges.
+
+    This is criterion-specific prompt evidence, not a whole-function semantic
+    model. Other requested criteria always veto an edge restriction that would
+    make their regions unreachable. Cyclic/opaque regions remain conservative.
+    """
+    original = graph.copy()
+    selected = graph.copy()
+    applied: list[dict[str, Any]] = []
+    abstained: list[dict[str, Any]] = []
+    by_source: dict[int, list[dict[str, Any]]] = {}
+    for item in resolved:
+        if item.get('statement') is not None:
+            by_source.setdefault(item['statement'], []).append(item)
+    required = {n for item in resolved for n in (item.get('statement'), item.get('destination_statement')) if n is not None}
+    if not nodes:
+        return selected, {'applied': [], 'abstained': []}
+    entry = min(nodes)
+    opaque = (ast.Try, ast.TryStar, ast.With, ast.AsyncWith, ast.Match, ast.For, ast.While,
+              ast.AsyncFor, ast.Await, ast.Yield, ast.YieldFrom, ast.Lambda,
+              ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp,
+              ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    for line, items in sorted(by_source.items()):
+        node = nodes[line]
+        if not isinstance(node, ast.If):
+            continue
+        edges = [item for item in items if item.get('end') is not None]
+        if not edges:
+            continue
+        reason = None
+        destinations = {item.get('destination_statement') for item in edges}
+        successors = set(original.successors(line))
+        if any(item.get('end') is None for item in items):
+            reason = 'line-only predicate criterion needs conservative alternatives'
+        elif any(isinstance(nodes[p], (ast.For, ast.While)) for p in parents[line]):
+            reason = 'criterion inside loop'
+        elif any(isinstance(child, opaque) for child in ast.walk(node) if child is not node):
+            reason = 'opaque or looping conditional region'
+        elif any(nx.has_path(original, successor, line) for successor in successors):
+            reason = 'cyclic conditional'
+        elif len(successors) != 2 or None in destinations or not destinations <= successors:
+            reason = 'unresolved or non-direct branch endpoint'
+        elif len(destinations) != 1:
+            reason = 'multiple requested alternatives'
+        if reason is not None:
+            abstained.append({'predicate': line, 'reason': reason})
+            continue
+        destination = next(iter(destinations))
+        omitted = successors - {destination}
+        proposal = selected.copy()
+        proposal.remove_edges_from((line, other) for other in omitted)
+        reachable = {entry} | nx.descendants(proposal, entry)
+        if not required <= reachable:
+            abstained.append({'predicate': line, 'reason': 'other requested criterion needs alternative'})
+            continue
+        selected = proposal
+        applied.append({'predicate': line, 'destination': destination,
+                        'omitted_alternative_destinations': sorted(omitted)})
+    if applied:
+        reachable = {entry} | nx.descendants(selected, entry)
+        # Unreachable sibling assignments must not remain false reaching
+        # definitions at a later join merely because their outgoing edges exist.
+        selected.remove_edges_from([(a, b) for a, b in selected.edges if a not in reachable or b not in reachable])
+    return selected, {'policy': 'explicit_acyclic_if_edge_evidence_v7', 'applied': applied, 'abstained': abstained,
+                      'original_cfg_edges': sorted(map(list, original.edges)),
+                      'evidence_cfg_edges': sorted(map(list, selected.edges)),
+                      'scope': 'criterion-edge-specific evidence; omitted alternatives are not function behavior claims'}

@@ -118,10 +118,16 @@ def test_earlier_terminating_guard_is_not_erased_into_unconditional_suffix():
 def test_positive_branch_destination_preserved_in_structured_view():
     source = ('def f(x):\n    unrelated = 9\n    if x:\n        value = 1\n'
               '    else:\n        value = 2\n    return value\n')
-    result = view(source, 3, 6)
-    assert result.metadata['proposal_used'] and 2 not in origins(result)
+    # V7 explicit edges condition output evidence; each requested destination
+    # and the joined return must survive, while the opposite definition may go.
+    for destination, omitted in [(4, 6), (6, 4)]:
+        result = view(source, 3, destination)
+        assert result.metadata['proposal_used'] and 2 not in origins(result)
+        assert {3, destination, 7} <= origins(result) and omitted not in origins(result)
+        assert result.metadata['criterion_retention_verified']
+    # A predicate line alone provides no edge constraint: retain both oracles.
+    result = view(source, 3)
     assert {3, 4, 6, 7} <= origins(result)
-    assert result.metadata['criterion_retention_verified']
 
 
 def test_same_line_statements_fall_back_to_full_original():

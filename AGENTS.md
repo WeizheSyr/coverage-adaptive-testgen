@@ -96,3 +96,14 @@ Useexplicit --method-commit whensealing andnewdecisionevidencecontract in
 docs/formal-sealing.md: actualall60validationresults mustmatchcleanmethod
 provenance andprospectivematrix, analysis/gateIDs/hashes.18focusedtests and
 independentreview verifiedoldV5-to-V6 relabellingisrejected.
+
+V6 development120 completed and fails input/source gates; no validation or seal.
+Corrected report artifacts/reports/module-elimination-dev-v6-corrected uses
+frozen8f8 source policies with a separately hashed analysis-only context resolver.
+All784requests/416sentcontexts attributed; source reduction8.2814%stillfails.
+V7 development edge-specific evidence plus common postgain originaltargetanchors
+passes428tests/no skips,Ruff,mypy46files. See docs/adaptive-v7-design.md; noV7
+paidpilot/freeze yet. Anchors count toward targetcode exposure and completeinput;
+source+anchor headunion must deduplicate. Source-only savings are not fullcost.
+Repeated identical prompts require corroborating eventtime/callordinal attribution;
+resolved matches retain exact_unique with explicit match_resolution provenance.

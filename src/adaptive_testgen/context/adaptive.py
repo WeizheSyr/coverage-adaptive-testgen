@@ -12,7 +12,7 @@ import networkx as nx
 import tiktoken
 
 from adaptive_testgen.analysis.source import select_target
-from adaptive_testgen.context.evidence import criterion_evidence
+from adaptive_testgen.context.evidence import criterion_edge_graph, criterion_evidence
 from adaptive_testgen.context.legacy import _Pruner
 from adaptive_testgen.schema import ContextView, Target
 
@@ -167,6 +167,9 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
         reason = "no remaining targets; full reference view"
     if force_full:
         reason = reason or "no source token saving"
+    edge_evidence: dict[str, Any] = {}
+    if criterion_closure and not reason:
+        graph, edge_evidence = criterion_edge_graph(graph, nodes, parents, resolved)
     kept = set(seeds) | destinations
     predecessor_lines: set[int] = set()
     allowed: set[int] = set()
@@ -344,7 +347,7 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
         # Its provenance remains in metadata, without duplicate rendering labels.
         text, mapping = _render(lines, retained, path)
     support_text, support_map = _render(lines, support, path)
-    metadata: dict[str, Any] = {"algorithm_version": "adaptive_criterion_evidence_v6",
+    metadata: dict[str, Any] = {"algorithm_version": "adaptive_criterion_edges_v7",
                         "renderer_version": "source_ordered_ranges_v4", "qualname": qualname,
                         "path": path, "line_map": mapping, "support_context": support_text,
                         "support_line_map": support_map, "support_retained_lines": sorted(support),
@@ -365,7 +368,7 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
                             if isinstance(n, ast.stmt) and n.lineno in retained}),
                         "original_statement_lines": sorted({n.lineno for n in ast.walk(target)
                             if isinstance(n, ast.stmt)}),
-                        "cfg_edges": sorted(graph.edges), "prompt_only": True,
+                        "cfg_edges": sorted(graph.edges), "edge_evidence": edge_evidence, "prompt_only": True,
                         "semantics": "criterion/control/reaching lexical definition and output evidence heuristic; local opaque regions; no semantic equivalence guarantee"}
     return ContextView(text, "adaptive", sorted(retained), sha256(source.encode()).hexdigest(), reason, metadata)
 
@@ -462,6 +465,6 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
             **{key: proposal.metadata.get(key) for key in (
                 'output_evidence_lines', 'output_allowed_statement_lines', 'output_definition_statement_lines',
                 'output_effect_statement_lines', 'unresolved_output_locals', 'predecessor_statement_lines',
-                'output_added_statement_lines', 'retained_statement_lines', 'statement_origins', 'rewrites')},
+                'output_added_statement_lines', 'retained_statement_lines', 'statement_origins', 'rewrites', 'edge_evidence')},
         }
     return chosen

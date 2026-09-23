@@ -8,6 +8,20 @@ import pytest
 
 from adaptive_testgen.schema import ContextView
 
+
+def test_anchor_exposure_restores_deleted_statement_without_double_counting():
+    source = 'def f(x):\n    if x:\n        value = (\n            10\n        )\n        return value\n    return 0\n'
+    text = 'def f(x):\n    return 0\n'
+    view = ContextView(text, 'adaptive', [1, 7], m.digest(source), metadata={
+        'renderer': 'ast.unparse', 'statement_origins': [{'original_line': 1}, {'original_line': 7}]})
+    row = m.decompose(source, 'f', view, {'4': '            10', '7': '    return 0'})
+    assert row['anchor_exposed_statement_heads'] == [3, 7]
+    assert row['deleted_original_statement_heads'] == 3
+    assert row['source_plus_anchors_deleted_heads'] == 2
+    assert row['source_plus_anchors_retained_heads'] == 3
+    with pytest.raises(ValueError, match='differs from original'):
+        m.decompose(source, 'f', view, {'4': 'wrong'})
+
 spec = importlib.util.spec_from_file_location('decompose', Path(__file__).parents[1]/'scripts/decompose-elimination-tokens.py')
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

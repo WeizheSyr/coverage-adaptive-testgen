@@ -313,7 +313,19 @@ def test_actual_dev_v2_failure_snapshots_restore_output_definitions(run_id, roun
     missing = Coverage.from_dict({"universe": targets, "covered": []}).universe
     source = (Path(state["config"]["project_root"]) / row["module"]).read_text()
     view = build_adaptive_context(source, row["context_qualname"], missing, path=row["module"])
-    assert required <= set(view.retained_lines)
+    if run_id == "9328122fb8583f67763ab5c7":
+        # Historical repair targeted only invalid-input guard→False. V7 makes
+        # that edge explicit; regex is still mandatory for the valid edge and
+        # for an unconstrained predicate-line request (the original oracle bug).
+        assert Target(row["module"], 547, 548) in missing
+        assert 548 in view.retained_lines and 550 not in view.retained_lines
+        for target in [Target(row["module"], 547, 550), Target(row["module"], 547)]:
+            valid = build_adaptive_context(source, row["context_qualname"], {target}, path=row["module"])
+            assert required <= set(valid.retained_lines)
+            assert 552 in valid.retained_lines
+            check_public_maps(source, valid)
+    else:
+        assert required <= set(view.retained_lines)
     check_public_maps(source, view)
     if "flutils" in row["module"]:
         assert len(view.metadata["retained_statement_lines"]) < 30  # Full function has 39.

@@ -1,3 +1,49 @@
+# V6 development completed: preliminary gates fail
+
+V7 integration checks COMPLETE:428passed/no skips96.02s,Ruff,mypy46srcfiles;
+canonical/native integration enabled. Evidence artifacts/verification/v7/.
+Corrected FULL V6 analysis/gate COMPLETE in
+artifacts/reports/module-elimination-dev-v6-corrected:784exactrequests/416contexts,
+input1.2163158FAIL/source8.2814%FAIL. Reproduction wrapper and analysis-only audit
+copy artifacts/v6-corrected-analysis; receipt binds frozen8f8 method unchanged.
+Strictbundle agent now uses correctedreport. Offline ALL V7states benchmarkagent
+still running; noV7API. Decomposition helper counts anchor-exposed heads conservatively
+and union with source (multiline partial statement counts as exposed);8tests pass.
+
+V7 work-in-progress design: docs/adaptive-v7-design.md. Root added common
+postgain scoped original target anchors in targets.py/engine.py and
+tests/test_target_anchors.py;5focused tests,Ruff,mypy2files pass. Initial API
+prompts unchanged; contextcompact_v3_anchors saves originalphysical lines.
+Count anchors as code exposure and fulltokens; union source+anchors withdedup
+before claiming deletion. Codeagent owns contextaudit chronology+reconstruction;
+benchmarkagent owns edge-aware adaptive/evidence/newtests. Fullintegration and
+offlineallstates replay stillrequired beforefreeze; noV7API.
+IndependentV6audit correctedsource8.2814%stillFAIL,120passedfinals,368admissions
+(207subsets/161whole),784requestIDs; docs/module-elimination-v6-audit.md.
+
+All120 results and batch-status completed; batch74389 and autoanalysis46070
+exited0. artifacts/reports/module-elimination-dev-v6/gate-audit.json reports
+adaptive/full macroinput1.2163158 robustFAIL; coverage differences line-.33437pp,
+branch-.72866pp pass5pp; ownpostgain source reduction7.5556% fails10%.
+Adaptive/legacy macroinput envelope[1.1569105,1.1635811]. Do notlaunch fresh
+validation60 or sealformal. Independent audit and strict analysis IN PROGRESS.
+784 request-ID records,746exact_unique+38ambiguous context matches;402sent_exact
+contexts+14ambiguous_sent. Source diagnostics currently exclude ambiguity; its
+impact is under audit. Primary full/adaptive usage has no unknowns.
+Read-only next-method diagnosis in artifacts/module-elimination-v6-diagnostic
+assigned benchmarkagent; no newruntime/APIlaunch yet. Prior live notes historical.
+
+Next diagnosis: benchmarkagent identifies predicate-based closure bringing back
+covered opposite-edge returns and their definitions (truncate/is_slug examples).
+Agent now implementing prospective V7 structured-If edge conditioning in adaptive/
+evidence and newtests; no API/freeze yet. Root request diagnostic preserves all10
+Ansible full/adaptive trajectories at artifacts/module-elimination-v6-request-diagnostic:
+remaining66–69 serialization exception vs repeated wrong-path tests; visible AST
+target-coordinate localization is a hypothesis, not established causal proof.
+Codeaudit resolves38 ambiguous joins to duplicate byte-identical prompts using
+accepted-event/request chronology; corrected source accounting pending, primary
+inputfail unchanged. Preserve original reports alongside corrected derivatives.
+
 # V6 descriptive elimination accounting (development still running)
 
 Added scripts/decompose-elimination-tokens.py: original full R, full AST-rendered

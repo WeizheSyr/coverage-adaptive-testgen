@@ -18,7 +18,7 @@ from adaptive_testgen.analysis.source import select_target
 from adaptive_testgen.context import LLMLingua2Compressor, LLMLingua2Config, build_context
 from adaptive_testgen.context.compression import SubprocessLLMLingua2Compressor
 from adaptive_testgen.context.dependencies import StaticDependencyProvider
-from adaptive_testgen.context.targets import render_targets
+from adaptive_testgen.context.targets import render_targets, target_anchors
 from adaptive_testgen.execution import Runner
 from adaptive_testgen.generation.models import Model, ProviderFailure, ReplayModel
 from adaptive_testgen.generation.salvage import salvage_candidate
@@ -340,7 +340,9 @@ class GenerationRun:
         bundle = self.provider.provide(
             self.config.target_file, active_qualname, self.config.dependencies
         )
-        targets = render_targets(active_missing, self.config.target_file)
+        anchors = (target_anchors(self.source, active_missing, self.config.target_file)
+                   if active_qualname is not None and coverage.covered else None)
+        targets = render_targets(active_missing, self.config.target_file, anchors=anchors)
         module = self.config.module_name or self.config.target_file.removeprefix(
             "src/"
         ).removesuffix(".py").replace("/", ".")
@@ -355,6 +357,13 @@ class GenerationRun:
             "Branch pairs are [source line, destination line]; nonpositive destinations denote exits. "
             "Tests run in fresh processes."
         )
+        if anchors is not None:
+            instructions += (
+                " original_source_at_targets quotes the ORIGINAL physical lines at the remaining "
+                "targets and positive branch destinations. Use these anchors to locate the target; "
+                "rendered excerpt line numbers differ. Omitted paths are unspecified; do not infer "
+                "their return values from the excerpt."
+            )
         content = (
             f"Module: {module}\nTarget: {active_qualname or '<module>'}\n"
             f"Remaining original targets: {targets}\n"
@@ -365,7 +374,8 @@ class GenerationRun:
             {"role": "system", "content": instructions},
             {"role": "user", "content": content},
         ], {
-            "target_encoding": "compact_v2",
+            "target_encoding": "compact_v3_anchors" if anchors is not None else "compact_v2",
+            "target_anchors": anchors,
             "view": asdict(view),
             "active_target": selection,
             "dependencies": {

@@ -325,3 +325,30 @@ These are offline V5-state diagnostics, not liveV6 performance. Worked Ansible
 example full346/F345/legacy289/adaptive318,36originalheads; formatting1token,
 legacy structure56/adaptive27. Docs formal-analysis-protocol-v6 and offline
 example updated. Frozen8f8 untouched; live batch latest23/120 with freshheartbeat.
+## V6 complete, preliminary failure, independent audit pending
+
+Follow-up independent audit confirms120passedfinals and368admissions(207subset,
+161whole). Repeated identicalprompt instances resolved usingboth accepted-event
+timestamps and budgetcallordinal boundaries;416contexts/784requests. Corrected
+adaptive source reduction8.2814%stillFAIL,91/1440postgain heads deleted; preserve
+original7.5556%report. Upstream resolver+exactreconstruction implementation owned
+codeagent. V7edgeconditionedsource ownedbenchmarkagent, notyetfrozen.
+Root implementscommonpostgain scopedoriginaltargetlineanchors in targets.py,
+engine.py; tests/test_target_anchors.py verifiesoriginalpositiveends/exits,
+initialunchanged/fourarmsidentical.5focusedtests,Ruff,mypy2files pass. Additive
+target codecounts toward fullprompt and unionexposedheads; neverinflateelimination.
+Design docs/adaptive-v7-design.md. Fullintegration/offlinereplay stillpending;
+noV7paidrun, nofreshvalidation, noformalseal.
+
+All120runs finished, batch74389/autoanalysis46070 exited0. Completion receipt has
+120 expectedresults, no missing/unexpected/scheduler failures. Autoanalysis
+artifacts/reports/module-elimination-dev-v6: inputadaptive/full1.2163158256
+robustFAIL (botharms usagefullyknown), coverage-.3343695/- .7286575pp passes5pp,
+sourcecontextoccurrence reduction7.5555874% below10% (request8.5963356%).
+Adaptive/legacyinput[1.1569105012,1.1635810698]. Requests adaptive197/full180;
+Ansible36/19,Black61/51 are major increases. All784requestIDs present but
+38ambiguous context joins,746exact_unique;402sent_exact+14ambiguous_sent contexts.
+Independent code audit is investigating ambiguous identicalprompt association;
+strict report must disclose excludedpopulation. No validationlaunch/formalseal.
+Frozen8f8 unchanged. Benchmarkagent owns read-only source opportunity diagnosis;
+paperagent final strictreport; codeagent independentaudit. Do not label V6 success.

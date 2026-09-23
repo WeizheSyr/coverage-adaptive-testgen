@@ -5,6 +5,7 @@ import ast
 import csv
 import io
 import json
+import math
 import textwrap
 import tokenize
 from collections import Counter
@@ -55,7 +56,9 @@ def reconstruct(state: dict[str, Any]) -> list[dict[str, Any]]:
                     continue
                 missing = {t for t in missing if selection["start_line"] <= t.line <= selection["end_line"]}
             targets = Coverage(missing).to_dict()["universe"]
-            target_text = (render_targets(missing, config["target_file"])
+            target_text = (render_targets(missing, config["target_file"], anchors=context["target_anchors"])
+                           if context.get("target_encoding") == "compact_v3_anchors"
+                           else render_targets(missing, config["target_file"])
                            if context.get("target_encoding") == "compact_v2"
                            else json.dumps(targets))
             content = (f"Module: {module}\nTarget: {qualname or '<module>'}\n"
@@ -65,6 +68,58 @@ def reconstruct(state: dict[str, Any]) -> list[dict[str, Any]]:
                        "content": content, "support": support, "source": view["text"],
                        "dependency": dependencies, "view": view, "dependency_literal_evidence": dependency_literals(context)})
     return output
+
+
+def _duplicate_context_index(
+    state: dict[str, Any], own: list[tuple[Path, dict[str, Any]]],
+    accounts: dict[str, Any], ordinal: int, choices: list[int],
+) -> int | None:
+    """Require complete request inventory and agreeing call-count/time event boundaries.
+
+    Only reset histories qualify. Retained-history duplicate occurrences need a
+    separate event model. Missing, tied, nonfinite or contradictory evidence abstains.
+    """
+    if state["config"].get("history") != "reset":
+        return None
+    ids = [record["request_id"] for _, record in own]
+    run_accounts = {key: row for key, row in accounts.items() if row.get("run_id") == state["run_id"]}
+    if len(set(ids)) != len(ids) or set(ids) != set(run_accounts):
+        return None
+
+    def number(value: Any) -> bool:
+        return type(value) in (int, float) and math.isfinite(value)
+
+    started = state.get("started_at")
+    times = [run_accounts[key].get("started_at") for key in ids]
+    if not number(started) or not all(number(value) for value in times):
+        return None
+    if any(value < started for value in times) or any(a >= b for a, b in zip(times, times[1:], strict=False)):
+        return None
+    accepted = []
+    prior_calls, prior_elapsed = 0, -1.0
+    for candidate in state.get("candidates", []):
+        calls = candidate.get("budget_after", {}).get("calls")
+        elapsed = candidate.get("elapsed")
+        if (type(calls) is not int or not 1 <= calls <= len(ids) or calls < prior_calls
+                or not number(elapsed) or elapsed <= prior_elapsed):
+            return None
+        # Every candidate completion falls after its consumed requests and before
+        # the next one. This verifies event ordinals independently of prompt bytes.
+        boundary = started + elapsed
+        if times[calls - 1] >= boundary - 1e-6:
+            return None
+        if calls < len(times) and times[calls] <= boundary + 1e-6:
+            return None
+        prior_calls, prior_elapsed = calls, elapsed
+        if candidate.get("accepted"):
+            accepted.append((calls, boundary))
+    if len(state["contexts"]) != len(accepted) + 1:
+        return None
+    by_calls = sum(calls <= ordinal for calls, _ in accepted)
+    by_time = sum(boundary < times[ordinal] for _, boundary in accepted)
+    if by_calls != by_time or by_calls not in choices:
+        return None
+    return by_calls
 
 
 def source_features(text: str) -> dict[str, Any]:
@@ -162,6 +217,16 @@ def audit_sent_contexts(run_roots: list[Path], audit_dir: Path, ledger_path: Pat
                                 matched[indices[0]] += 1
                 active_position, active_indices = hits[-1] if hits else (-1, [])
                 active = candidates[active_indices[0]] if len(active_indices) == 1 else None
+                original_active_indices = list(active_indices)
+                chronology_index = None
+                if len(active_indices) > 1 and len(hits) == 1:
+                    chronology_index = _duplicate_context_index(
+                        state, own, ledger["requests"], ordinal, active_indices,
+                    )
+                    if chronology_index is not None:
+                        active = candidates[chronology_index]
+                        hits[-1] = (active_position, [chronology_index])
+                        matched[chronology_index] += 1
                 # Mutually exclusive components: last exact prompt is current; older prompts are history.
                 parts = {name: "" for name in ("source", "support", "dependency", "scaffolding", "history", "tool", "system", "unknown")}
                 for position, message in enumerate(messages):
@@ -191,6 +256,8 @@ def audit_sent_contexts(run_roots: list[Path], audit_dir: Path, ledger_path: Pat
                        "purpose": record.get("purpose"), "strategy": config["strategy"], "history_policy": config["history"],
                        "target_file": config["target_file"], "qualname": config.get("qualname"),
                        "match_status": "exact_unique" if active else "ambiguous" if hits else "unmatched",
+                       "match_resolution": "accepted_event_chronology" if chronology_index is not None else "unique_prompt_bytes" if active else None,
+                       "context_resolution": {"method": "candidate_call_and_time_boundaries_v1", "original_indices": original_active_indices} if chronology_index is not None else None,
                        "context_indices_in_history": [indices for _, indices in hits],
                        "active_context_index": active["index"] if active else None,
                        "context_creation_round": active["generation_round"] if active else None,
