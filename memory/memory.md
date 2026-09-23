@@ -1,3 +1,11 @@
+# Latest: prompt-only ablation60 complete
+
+Both sessions94835/80922 exit0; all60results analyzed. Reconstruct saves18.418%
+total tokens, line+0.782pp/branch-0.785pp, calls+21.569% versusprompt_only.
+Mixedcoverage effects; no automatic dominanceclaim. Independent audit passed:60results/452rawcalls/317contexts.
+Read memory/2026-09-23_prompt_only_ablation_completed.md. Freshvalidation/formal
+remainguarded and unlaunched; earlier running-status headers are historical.
+
 # Formal arithmetic prepared; ablation generation complete
 
 All60 ablation generation results present, generation94835 exit0. Automatic

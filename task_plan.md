@@ -1,3 +1,9 @@
+# Ablation60 completed; independent review
+
+Generation and frozenanalysis exit0. All60 intact; token savings coexistwith
+mixedcoverage andmorecalls. See memory/2026-09-23_prompt_only_ablation_completed.md.
+Next close independent review and methoddecision before freshvalidation30.
+
 # Parallel preparation while ablation60 runs
 
 Fresh pairedvalidation30 guardedconfigs/mixedFIFOlauncher and3native compatibility
