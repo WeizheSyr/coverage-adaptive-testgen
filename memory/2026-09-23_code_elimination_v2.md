@@ -139,3 +139,12 @@ docs/module-elimination-v4-decision.md. Alloriginalrunspreserved.
 V5diagnosis: staticprovider ignores symbols importedviawildcard; actualvalidation
 creditcardpromptomitsCREDIT_CARDSdefinition andtestsrepeatedlyassumeLuhnvalidation.
 Generalprojectlocalstaticdependencybindingfixinprogress,sharedbyallarms; noV5API.
+
+Formalcoveragegatepreparation now distinguishes structuralzero-denominatorNA
+from invalid/missingpositive-universecoverage. scripts/evaluate-elimination-gates.py
+recordsdenominators/status/universehashes; preservesallmodulesforinputandother
+applicablemetrics. All-zero metricNA, allmetricsNAneverpass. 15gate tests passed;
+actualv3/v4 oldnumbers/decisions reproducedinmemory, historicalreportsunchanged.
+V4Vault8notes synchronizedandbyteverified; strictbundle2figures+rebuildverified.
+Beforev5canonicalledger:972calls/945known/27unknown/0pending,knownUSD.392207535,
+unknownreservedUSD.041322125. V5protocol60runsdeclared; providerfixnotyetfrozen.

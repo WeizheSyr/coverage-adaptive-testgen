@@ -41,6 +41,12 @@ post-gain states, using module-macro ratios of source-token sums. Report origina
 statement deletion, formatting-only shortening, opportunity counts, no-opportunity
 sensitivity, local complete-payload counterfactuals, actual input, output and cost
 separately. Keep legacy_backward as a named secondary comparison.
+Preserve context-instance, unique-state and active-request weightings, plus
+all-arm matched-state populations, in the analysis bundle. The primary source
+gate continues to use adaptive's own context-instance population; other weights
+are reported sensitivities. Launch concurrency is explicitly one; retain
+reasoning effort none, initial temperature zero, repair temperature 0.7 with
+top_p 0.95, and max_output_tokens 2048 from v4.
 
 All 60 planned results, refusals and no-gain outcomes stay in analysis; no
 replacement seeds. This fourth disclosed development comparison uses the same

@@ -110,16 +110,21 @@ def evaluate(planned: list[dict[str, Any]], results: list[dict[str, Any]],
         if key in universes and universes[key] != canonical:
             raise ValueError('Coverage universe differs across comparison cells')
         universes[key] = canonical
-        rates = {}
+        rates, denominators, statuses = {}, {}, {}
         for name, branch in [('line', False), ('branch', True)]:
             denominator = sum((t['end'] is not None) == branch for t in coverage['universe'])
             numerator = sum((t['end'] is not None) == branch for t in coverage['covered'])
+            denominators[name] = denominator
+            statuses[name] = ('structural_na' if denominator == 0 else
+                              'observed' if result['valid'] else 'unresolved_missing_coverage')
             rates[name] = numerator / denominator if denominator and result['valid'] else None
         rows.append({'run_id': rid, 'project': key[0], 'module': key[1], 'qualname': key[2],
                      'strategy': c['strategy'], 'repeat': c['repeat'], 'known_input_tokens': known,
                      'unknown_input_bound': bound, 'unknown_total_token_bound': total_bound,
                      'requests': len(requests), 'unknown_requests': sum(r.get('usage') is None for _, r in requests),
-                     'valid': result['valid'], 'coverage': rates})
+                     'valid': result['valid'], 'coverage': rates,
+                     'coverage_denominators': denominators, 'coverage_status': statuses,
+                     'coverage_universe_sha256': canonical})
     modules = []
     for key in sorted(universes, key=str):
         arms = {}
@@ -132,17 +137,54 @@ def evaluate(planned: list[dict[str, Any]], results: list[dict[str, Any]],
             arms[strategy]['coverage'] = {metric: statistics.mean(r['coverage'][metric] for r in cell)
                                          if all(r['coverage'][metric] is not None for r in cell) else None
                                          for metric in ['line', 'branch']}
+            arms[strategy]['coverage_denominators'] = cell[0]['coverage_denominators']
+            arms[strategy]['coverage_status'] = {
+                metric: ('structural_na' if cell[0]['coverage_denominators'][metric] == 0 else
+                         'observed' if all(r['coverage_status'][metric] == 'observed' for r in cell)
+                         else 'unresolved_missing_coverage')
+                for metric in ['line', 'branch']}
         a, f = arms['adaptive'], arms['full']
         modules.append({'project': key[0], 'module': key[1], 'qualname': key[2], 'arms': arms,
+                        'coverage_universe_sha256': universes[key],
+                        'coverage_denominators': a['coverage_denominators'],
                         **ratio_bounds(a['known_input_tokens'], f['known_input_tokens'], a['unknown_input_bound'], f['unknown_input_bound'])})
     summary = {key: statistics.mean(m[key] for m in modules) for key in
                ['known_only_ratio', 'ratio_lower_bound', 'ratio_upper_bound']}
     summary['input_gate_decision'] = decision(summary['ratio_lower_bound'], summary['ratio_upper_bound'])
+    coverage_metrics = {}
     for metric in ['line', 'branch']:
-        pairs = [(m['arms']['adaptive']['coverage'][metric], m['arms']['full']['coverage'][metric]) for m in modules]
-        summary[f'{metric}_difference_pp'] = statistics.mean((a - f) * 100 for a, f in pairs) if all(a is not None and f is not None for a, f in pairs) else None
-    diffs = [summary[f'{metric}_difference_pp'] for metric in ['line', 'branch']]
-    summary['coverage_gate_decision'] = 'unresolved_missing_coverage' if None in diffs else ('pass' if min(diffs) >= -tolerance_pp else 'fail')
+        applicable = [m for m in modules if m['coverage_denominators'][metric] > 0]
+        structural = [m for m in modules if m['coverage_denominators'][metric] == 0]
+        pairs = [(m['arms']['adaptive']['coverage'][metric], m['arms']['full']['coverage'][metric])
+                 for m in applicable]
+        unresolved = [m for m in applicable if any(
+            m['arms'][arm]['coverage_status'][metric] != 'observed' for arm in ['adaptive', 'full'])]
+        diff = (statistics.mean((a - f) * 100 for a, f in pairs)
+                if pairs and not unresolved else None)
+        status = ('structural_na' if not applicable else 'unresolved_missing_coverage'
+                  if unresolved else 'pass' if diff >= -tolerance_pp else 'fail')
+        summary[f'{metric}_difference_pp'] = diff
+        def identity(m: dict[str, Any]) -> dict[str, Any]:
+            return {k: m[k] for k in ['project', 'module', 'qualname']}
+
+        coverage_metrics[metric] = {
+            'status': status, 'difference_pp': diff,
+            'applicable_module_count': len(applicable),
+            'structural_na_module_count': len(structural),
+            'unresolved_module_count': len(unresolved),
+            'structural_na_modules': [identity(m) for m in structural],
+            'unresolved_modules': [identity(m) for m in unresolved]}
+    statuses = [value['status'] for value in coverage_metrics.values()]
+    if 'unresolved_missing_coverage' in statuses:
+        coverage_decision = 'unresolved_missing_coverage'
+    elif all(status == 'structural_na' for status in statuses):
+        coverage_decision = 'unresolved_no_applicable_metrics'
+    elif 'fail' in statuses:
+        coverage_decision = 'fail'
+    else:
+        coverage_decision = 'pass_applicable_metrics' if 'structural_na' in statuses else 'pass'
+    summary['coverage_gate_decision'] = coverage_decision
+    summary['coverage_metrics'] = coverage_metrics
     totals = {s: {k: sum(r[k] for r in rows if r['strategy'] == s) for k in
                   ['known_input_tokens', 'unknown_input_bound', 'requests', 'unknown_requests']}
               for s in ['adaptive', 'full']}

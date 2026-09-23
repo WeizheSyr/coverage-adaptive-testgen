@@ -49,3 +49,11 @@ exact report ledger snapshot. Shorter source/proposal_used is not itself code
 elimination: classify positive original-statement deletion separately from
 format/comment-only shortening. Formal sample/preflight artifacts are preparatory;
 held-out and formal paid generation have not started.
+
+V4 is complete and its primary input gate failed; see
+docs/module-elimination-v4-decision.md. V5 is a prospective common dependency
+evidence correction (wildcard bindings and exact assignment expressions), not a
+new source-elimination algorithm. Keep all arms on the same provider. Neither
+retained-reference filtering nor last-repair-only history is part of v5; offline
+audits found no useful removal or loss of earlier observed behavior. Freeze and
+verify new runtime before running configs/module-elimination-dev-v5.json.

@@ -98,3 +98,100 @@ def test_source_gate_uses_only_adaptive_actual_states(tmp_path):
                 'reduction_weightings': {'module_macro_ratios': [{**row, 'macro_source_ratio_of_sums': .5}]}}
     out = module.evaluate(plans, results, analysis, ledger, tmp_path)
     assert out['adaptive_own_postgain_source_gates'][0]['gate_decision'] == 'fail'
+
+
+def remove_branch_targets(data):
+    for result in data[1]:
+        for key in ['universe', 'covered']:
+            result['coverage'][key] = [t for t in result['coverage'][key] if t['end'] is None]
+
+
+def add_positive_module(data):
+    """Add a paired module with both metrics; preserve first module's input cells."""
+    plans, results, _, ledger = data
+    for strategy in ['full', 'adaptive', 'legacy_backward']:
+        config = {**plans[0], 'target_file': 'positive.py', 'strategy': strategy}
+        rid = module.digest(config)[:24]
+        targets = [{'path': 'positive.py', 'line': 1, 'end': None},
+                   {'path': 'positive.py', 'line': 1, 'end': 2}]
+        plans.append(config)
+        results.append({'config': config, 'run_id': rid, 'valid': True,
+                        'coverage': {'universe': targets, 'covered': targets}})
+        ledger['runs'][rid] = {}
+        ledger['requests'][rid] = {'run_id': rid, 'usage': {'input_tokens': 1000}}
+
+
+def test_all_zero_branch_is_explicit_structural_na_not_missing(tmp_path):
+    data = fixture_data(tmp_path, unknown_arm=None)
+    remove_branch_targets(data)
+    out = module.evaluate(*data, tmp_path)
+    assert out['summary']['coverage_gate_decision'] == 'pass_applicable_metrics'
+    assert out['summary']['branch_difference_pp'] is None
+    assert out['summary']['coverage_metrics']['branch']['status'] == 'structural_na'
+    assert out['summary']['coverage_metrics']['branch']['structural_na_module_count'] == 1
+    for row in out['runs']:
+        assert row['coverage_denominators'] == {'line': 1, 'branch': 0}
+        assert row['coverage_status']['branch'] == 'structural_na'
+        assert row['coverage']['branch'] is None
+    assert out['modules'][0]['arms']['full']['coverage_denominators']['branch'] == 0
+    assert out['summary']['known_only_ratio'] == 10
+
+
+def test_mixed_zero_branch_retains_input_and_line_and_compares_positive_pair(tmp_path):
+    data = fixture_data(tmp_path, unknown_arm=None)
+    remove_branch_targets(data)
+    # Line outcome on zero-branch module still contributes, despite branch NA.
+    data[1][1]['coverage']['covered'] = []
+    add_positive_module(data)
+    out = module.evaluate(*data, tmp_path)
+    assert out['summary']['known_only_ratio'] == 5.5
+    assert out['summary']['line_difference_pp'] == -50
+    assert out['summary']['branch_difference_pp'] == 0
+    metric = out['summary']['coverage_metrics']['branch']
+    assert metric['applicable_module_count'] == metric['structural_na_module_count'] == 1
+    assert metric['status'] == 'pass'
+    assert out['summary']['coverage_gate_decision'] == 'fail'
+
+
+def test_invalid_positive_run_not_removed_beside_structural_na(tmp_path):
+    data = fixture_data(tmp_path, unknown_arm=None)
+    remove_branch_targets(data)
+    add_positive_module(data)
+    data[1][-2]['valid'] = False
+    out = module.evaluate(*data, tmp_path)
+    assert out['summary']['coverage_gate_decision'] == 'unresolved_missing_coverage'
+    metric = out['summary']['coverage_metrics']['branch']
+    assert metric['unresolved_module_count'] == 1
+    assert metric['difference_pp'] is None
+    assert out['runs'][-2]['coverage_status']['branch'] == 'unresolved_missing_coverage'
+    assert out['runs'][-2]['coverage_denominators']['branch'] == 1
+
+
+def test_invalid_line_on_zero_branch_module_remains_unresolved(tmp_path):
+    data = fixture_data(tmp_path, unknown_arm=None)
+    remove_branch_targets(data)
+    data[1][1]['valid'] = False
+    out = module.evaluate(*data, tmp_path)
+    assert out['summary']['coverage_metrics']['branch']['status'] == 'structural_na'
+    assert out['summary']['coverage_metrics']['line']['status'] == 'unresolved_missing_coverage'
+    assert out['summary']['coverage_gate_decision'] == 'unresolved_missing_coverage'
+
+
+def test_all_empty_universes_have_no_applicable_metric(tmp_path):
+    data = fixture_data(tmp_path, unknown_arm=None)
+    for result in data[1]:
+        result['coverage'] = {'universe': [], 'covered': []}
+    out = module.evaluate(*data, tmp_path)
+    assert out['summary']['coverage_gate_decision'] == 'unresolved_no_applicable_metrics'
+    assert all(m['status'] == 'structural_na' for m in out['summary']['coverage_metrics'].values())
+    assert out['summary']['known_only_ratio'] == 10
+
+
+@pytest.mark.parametrize('same_size', [False, True])
+def test_structural_na_requires_identical_target_universe(tmp_path, same_size):
+    data = fixture_data(tmp_path, unknown_arm=None)
+    remove_branch_targets(data)
+    target = {'path': 'm.py', 'line': 9, 'end': None if same_size else 10}
+    data[1][1]['coverage'] = {'universe': [target], 'covered': [target]}
+    with pytest.raises(ValueError, match='universe differs'):
+        module.evaluate(*data, tmp_path)
