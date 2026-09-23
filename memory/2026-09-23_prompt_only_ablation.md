@@ -51,3 +51,13 @@ uses explicit _context_proxy keys, not falsely precise candidate-stage attributi
 Watcher checks actual launch+FIFO receipts against protocol/hash/runtime/IDs/ledger.
 V9 conclusion and ablation plan installed+8filehashverified in Obsidian; stage
 artifacts/v9-completed-vault-stage. No historical outcome changed.
+
+## Actual launch
+
+Protocolbe7c677dc93cacf465d22e117321e28a26c06244 pushed+remoteverified. Single
+FIFO4 generation session94835 and automaticofflineanalysis session80922 started.
+60freshIDs registered; firstverifiedheartbeat4checkpoints/4pendingAPI. receipt,
+fifo-receipt,started,analysis-freeze/check-only/logs under
+artifacts/code-elimination-ablation-v1-launch. All60 mustfinishbeforecomparison.
+Independentpreflight read-onlyreview verified875hashes and rebuiltall140same-state
+prompt pairs fromfrozenruntime; noextraSUTexecutions/API. Nointerimoutcomes read.

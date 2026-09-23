@@ -1,3 +1,14 @@
+# Current: prompt-only ablation60 launched
+
+Frozen302a1de passes708tests/4optionalhistoryskips,Ruff/mypy49. Protocolbe7c677
+pushed and remoteverified. Final6canonicalcells/12initialpayloads/140same-state
+construction preflight and independentread-onlyreconstruction pass. 1389inputs
+frozen. SingleFIFO4 launcher session94835; automaticall60analysis session80922.
+Launch heartbeat:60registered,4checkpoints,4pendingrequests. SamecanonicalUSD200ledger.
+Actualreceipts artifacts/code-elimination-ablation-v1-launch; outputs
+artifacts/code-elimination-ablation-v1. Do notduplicate launch ormodifyfrozeninputs.
+Nointerim comparativeoutcomes inspected. Freshvalidation/formal remainunlaunched.
+
 # Current: prompt-only ablation preparation; V9 complete
 
 New source_presentation=prompt_only keeps the whole original module verbatim;
