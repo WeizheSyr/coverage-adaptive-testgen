@@ -152,3 +152,27 @@ def test_native_replay_candidate_count_na_requires_exact_persisted_suite(tmp_pat
     else:
         with pytest.raises(ValueError):
             module.validate_native_suite(canonical, artifact, tmp_path/'result.json', inspected, evidence)
+
+
+@pytest.mark.parametrize('change', [None, 'missing', 'extra', 'ambiguous', 'alias', 'row'])
+def test_import_project_name_inventory_maps_only_via_exact_metadata(change):
+    targets = {'a': {'project': 'one', 'project_root': '/sources/one'},
+               'b': {'project': 'two', 'project_root': '/sources/two'}}
+    proof = {'projects': {'one': {'a.py': 'h1'}, 'two': {'b.py': 'h2'}},
+             'rows': [dict(t) for t in targets.values()]}
+    if change == 'missing':
+        proof['projects'].pop('two')
+    elif change == 'extra':
+        proof['projects']['other'] = {}
+    elif change == 'ambiguous':
+        targets['c'] = {'project': 'one', 'project_root': '/different'}
+    elif change == 'alias':
+        targets['b']['project_root'] = '/sources/one'
+    elif change == 'row':
+        proof['rows'][0]['project_root'] = '/different'
+    if change is None:
+        assert module.import_project_inventory(targets, proof) == {
+            '/sources/one': {'a.py': 'h1'}, '/sources/two': {'b.py': 'h2'}}
+    else:
+        with pytest.raises(ValueError):
+            module.import_project_inventory(targets, proof)

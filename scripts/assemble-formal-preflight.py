@@ -91,6 +91,21 @@ def target_rows(rows: list[dict[str, Any]], targets: dict[str, Any], label: str)
     return indexed
 
 
+def import_project_inventory(targets: dict[str, Any], imports: dict[str, Any]) -> dict[str, Any]:
+    """Import proof keys are project names; engine proof keys are absolute roots."""
+    names: dict[str, str] = {}
+    for target in targets.values():
+        name, root = target['project'], target['project_root']
+        require(name not in names or names[name] == root, 'Ambiguous project name/root mapping')
+        names[name] = root
+    require(len(set(names.values())) == len(names), 'Multiple project names alias one root')
+    require(set(imports['projects']) == set(names), 'Import project inventory population differs')
+    for row in imports['rows']:
+        require(row['project'] in names and row['project_root'] == names[row['project']],
+                'Import row project/root differs')
+    return {root: imports['projects'][name] for name, root in names.items()}
+
+
 def capacity_population(expected: dict[str, Any], proof: dict[str, Any], canonicalize: Any) -> None:
     plans = {r['run_id']: r for r in expected['runs'] if r['runner_kind'] == 'engine'}
     require(len(plans) == 576 and len(proof['rows']) == proof['distinct_settings'] == 192,
@@ -192,7 +207,7 @@ def assemble(args: argparse.Namespace) -> dict[str, Any]:
     ir = target_rows(imports['rows'], targets, 'native import')
     capacity_population(expected, capacity, lambda c: config_dict(RunConfig(**c)))
     projects = {p: project_hashes(Path(p)) for p in {t['project_root'] for t in targets.values()}}
-    require(projects == capacity['projects'] == imports['projects'], 'Project inventory drift')
+    require(projects == capacity['projects'] == import_project_inventory(targets, imports), 'Project inventory drift')
     for tid, target in targets.items():
         require(expected['source_inventory'][tid] == projects[target['project_root']], 'Matrix source inventory drift')
         require(file_hash(Path(target['project_root'])/target['target_file']) == target['source_sha256'], 'Target source changed')
