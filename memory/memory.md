@@ -1,3 +1,14 @@
+# V6 descriptive elimination accounting (development still running)
+
+Added scripts/decompose-elimination-tokens.py: original full R, full AST-rendered
+F, selected E; split signed token reduction into formatting and pruning/guard
+rewriting. Actual E must equal saved sent source and full payload hash. Only
+exact_unique requests enter weights; ambiguous links counted separately.
+Seven focused tests and Ruff pass. Historical counterfactual and actual smoke
+outputs preserved in artifacts/v6-decomposition-offline; not V6 live outcomes.
+No runtime/gate/sample/budget changes. V6 batch74389 and watcher46070 remain
+active; latest observed23/120 completed, fresh checkpoints. Follow final gate.
+
 # Formal V6 preparation (development still running)
 
 Guarded configs/formal-candidate-v6 preserves exact24/8sample+masterorder,

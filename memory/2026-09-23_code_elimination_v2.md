@@ -310,3 +310,18 @@ exactanalysis/gatepopulation+provenance.18tests passed; benchmarkagentreproduced
 oldV5relabel vulnerability beforefix and verifiedreject afterfix. No method
 sourcechanges or paidrunrestart. Both prioractiveVaultsync8notes andremote
 0b6d096 handoffverified.
+
+Added descriptive R/F/E source and complete-payload token decomposition in
+scripts/decompose-elimination-tokens.py with seven focused tests (all pass),
+Ruff and diff checks. Full normalized AST equality verified, actual E source
+and payload hashes exact, only exact_unique request weights; unknown links
+explicitly counted. Full fallback actual contributions0/0, nonAST reductions
+unsupported, negative components retained. Does not change any gates/runtime.
+Historical counterfactual1072contexts/2744requests and actualV5 smoke133contexts/
+459requests preserved in artifacts/v6-decomposition-offline (v5-actual-v2 has
+final equality guards). Black historical-state reduction438=417format+21
+structure illustrates why positive deletion alone cannot attribute all savings.
+These are offline V5-state diagnostics, not liveV6 performance. Worked Ansible
+example full346/F345/legacy289/adaptive318,36originalheads; formatting1token,
+legacy structure56/adaptive27. Docs formal-analysis-protocol-v6 and offline
+example updated. Frozen8f8 untouched; live batch latest23/120 with freshheartbeat.
