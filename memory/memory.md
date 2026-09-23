@@ -1,3 +1,10 @@
+# Formal arithmetic prepared; ablation generation complete
+
+All60 ablation generation results present, generation94835 exit0. Automatic
+analysis80922 active; no final effect conclusion yet. Formal arithmetic kernel
+passes22tests/Ruff/mypy and independent review; not a raw-evidence gate or formal
+seal. See memory/2026-09-23_formal_statistics_preparation.md.
+
 # Latest verified preparation: fresh validation still guarded
 
 Commonruntimeef76822 passes737tests/4optionalhistoryskips,Ruff/mypy49; all49generator
