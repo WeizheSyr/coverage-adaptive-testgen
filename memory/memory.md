@@ -1,3 +1,10 @@
+# Current: fresh paired validation30 completed and passes
+
+Generation74279/analysis98949/rawdecision64492 EXIT0. Fixed3moduleline
++12.05446pp,branch+13.09309pp versusfreshnative;branchsize-19.49894%,
+retention817/817,totaltokens-37.44–39.99%. All30valid; independentauditpassed. Read newrepo memory/2026-09-23_fresh_validation_completed.md.
+Formal648 analyses/sealerstillinprogress, noformalAPI. Earlierlivestatusobsolete.
+
 # Latest formal preparation:648 identities and24native proofs complete
 
 Completeguarded648 matrix independentlyverified;24nativeimports/upstream
