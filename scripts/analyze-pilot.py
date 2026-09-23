@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--results", default="artifacts/pilot-v1")
     parser.add_argument("--ledger", default="artifacts/api-budget.json")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--batch-status", default="artifacts/pilot-v1/batch-status.json")
     args = parser.parse_args()
     protocol = json.loads(Path(args.protocol).read_text())
     expected = {stable_hash(asdict(RunConfig(**r)))[:24] for r in protocol["runs"]}
@@ -31,7 +32,12 @@ def main():
     raw = [json.loads(p.read_text()) for p in paths]
     if {r["run_id"] for r in raw} != expected or len(raw) != len(expected):
         raise ValueError("Incomplete or unexpected pilot cells")
-    report = build_report(paths, ledger_paths=(args.ledger,))
+    report = build_report(
+        paths,
+        ledger_paths=(args.ledger,),
+        expected_run_ids=sorted(expected),
+        batch_status_paths=(args.batch_status,),
+    )
     if any(r["fingerprints"]["generator"]["dirty"] for r in raw):
         raise ValueError("Pilot generator was not frozen")
     output = Path(args.output)

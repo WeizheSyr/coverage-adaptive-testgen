@@ -1,47 +1,65 @@
-# Requirements and evidence
+# Verified delivery: M0–M6
 
-Intermediate integration status, 2026-09-23. The last previously verified pilot
-freeze is `c5a4dba` (114 tests, Ruff/mypy clean). Further reporting, timing,
-recovery and baseline changes are being integrated; that count does not certify
-the current working tree. Root final verification and artifact audit are pending.
+Completed 2026-09-23. Runtime freeze `a506148` passed **159 tests**, Ruff and mypy
+in the independently reconstructed `adaptive-testgen-final` Conda environment.
+The preceding clean installation at `347ae9d` passed157 tests; two added regression
+cases and their fixes passed the full159-test suite at the final runtime freeze.
+Hosted GitHub Actions has not been independently observed; these are local checks
+using the checked-in CI/check commands, including actual Bubblewrap and native
+CoverUp integration with its independently rebuilt environment.
 
-| Gate | Implemented or verified evidence | Remaining acceptance evidence |
-|---|---|---|
-| M0 | Independent Git/package; Linux Conda and pip locks; independent core reconstruction; schemas, provenance, offline CI definition | Final integrated clean reconstruction; hosted CI observation |
-| M1 | Actual Bubblewrap execution; immutable original SUT; stable line/SlipCover branch coordinates; complete-suite replay; pure reporting | Final regression freeze after current changes |
-| M2 | Full/CFG/dependency contexts; static summaries; prefetch/demand/hybrid providers; coverage-triggered reset; module shared suite | Final integrated regression audit |
-| M3 | Bounded scheduling; atomic locked checkpoints; fingerprinted resume; durable shared ledger; retries/rate limits and injected failures | Final timing, provider rejection and recovery regression evidence |
-| M4 | Four mechanism variants; optional real offline LLMLingua2; isolated Pynguin diagnostics; historical CoverUp provenance and controlled-history implementation | Root review of upstream adaptation and live/history artifacts; retain unsupported/provider failures explicitly |
-| M5 | Paid fixture smoke; preregistered 72-run, three-project primary pilot and 16-run extensions; ledger/audit artifacts retained | Final completeness/recovery reconciliation, analysis, failure cases, curves and evidence-based budget/repeat recommendation |
-| M6 | Pinned 24-project/509-module sources; all environments independently rebuilt; 509 original/rebuilt import and exact coverage-universe matches; predeclared strata; full formal draft; repeat/subgroup/missing-task reports | Final operational documentation/requirement audit and clean release freeze; formal execution remains separately scoped |
+| Gate | Acceptance evidence |
+|---|---|
+| M0 | Independent Git/package, Conda definitions/exact locks, clean reconstruction, schemas, third-party provenance, offline CI workflow |
+| M1 | Original-source read-only execution, SlipCover coordinates/denominators, failure classification, stable-suite acceptance/final replay, independent pure aggregation |
+| M2 | Full/CFG/dependency strategies, original-coordinate rendering, static summaries and retrieval, gain-triggered reconstruction/reset, module budget/callable selection; replay regressions |
+| M3 | Bounded async work, rate/retry limits, durable shared/global/per-run budgets, atomic locked checkpoints, source/code/env resume checks, crash/cancel/429/unknown-spend tests |
+| M4 | 4 mechanism cells; 3 dependency modes; real pinned LLMLingua2; historical CoverUp native algorithm with disclosed transport/sandbox adapter; Pynguin; same-state history forks with actual11223/11223 input-token calibration |
+| M5 | 72 primary +16 extension real tasks, all preserved and uniformly remeasured; source-to-run-to-report provenance; cost-prefix/endpoint figures, failure/rejection/NA policies, repeat uncertainty and recommendations |
+| M6 | 24 independently reconstructed CM/PY environments;509/509 import/universe matches; immutable manifests/strata;12216-cell proposed multi-budget/repeat matrix; reporting and operations handoff |
 
-## Concrete preparation and reporting artifacts
+## Results and limits
 
-- `benchmarks/manifests/`: pinned CSVs/tree identities and compact full-source/
-  verified-environment inventories. Full source receipts verify unchanged SUTs.
-- `benchmarks/env-locks/full/`: 24 project lock sets, compatibility adaptations
-  and independent reconstruction evidence. Python 3.11 harness adaptations are
-  explicitly distinct from historical dependency pins.
-- `artifacts/benchmarks/cm-py-full-v4.json`: complete source manifest.
-- `artifacts/benchmarks/cm-py-environment-verified-v1.json`: frozen joined source,
-  environment and module-probe evidence. Older versions and failed attempts remain.
-- `artifacts/benchmarks/formal-proposed-v2.json`: 509 modules × four variants ×
-  three repeats × budgets $0.01/$0.03 = 12,216 configurations, $244.32 ceiling sum.
-  All configurations are planning-only, with separate authorization required.
-- Reporting now supports evidenced zero-request accounting, expected task/status
-  reconciliation, per-task repeat mean/sample SD, metadata subgroup labels, and
-  explicit incomparable wall-time exclusion. Scoped formal/report checks: 18 pass,
-  Ruff/mypy clean; these do not replace the final integrated suite.
+Primary72:53 targets_complete,9 stagnation,10 prompt_rejected. All have verified
+final partial-or-complete suite metrics; empty accepted suites correctly report
+zero covered targets. The original62 completed results exactly match independent
+remeasurement. Extensions16:10 complete,3 stagnation,1 tool_limit,1 rejected,
+1 round_limit. The full matrix is represented, with original scheduler failures
+retained separately. [Internal report](reports/2026-09-23--redevelopment-pilot--r01--round-review.md)
+contains numerical results, caveats and budget/repeat recommendations.
 
-Source preparation, environment compatibility, completed generation, and research
-comparison are separate gates. Historical paper tables do not supply new results.
-The $200 user authorization covers implementation/pilots, not the formal campaign.
-Large local artifacts live under ignored `artifacts/`; compact inventories and
-locks are versioned. Artifact paths describe this workspace; clean-machine
-reconstruction follows [benchmarks](benchmarks.md), [operations](operations.md)
-and the [formal protocol](formal-protocol.md).
+No superiority claim follows: only3 selected projects, high context fallback, and
+all12 exploratory multiplicity-corrected p-values equal1. Historical pilot wall
+time omits initialization; recovered rejection wall proxies are excluded from time
+comparisons. Current code fixes initialization accounting and records overruns.
+No-usage requests retain reservations; known cost is not a supplier invoice.
 
-Remaining root-owned closure includes final pilot/extension outcome accounting,
-external/history review, final checks/rebuild, exact commit-to-artifact provenance,
-updated memory and authorized remote synchronization. This document deliberately
-remains intermediate until those results are recorded.
+CoverUp v2 accepted8 files before its24-call limit; shared replay passed with
+90.48% line/100% branch coverage on one module. This is the historical native
+algorithm adapted to Luna and isolation, not exact historical model/environment
+replication. Pynguin's3 real module trials preserve skip/xfail failures rather than
+claiming their coverage. Compression and history evidence are engineering checks.
+
+## Formal experiment boundary
+
+The draft covers509 modules ×4 variants ×3 independent repeats ×$0.01/$0.03:
+12216 runs and$244.32 summed ceilings. It is deliberately **not launched** and
+cannot pass the live CLI draft guard. Current authorization is$200 cumulative for
+implementation/pilot; neither the ledger ceiling nor experimental scope was
+silently expanded. M6 readiness does not mean formal results or manuscript
+revision are complete. Original code, Overleaf and historical results are intact.
+
+## Reproducibility entry points
+
+- [README](../README.md): setup and executable examples.
+- [Operations](operations.md): canonical campaign, resume, reporting and timing.
+- [Formal protocol](formal-protocol.md): module identity, strata, planned matrix.
+- [Acceptance review](acceptance-review.md): findings and closure evidence.
+- [Release inventory](release-evidence.json): freezes, logs, reports, locks and hashes.
+- `artifacts/reports/primary-v2/`, `artifacts/reports/extensions-v2/`,
+  `artifacts/history-pilot-v1/report/`: complete analysis outputs.
+
+Large artifacts are preserved locally under ignored `artifacts/`; Git contains
+code, locks, protocols, reports and their checksum inventory. Restore these
+artifacts at the recorded paths to resume historical runs; do not rewrite their
+fingerprints to bypass compatibility checks.

@@ -28,7 +28,7 @@ paid implementation runs. This ceiling is not authorization to launch a separate
 scoped full benchmark. Paid fixture smoke and project pilot/extension work have
 occurred under this ledger; consult durable request audits and finalized reports
 for actual costs and completion rather than inferring them from configuration.
-The proposed formal matrix remains unexecuted and separately authorized.
+The proposed formal matrix remains unexecuted and requires separate authorization.
 
 
 Reporting joins each run's own measurements and request accounting. A registered

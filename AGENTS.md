@@ -4,7 +4,7 @@ Read memory/memory.md before working. Development specification: docs/REDEVELOPM
 
 - This is an independent Git repository. Use explicit repository roots.
 - User configured origin as git@github.com:WeizheSyr/coverage-adaptive-testgen.git. Use this remote for authorized pushes; do not change it without instruction.
-- Use Conda for Python environments; environment definitions and locks will be added during development.
+- Use Conda for Python environments; maintain environment.yml and env-locks/; rebuild with scripts/rebuild-env.sh.
 - Method redesign is allowed. Preserve original-program execution, stable coverage coordinates and independent result aggregation.
 - Preserve historical outputs and adjacent reference repositories.
 - Update this guide and memory after meaningful changes. Use subagents for useful independent work with non-overlapping ownership.
@@ -15,3 +15,9 @@ Read memory/memory.md before working. Development specification: docs/REDEVELOPM
 - API implementation/pilot budget authorized: $200 cumulative, gpt-6-luna. Use one durable shared ledger, account unknown requests conservatively; never put keys in artifacts.
 - Candidate code uses the fail-closed Bubblewrap runner. trusted-process is for hand-authored diagnostics only, never generated tests.
 - Preserve independent initial/candidate/accepted measurements and final whole-suite replay.
+
+## Verified handoff (2026-09-23)
+
+M0–M6 development complete; see docs/IMPLEMENTATION_STATUS.md and docs/release-evidence.json. Runtime a506148 passed159 tests in a rebuilt Conda environment. Preserve pilot c5a4dba and evaluation worktrees for exact historical recovery. Whole CM/PY formal campaign is draft-only,12216 runs/$244.32; do not bypass the current$200 campaign or draft guard.
+
+Terminal provider refusals must not be resent as crash recovery. Derived offline results preserve original generator fingerprints and separate evaluation provenance. Never combine missing tasks with successful-only tables; supply expected matrices. Historical pilot wall scope differs from current code; incomparable proxies stay out of time comparisons.

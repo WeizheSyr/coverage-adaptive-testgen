@@ -18,3 +18,11 @@
   authorization gate; formal generation experiments have not run.
 - Paid implementation pilot evidence is being finalized. Final integrated
   acceptance, results analysis and release freeze remain pending.
+
+## Verified delivery — 2026-09-23
+
+M0–M6 complete:159 integrated tests in rebuilt Conda;24 rebuilt project environments,
+509 module checks;72+16 real tasks uniformly remeasured. Added terminal refusal
+handling, offline finalization provenance, complete-task accounting, within-task
+repeat variability, formal complexity labels and native CoverUp request isolation.
+Formal campaign remains unexecuted. See release-evidence.json and the dated report.

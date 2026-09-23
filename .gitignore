@@ -13,3 +13,6 @@ build/
 dist/
 artifacts/
 .conda/
+
+# Machine-local Obsidian binding
+.codex/project-memory/

@@ -74,3 +74,7 @@ formal matrix is also concretely generated: 12,216 configurations and $244.32
 summed proposed ceilings, draft-only and requiring separate authorization. These
 facts establish preparation capability; they do not mean the formal experiment
 has executed or the method outperforms controls.
+
+## Final root closure
+
+All remaining implementation gates above are closed: runtime a506148 passes159 tests in rebuilt Conda, all72+16 expected tasks are remeasured, nativeCoverUp and3history arms have live evidence, reportCLI reconciles matrix/status/labels, and finalstatus/memory/report are refreshed. See docs/IMPLEMENTATION_STATUS.md and release-evidence.json. Formalbenchmark remainsunrun.
