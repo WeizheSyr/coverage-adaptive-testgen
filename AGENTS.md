@@ -89,3 +89,10 @@ launched frozen8f8f0a4 after final6/24preflight; never resume frommutablemain.
 Use artifacts/worktrees/elimination-dev-v6 and mainabsolute configs/campaign.json.
 FormalV5tooling proofs cannotbe relabelled asV6. Source-only nextvalidation
 selection isfixedinconfigs/module-elimination-validation-selection-v6.json.
+
+FormalV6candidate docs/formal-protocol-v6.md remainsguarded, notsealed.
+Fresh32cells/56executions and96payloadchecks pass underfrozen8f8runtime.
+Useexplicit --method-commit whensealing andnewdecisionevidencecontract in
+docs/formal-sealing.md: actualall60validationresults mustmatchcleanmethod
+provenance andprospectivematrix, analysis/gateIDs/hashes.18focusedtests and
+independentreview verifiedoldV5-to-V6 relabellingisrejected.

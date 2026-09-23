@@ -298,3 +298,15 @@ requestsidenticalpermodule, configdry-runblocked. Evidence validation-v6-preflig
 V6offlineworkedexample Ansible sameV5state:full36heads/346tokens,legacy29/289,
 adaptive33/318. Oldmethodmoreaggressive; noV6actualsent/effectclaim. See
 docs/code-elimination-v6-offline-example.md.
+
+DuringV6development verifiedwait (livebatch74389 confirmedprocess), prepared
+formalV6guarded480 preserving24/8sample+order. Fresh32cells/56exec and96capacity
+checks pass under8f8runtime. All96 initialpayloads matchV5final; noAPI/seal.
+New scripts/build-formal-candidate-v6.py +configs/formal-candidate-v6 +
+docs/formal-protocol-v6.md/formal-analysis-protocol-v6.md.
+Sealer generalized explicitfullmethodSHA and hardened actualvalidationbinding:
+methodprovenance/design/all60hashedresults/config+generator fingerprints and
+exactanalysis/gatepopulation+provenance.18tests passed; benchmarkagentreproduced
+oldV5relabel vulnerability beforefix and verifiedreject afterfix. No method
+sourcechanges or paidrunrestart. Both prioractiveVaultsync8notes andremote
+0b6d096 handoffverified.

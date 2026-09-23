@@ -1,3 +1,15 @@
+# Formal V6 preparation (development still running)
+
+Guarded configs/formal-candidate-v6 preserves exact24/8sample+masterorder,
+456newengineIDs/24unchangednativeIDs; noformalAPI/seal. Frozen8f8 preflight
+artifacts/formal-preflight-v6/frozen-v1/preflight-index.json passes32cells/56exec;
+formal-capacity-v6 passes96/96 initialpayloads equalV5final. Formalprotocol/
+analysisv6 drafts prepared, unchangedstatisticalcontract.
+Sealer now --method-commit fullSHA plushashedmethodproof/design/all60results/
+exactanalysisgateIDs+provenance.18focusedtests+independentreviewpass; actual
+oldV5results relabelledV6 rejected. Futuredecisionrequiresnewfields in
+docs/formal-sealing.md. Underlying paidruntime8f8 unchanged.
+
 # V6 live development handoff
 
 Frozen8f8f0a414efac0f02f94f7eb85b155af86517de6 cleanworktree
@@ -14,7 +26,7 @@ Prospective newvalidation60 onpypara/isort/dataclasses-json preparedNOTlaunched;
 configs/module-elimination-validation-v6.json staysdry_run_only pendingroot
 completed-development decision. Formal480stillunsealed.
 
-# V6 continuation in progress
+# Historical: V6 prelaunch implementation
 
 V6commonpassing-testadmission and criterion/AST genuine-deletion reconstruction
 implemented;387tests/no skips,Ruff,mypy46srcfiles pass with source/testhashes
