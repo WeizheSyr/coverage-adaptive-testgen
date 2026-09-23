@@ -246,7 +246,6 @@ def audit_sent_contexts(run_roots: list[Path], audit_dir: Path, ledger_path: Pat
                         indices = exact.get(message["content"], [])
                         if indices:
                             hits.append((position, indices))
-                            possible.update(indices)
                             if len(indices) == 1:
                                 matched[indices[0]] += 1
                 active_position, active_indices = hits[-1] if hits else (-1, [])
@@ -261,6 +260,12 @@ def audit_sent_contexts(run_roots: list[Path], audit_dir: Path, ledger_path: Pat
                         active = candidates[chronology_index]
                         hits[-1] = (active_position, [chronology_index])
                         matched[chronology_index] += 1
+                # Only unresolved occurrences imply possible context use. A later
+                # byte-identical rotation may consume a cached response without
+                # ever being sent; chronology has already ruled it out above.
+                for _, indices in hits:
+                    if len(indices) > 1:
+                        possible.update(indices)
                 # Mutually exclusive components: last exact prompt is current; older prompts are history.
                 parts = {name: "" for name in ("source", "support", "dependency", "scaffolding", "history", "tool", "system", "unknown")}
                 for position, message in enumerate(messages):

@@ -155,3 +155,8 @@ V8 development120 launchedb772847 with uniformFIFO4; prospective10%branch gate
 andanalysisb0bf8af. See latestmemory and artifacts/v8-launch receipts. Single
 launcher only; actualpaidstate in frozenworktree, nevermutablemain. Analyze all
 120 before deciding nextmethod/freshvalidation. Historicalgates remainunchanged.
+
+V8 all120 completed: originalbranch17.518% passes10%, but2full+1legacy Ansible
+invalidfinals leavecoverageunresolved; nofreshvalidation/formalseal. Fivefalse
+ambiguouscontexts haveaudit-onlyfix; correctedreport separatelyidentified. Read
+latestmemory forcompletion/correctionreceipt andnextcommonstabilitywork.

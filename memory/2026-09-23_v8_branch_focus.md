@@ -87,3 +87,70 @@ Next: finish automated branch gate/review; stable fullcheck; new clean runtime
 freeze; sixmodule/24initialpayload preflight and ledger headroom; only then launch
 120 development cells via uniform FIFO4. Config remains dry_run_only with pending
 runtime. Fresh validation and formal480 remain guarded.
+
+## Postlaunch analysis readiness and independent final audit
+
+Operational snapshot:20/120resultfiles,24checkpoints; generation43186 andanalysis
+30357 confirmedlive. No comparativeinterimoutcomes inspected. Independent final
+watcher artifacts/v8-independent-audit/audit.py waitingfor120terminal+branchgate;
+child-owned session62925 is NOTaddressable byrootwrite_stdin, butPID1280andfresh
+watch.log confirmedlive. Neverinterpretrootunknownsessionasprocessfailure or
+launchduplicate. Rootcaninspect/proc exactscript/PID; agentcanpollownsession.
+
+Readiness proof artifacts/v8-launch/analysis-integrity-review.json:60hashchecks,
+120orderedIDs and5CLI/importchecks pass. FinalChinese builder staged at
+artifacts/v8-final-report-preparation/build_report.py, requires--final-authorized
+andfreshoutput AFTER actual+matchedbranchdecompositions complete. Checks120IDs
+againstcoveragegate/receipt, frozenhashes, ownmethod actualE equality; noAPI.
+Independent audit recomputes originaluniverse/coverageusage/branchgate andfixed6
+arithmetic, preservesinvalidNA/unknownreserves; noassumptionallrunsvalid.
+No runtime/protocolthreshold/source change or additionalpilotlaunch thisturn.
+
+## Closed-data mechanism audit while V8 runs
+
+Read-only6example trace on CLOSEDV7 singleton-group artifacts completed at
+artifacts/v8-closed-data-opportunity-audit/{README.md,examples.json,mechanisms.json,
+probe.py,trace.txt}. NoV8outcomes/API/sourcechanges. BlackParser.addtoken148->149
+and175->153 adaptive17/17vslegacy11/17: extra162/164decisions arise EARLIER in
+criterion_evidence ancestor-guard terminal enrichment, lateroutput_addedEMPTY.
+Loops retain183already; notopaque/tokenfallback. Blackpop230->231 andPytruncate
+82->83 havebranchmetric floors—alloriginal decisions are requestedsource/dest.
+Pyshortishrepr74->75 retains76max_length guard forreturnedvalue; Pygetrepr54->51
+needs52type-to-lambda inputtransform. Legacy's smaller viewmayloseoutputevidence.
+No new universally justified rule proved. Iteration-bounded terminal witnesses
+couldbeaprospectiveheuristic, butloopstate/crosscallstack risksneedexplicitfixtures;
+do notweakenliveV8 orrepeatprevious rejectedgenericpostdominance/opaqueprobes.
+
+Operationalcheck37/120results,41checkpoints,PID24933live; generation43186 unchanged.
+Fullgoalactive: thisturn yieldednewclosed-data mechanism evidence plusverifiedwait.
+
+## Closed V7 bounded witness opportunity (not adopted)
+
+Artifact-only prototype evaluated all274singleton groups and79all-target contexts,
+with unchanged48frozen runtime source hashes and no API/V8outcome inspection.
+See artifacts/v8-closed-data-opportunity-audit/witness-prototype/README.md and
+all-results.json. Pin every witness If predicate: preliminary guard-erasing six
+examples are preserved as invalid. Corrected grouped fixed-six branchmacro27.3103%
+versus13.4906%current; requested241/241 retained,0ambiguities. All-targetmacro only
+7.6285%. These populations are offline opportunities, not actual generated results.
+210groups selected/64full fallbacks;139selected lose other explicit output terminals,
+60have repeated-node paths; Black69/93selected end inRaise. This deliberate partial
+path heuristic is not feasibility/heap/semantic-equivalence proof. Independent review
+pending; liveV8 b772847 remains untouched. Nextdecision waitscomplete120/gates.
+
+Independent prototype review completed in witness-prototype/independent-review.md:
+nonempty CREDIT_CARDS dictionary makes selected zero-iteration path infeasible;
+Black repeated-node/heap-state and exception bias remain unresolved. Required branch
+coordinates alone do not prove scenario feasibility. Prototype head totals are
+source-only (README clarified), branch totals correctly include anchors. Not adopted.
+
+Read-only downstream tooling gap plan saved to artifacts/v8-final-report-preparation/
+validation-formal-gap-plan.md. Fresh validation is three fixed modules/60runs; branch
+gate currently hardcodes six/120 and needs prospectively bound3/60 variant. New runtime/
+config/protocol/preflight needed. Formal480 has48retain-history cells incompatible
+with reset-only branch_focus; formal driver serial1 needs explicit new scheduling
+implementation if FIFO4 retained. Old formal input-joint CI is not branch-primary.
+Do not relabel old validation or formal evidence. No tracked runtime edits/API batches.
+
+Operational verification at93/120: allthree process PIDs live, four active checkpoints
+updated within12seconds. No intermediate comparative outcomes inspected.

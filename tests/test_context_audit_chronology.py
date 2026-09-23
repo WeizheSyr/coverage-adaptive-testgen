@@ -108,3 +108,32 @@ def test_cached_response_reuse_does_not_require_an_extra_request(tmp_path):
     report = execute(fixture)
     assert [r['active_context_index'] for r in report['requests']] == [0, 1]
     assert all(r['match_resolution'] == 'accepted_event_chronology' for r in report['requests'])
+
+
+def test_resolved_earlier_prompt_does_not_mark_later_cached_only_rotation_sent(tmp_path):
+    fixture = make_run(tmp_path)
+    state, ledger = fixture[3:]
+    state['config']['criterion_policy'] = 'branch_focus'
+    coverage = state['initial_coverage']
+    for index, context in enumerate(state['contexts']):
+        context.update(requested_targets=coverage['universe'], coverage_snapshot=coverage,
+                       generation_round=0 if index == 0 else 2,
+                       reason='initial' if index == 0 else 'criterion_rotation')
+    state['candidates'] = [
+        {'accepted': False, 'round': 0, 'coverage_after': coverage,
+         'elapsed': 2.0, 'budget_after': {'calls': 1}},
+        {'accepted': False, 'round': 1, 'coverage_after': coverage,
+         'elapsed': 4.0, 'budget_after': {'calls': 2}},
+        {'accepted': False, 'round': 2, 'coverage_after': coverage,
+         'elapsed': 5.0, 'budget_after': {'calls': 2}},
+    ]
+    report = execute(fixture)
+    assert [r['active_context_index'] for r in report['requests']] == [0, 0]
+    assert all(r['match_resolution'] == 'context_event_chronology' for r in report['requests'])
+    assert [r['status'] for r in report['contexts']] == ['sent_exact', 'constructed_not_sent']
+    assert [r['exact_occurrences'] for r in report['contexts']] == [2, 0]
+    # If one request ties a creation boundary, evidence is genuinely unresolved.
+    ledger['requests']['q1']['started_at'] = 104.0
+    unresolved = execute(fixture)
+    assert all(r['match_status'] == 'ambiguous' for r in unresolved['requests'])
+    assert all(c['status'] == 'ambiguous_sent' for c in unresolved['contexts'])

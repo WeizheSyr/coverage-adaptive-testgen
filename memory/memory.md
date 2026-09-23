@@ -1,3 +1,34 @@
+# V8 complete: branch threshold passed, coverage decision unresolved
+
+All120 development runs completed; generation43186 andoriginalanalysis30357 exit0.
+Frozenb772 method unchanged. Original branchgate17.5180375% fixed-six passes10%;
+124adaptive postgain contexts1549->953 alternatives; requested1128/1128 across154
+adaptive sentcontexts. Inputadaptive/full bounds[.82287674,.83312109] pass; matched
+adaptive-state legacy branch25.5208% vsadaptive17.5180%. This is development only.
+
+117valid/3invalid final Ansible suites (full2,legacy1) leave primary coverage
+comparison unresolved; overall doesnotpass and nofreshvalidation/formal launch.
+Original report artifacts/reports/module-elimination-dev-v8 preserved; independent
+final-v2 audit passes evidence checks (firstorder-only final-v1 failure preserved).
+957requests:954completed,3unknown,0pending; actualUSD.24459138+reserved.004684625
+forV8, allcharged canonicalsharedUSD200ledger.
+
+Five ambiguouscontext statuses are auditbookkeeping defects: lateridentical
+rotations consumedcachedresponses with noAPIrequest. Minimal context_audit fix
+25tests/Ruff/mypy andindependent18tests+mixedambiguitycase pass. Corrected offline
+analysis session27911 writes artifacts/reports/module-elimination-dev-v8-corrected
+using frozenb772, frozenanalysis scripts, sameledger snapshot, externalhash-bound
+evaluation-onlyoverride artifacts/v8-corrected-analysis. No raw changes/APIreruns.
+Expect650sent_exact/64unsent/0ambiguous, unchanged957requestlinks andbranchcounts.
+
+Codeagent diagnosinginvalids: JsonRpcServer unorderedobjectset choosesfirstmatching
+method; generatedtests registermultiple fail() handlers causingnondeterministic
+assertions, whileothercase passes butiterationcoveragevaries. Do not alterSUT or
+relabelunstableresults; nextprospectivecommonfinalization design pending.
+Paperagent owns docs/module-elimination-v8-decision.md andstagedfinalVault; root
+owns memory/AGENTS. Finishcorrected audit/report, documentfailure, then reliability
+work withV8elimination fixed. Do notadoptriskyboundedwitness merelytoimprovebranchscore.
+
 # V8 development120 running with fixed branch gate
 
 Generation frozenb7728475a363a9af4e115b7dc05d097f72065b9c at
