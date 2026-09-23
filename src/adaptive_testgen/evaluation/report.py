@@ -217,9 +217,33 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
             raise ValueError("Final execution does not support reported valid coverage")
     if valid and execution is None and final.covered:
         raise ValueError("Nonempty valid final coverage lacks suite execution")
-    accepted = sum(c["accepted"] for c in result["candidates"])
-    if accepted != result["accepted_count"]:
-        raise ValueError("Accepted count disagrees with candidates")
+    native_scope = result.get("candidate_validity_scope")
+    accepted: int | None
+    if native_scope is not None:
+        if (native_scope != "unavailable_native_candidate_observations"
+                or result.get("baseline_kind") != "coverup_native"
+                or config.get("strategy") not in {"coverup", "coverup_native"}
+                or not isinstance(result.get("baseline_generation_provenance"), dict)
+                or not result["baseline_generation_provenance"]
+                or result["candidates"] != [] or result["accepted_count"] is not None):
+            raise ValueError("Invalid native candidate observation scope")
+        native_files = result.get("native_accepted_test_files")
+        if (not isinstance(native_files, list)
+                or any(not isinstance(name, str) or not name for name in native_files)
+                or len(set(native_files)) != len(native_files)):
+            raise ValueError("Invalid native accepted test file inventory")
+        accepted = None
+        validity = {**_validity([]), **dict.fromkeys([
+            "candidate_count", "passed_candidates", "test_cases_collected_across_attempts",
+            "test_cases_passed_across_attempts",
+        ])}
+        validity["validity_na_reason"] = "native candidate observations unavailable"
+        validity["stage_scope"] = "native acceptance history unavailable; final suite evaluated separately"
+    else:
+        accepted = sum(c["accepted"] for c in result["candidates"])
+        if accepted != result["accepted_count"]:
+            raise ValueError("Accepted count disagrees with candidates")
+        validity = _validity(result["candidates"])
     if valid and not initial.covered <= final.covered:
         raise ValueError("Valid final suite lost initial coverage")
     model = {
@@ -281,7 +305,7 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
         "timing_scope": result.get("timing_scope"),
         "initialization_seconds": result.get("initialization_seconds"),
         "wall_overrun_seconds": result.get("wall_overrun_seconds"),
-        "validity": _validity(result["candidates"]),
+        "validity": validity,
         "cost": accounting.get(
             result["run_id"],
             {
@@ -293,6 +317,12 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
             },
         ),
     }
+    if native_scope is not None:
+        assert isinstance(native_files, list)  # Validated before constructing the row.
+        row.update(baseline_kind=result["baseline_kind"], candidate_validity_scope=native_scope,
+                   native_accepted_test_files=list(native_files),
+                   native_accepted_test_file_count=len(native_files),
+                   baseline_generation_provenance=result["baseline_generation_provenance"])
     for kind in ("line", "branch"):
         universe = {t for t in final.universe if t.kind == kind}
         before = initial.covered & universe
@@ -671,7 +701,9 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
         "candidate_count",
         "passed_candidates",
         "candidate_execution_validity",
+        "validity_na_reason",
         "accepted_count",
+        "native_accepted_test_file_count",
         "wall_seconds",
         "wall_time_comparable",
         "wall_time_source",
@@ -697,7 +729,7 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
                         for k in ("total", "initial", "new", "covered", "rate", "na_reason")
                     }
                 )
-            for key in ("candidate_count", "passed_candidates", "candidate_execution_validity"):
+            for key in ("candidate_count", "passed_candidates", "candidate_execution_validity", "validity_na_reason"):
                 flat[key] = row["validity"][key]
             flat.update(
                 {
