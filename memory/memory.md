@@ -1,3 +1,11 @@
+# V8 all-state replay complete
+
+453states/791requests replayed; source macro14.01813% but only56 additional
+source tokens, dominated by smallcodetiming denominator. Fullpayload local
+macro2.1171%, not livecost. Same-stateheaddeletion113/1355vslegacy183. NoAPI.
+Criterion-group offline opportunity underway before nextpaidpilot.
+See memory/2026-09-23_v8_renderer.md for evidence.
+
 # V8 renderer verified; group-selection opportunity pending
 
 V7 final120 failed input/source gates; final audit/strict report and decision are
