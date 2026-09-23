@@ -150,3 +150,8 @@ keep global budgets and universe unchanged. User confirmed prospective branch
 reduction>=10%, source+anchor original alternative exposure with fixedmodulemacro,
 no-opportunity contribution0 and 100%requestedbranch evidence retention. See
 memory/2026-09-23_v8_branch_focus.md and prospective V8 protocol. No paidlaunch yet.
+
+V8 development120 launchedb772847 with uniformFIFO4; prospective10%branch gate
+andanalysisb0bf8af. See latestmemory and artifacts/v8-launch receipts. Single
+launcher only; actualpaidstate in frozenworktree, nevermutablemain. Analyze all
+120 before deciding nextmethod/freshvalidation. Historicalgates remainunchanged.

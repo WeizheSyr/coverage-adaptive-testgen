@@ -1,3 +1,32 @@
+# V8 development120 running with fixed branch gate
+
+Generation frozenb7728475a363a9af4e115b7dc05d097f72065b9c at
+artifacts/worktrees/elimination-dev-v8-branch-focus; prospective analysis/protocol
+b0bf8af pushed origin/feat/code-elimination-v2. Fullruntime492tests/no skips104.07s;
+separatebranchgate16tests/Ruff/mypy andindependentreview pass. Finalupdatedconfig
+preflight artifacts/module-elimination-v8-preflight/final-launch-v2 passes6canonical
+cells/12executions/24initialpayloads, stableidentities andcanonicalledgerheadroom.
+
+SingleFIFO4 launcher session43186 (PID24933 at launchcheck); offlineanalysiswatcher
+session30357 (PID25072). Receipts artifacts/v8-launch/{receipt.json,
+launcher-receipt.json,analysis-freeze.json,started.json}; logs batch.log and
+analysis-watch.log. Output artifacts/module-elimination-dev-v8. Fourcheckpoints
+and actualAPI activity verified; no comparativeinterimoutcomes inspected. Never
+startduplicatebatch orresume frommutablemain. Watcher waitsall120 and uses copied
+hash-bound scripts +frozenb772imports foranalysis/oldusagegate/actualbranchgate/
+matchedbranchcounterfactual. AllcoststocanonicalUSD200ledger, samecampaign.
+
+Primaryuserconfirmed>=10% originalsource+anchor alternatives, fixedsixmacro,
+no-opportunity0; fullglobaltargets preserved, actualrequestedadaptivebranch
+retention100%, originalSUTcoverage tolerance-5pp. Tokens/costsecondary. Preserveall
+V2-V7originalfailures andschedules. Freshvalidation/formal stillunlaunched. Next:
+monitor operationalcounts only, thencompletegate/independentaudit/decision;
+continue methodwork onfailure orseparatefreshvalidationdecision onpass.
+
+Prior turn classification: progress—implemented/froze branch_focus, verified492
+tests and6/24preflight. Thisturn verified16test branchgate, pushed b0bf8af and
+launcheddeclared120; thefullresearchgoal remainsactive, notcomplete.
+
 # V8 prospective branch gate verified; launch preparation complete
 
 Frozen generationb772847 unchanged. New scripts/evaluate-branch-elimination-gates.py
