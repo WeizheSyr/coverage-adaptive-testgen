@@ -77,3 +77,14 @@ and artifact hashes. Development smoke runs record dirty state explicitly and mu
 not be presented as frozen research evidence. Artifact directories are ignored by
 Git; preserve them and commit a small inventory with hashes, not credentials or
 large generated test trees. Never overwrite previous run directories.
+
+## Timing boundary
+
+From the post-pilot timing fix, wall time starts when the scheduled task begins,
+including environment fingerprinting, initial suite/probe, dependency prefetch and
+first compression; it ends after the final stability replay. Queue waiting is not
+charged. Resume downtime remains part of elapsed wall time. Budget checks stop new
+rounds; in-flight requests/executions and mandatory final validation may overrun,
+with `wall_overrun_seconds` reported explicitly. The frozen c5a4dba pilot predates
+this fix: its wall values exclude initialization and must not be described as full
+end-to-end runtime. Its API ledger still includes all paid requests.

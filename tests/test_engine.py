@@ -99,3 +99,26 @@ async def test_last_round_and_missing_exports_recovered(subject, tmp_path):
     resumed = await GenerationRun(config, ReplayModel([]), output).run()
     assert resumed == result
     assert (output / "result.json").exists() and (output / "accepted_suite.json").exists()
+
+
+@pytest.mark.asyncio
+async def test_initialization_consumes_wall_budget(subject, tmp_path, monkeypatch):
+    import time
+
+    config = RunConfig(
+        str(subject), "subject.py", "classify", python=sys.executable, wall_seconds=0.02
+    )
+    model = ReplayModel([POSITIVE])
+    run = GenerationRun(config, model, tmp_path / "init-budget")
+    original = run.prompt
+
+    def delayed(coverage):
+        time.sleep(0.03)
+        return original(coverage)
+
+    monkeypatch.setattr(run, "prompt", delayed)
+    result = await run.run()
+    assert result["stop_reason"] == "wall_budget"
+    assert result["initialization_seconds"] >= 0.03
+    assert result["wall_seconds"] >= result["initialization_seconds"]
+    assert model.index == 0

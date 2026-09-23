@@ -229,42 +229,65 @@ class GenerationRun:
         """Choose a prompt scope without changing the module's evaluation/budget unit."""
         missing = {t for t in coverage.missing if t.path == self.config.target_file}
         if self.config.qualname is not None:
-            return self.config.qualname, missing, {
-                "policy": "configured_callable", "qualname": self.config.qualname,
-                "remaining_targets": len(missing),
-            }
+            return (
+                self.config.qualname,
+                missing,
+                {
+                    "policy": "configured_callable",
+                    "qualname": self.config.qualname,
+                    "remaining_targets": len(missing),
+                },
+            )
         candidates: list[tuple[str, int, int, int]] = []
 
         def collect(body: list[ast.stmt], prefix: str = "") -> None:
             for node in body:
                 if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                     start = min([node.lineno, *[d.lineno for d in node.decorator_list]])
-                    candidates.append((prefix + node.name, node.lineno, start,
-                                       node.end_lineno or node.lineno))
+                    candidates.append(
+                        (prefix + node.name, node.lineno, start, node.end_lineno or node.lineno)
+                    )
                     # Nested definitions belong to their enclosing outer callable.
                 elif isinstance(node, ast.ClassDef):
                     collect(node.body, prefix + node.name + ".")
 
         collect(ast.parse(self.source).body)
-        outside = {t for t in missing if not any(start <= t.line <= end
-                                                for _, _, start, end in candidates)}
+        outside = {
+            t for t in missing if not any(start <= t.line <= end for _, _, start, end in candidates)
+        }
         policy = "most_remaining_targets_then_source_line"
         if outside or not missing or not candidates:
             reason = "outside_callable_targets" if outside else "no_remaining_callable_targets"
-            return None, missing, {
-                "policy": policy, "qualname": None, "fallback_reason": reason,
-                "remaining_targets": len(missing),
-                "outside_callable_targets": Coverage(outside).to_dict()["universe"],
-            }
-        ranked = [(sum(start <= t.line <= end for t in missing), line, name, start, end)
-                  for name, line, start, end in candidates]
+            return (
+                None,
+                missing,
+                {
+                    "policy": policy,
+                    "qualname": None,
+                    "fallback_reason": reason,
+                    "remaining_targets": len(missing),
+                    "outside_callable_targets": Coverage(outside).to_dict()["universe"],
+                },
+            )
+        ranked = [
+            (sum(start <= t.line <= end for t in missing), line, name, start, end)
+            for name, line, start, end in candidates
+        ]
         count, line, name, start, end = min(ranked, key=lambda item: (-item[0], item[1]))
         scoped_missing = {t for t in missing if start <= t.line <= end}
         qualname = f"{name}@{line}"
-        return qualname, scoped_missing, {
-            "policy": policy, "qualname": qualname, "start_line": start, "end_line": end,
-            "remaining_targets": count, "module_remaining_targets": len(missing),
-        }
+        return (
+            qualname,
+            scoped_missing,
+            {
+                "policy": policy,
+                "qualname": qualname,
+                "start_line": start,
+                "end_line": end,
+                "remaining_targets": count,
+                "module_remaining_targets": len(missing),
+            },
+        )
 
     def prompt(self, coverage: Coverage) -> tuple[list[dict[str, Any]], dict[str, Any]]:
         active_qualname, active_missing, selection = self.active_context_target(coverage)
@@ -319,6 +342,7 @@ class GenerationRun:
         store.save(state)
 
     async def run(self) -> dict[str, Any]:
+        invocation_started = time.time()
         fingerprints = {
             "config": stable_hash(asdict(self.config)),
             "project": project_hashes(self.root),
@@ -393,7 +417,8 @@ class GenerationRun:
                     "contexts": [context],
                     "candidates": [],
                     "pending": None,
-                    "started_at": time.time(),
+                    "started_at": invocation_started,
+                    "initialization_seconds": time.time() - invocation_started,
                 }
                 atomic_json(self.output / "config.json", asdict(self.config))
                 self.save(store, state)
@@ -569,6 +594,11 @@ class GenerationRun:
                 "contexts": state["contexts"],
                 "accepted_count": sum(c["accepted"] for c in state["candidates"]),
                 "wall_seconds": time.time() - state["started_at"],
+                "initialization_seconds": state.get("initialization_seconds"),
+                "wall_overrun_seconds": max(
+                    0.0, time.time() - state["started_at"] - self.config.wall_seconds
+                ),
+                "timing_scope": "task invocation through final stable replay; includes initialization and any resume downtime; queue wait excluded",
             }
             result_dict = json.loads(json.dumps(result_dict))
             state["result"] = result_dict
