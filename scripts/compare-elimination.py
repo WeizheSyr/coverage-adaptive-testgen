@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ast
 import csv
+import inspect
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -118,10 +119,12 @@ def compare_state(source: str, qualname: str | None, missing: set[Target], path:
 
 
 def implementation_hashes() -> dict[str, str]:
-    root = Path(__file__).resolve().parents[1]
-    files = [Path(__file__), *sorted((root / "src/adaptive_testgen/context").glob("*.py")),
-             root / "src/adaptive_testgen/analysis/source.py"]
-    return {str(path.relative_to(root)): sha256(path.read_bytes()).hexdigest() for path in files}
+    # PYTHONPATH may select a frozen worktree: hash imported implementations,
+    # never assume the main checkout's source files were evaluated.
+    context_directory = Path(inspect.getfile(build_context)).resolve().parent
+    files = [Path(__file__).resolve(), *sorted(context_directory.glob("*.py")),
+             Path(inspect.getfile(analyze)).resolve()]
+    return {str(path): sha256(path.read_bytes()).hexdigest() for path in files}
 
 
 def build_comparison(audit_path: Path) -> dict[str, Any]:

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import ast
+import io
+import tokenize
 from hashlib import sha256
 from typing import Any
 
@@ -62,6 +64,11 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
     tree = ast.parse(source)
     target = select_target(tree, qualname)
     lines = source.splitlines()
+    tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
+    else_spans = [(keyword.start[0], colon.end[0], keyword.start[1])
+                  for keyword, colon in zip(tokens, tokens[1:], strict=False)
+                  if keyword.type == tokenize.NAME and keyword.string == "else"
+                  and colon.type == tokenize.OP and colon.string == ":"]
     original = _span(target) if not isinstance(target, ast.Module) else set(range(1, len(lines) + 1))
     nodes: dict[int, ast.stmt] = {}
     parents: dict[int, set[int]] = {}
@@ -184,9 +191,9 @@ def build_adaptive_context(source: str, qualname: str | None, missing: set[Targe
                 # its suite is shown, including loop-else; elif owns its own header.
                 first = (statement.body[-1].end_lineno or statement.body[-1].lineno) + 1
                 last = statement.orelse[0].lineno
-                for number in range(first, last):
-                    if lines[number - 1].lstrip().startswith("else:"):
-                        selected.add(number)
+                for keyword_line, colon_line, column in else_spans:
+                    if first <= keyword_line <= last and column == statement.col_offset:
+                        selected.update(range(keyword_line, colon_line + 1))
 
     separators(retained)
     # Get references from original regions, never parse incomplete rendered snippets.

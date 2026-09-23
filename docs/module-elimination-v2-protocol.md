@@ -49,3 +49,16 @@ projects relative to the first pilot. All happen to belong to CM; this does not
 validate PY generalization. Same36-cell design and gates planned after methodlock.
 No held-out generated outcomes are available at selection time. Preserve failures;
 do not swap difficult modules after observing outcomes.
+
+## Analysis clarification after launch, before aggregate outcome review
+
+The10% reduction target above did not specify a weighting scheme. This ambiguity
+is retained here explicitly; it is not retrospectively called preregistered. Report
+module-macro ratios of token sums, request-weighted ratios and unique-state results
+side by side. Post-gain modules with no sent elimination opportunity are NA and
+counted explicitly. No selection of a favorable weighting establishes success.
+The offline common-prompt metric includes the active user prompt only. Whole
+serialized-request counterfactuals must retain system/history/tools and replace
+only the exact active source view; they remain local estimates, not API billing.
+Actual provider input usage and full-run coverage/cost are separate pilot outcomes.
+Development gates are engineering decisions, not confirmatory hypothesis tests.

@@ -220,3 +220,29 @@ def test_original_else_separator_preserves_visible_guard(head):
     assert "    else:" in view.text
     assert view.text.index("    else:") < view.text.index("        y = 2")
     check_maps(source, view)
+
+
+@pytest.mark.parametrize("head", ["if x:", "for x in xs:", "while x:"])
+@pytest.mark.parametrize("separator", ["    else :\n", "    else\t:\n", "    else \\\n        :\n"])
+def test_tokenized_else_keeps_spaced_and_continued_original_separator(head, separator):
+    source = f"def f(x, xs):\n    {head}\n        return 1\n{separator}        y = 2\n    return y\n"
+    ast.parse(source)
+    criterion = next(n for n, line in enumerate(source.splitlines(), 1) if "y = 2" in line)
+    view = context(source, criterion)
+    separator_lines = set(range(4, criterion))
+    assert separator_lines <= set(view.retained_lines)
+    assert separator.rstrip("\n") in view.text
+    assert view.text.index(separator.splitlines()[0]) < view.text.index("        y = 2")
+    assert criterion in view.retained_lines
+    check_maps(source, view)
+
+
+def test_nested_elif_spaced_else_and_comments_have_correct_ownership():
+    source = ("def f(x):\n    if x == 0:\n        return 0\n    elif (x ==\n          1):\n"
+              "        # else : is only a comment\n        return 1\n    else : # actual separator\n"
+              "        value = 2\n    return value\n")
+    view = context(source, 9)
+    assert {4, 5, 8, 9} <= set(view.retained_lines)
+    assert 7 not in view.retained_lines
+    assert "    else : # actual separator" in view.text
+    check_maps(source, view)

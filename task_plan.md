@@ -8,12 +8,12 @@ Original paper numbers are trend references only. Prior release is preserved bel
 - [x] Complete exact sent-request diagnostic and component accounting.
 - [x] Implement named legacy_backward and adaptive strategies with original-coordinate tests.
 - [x] Compare full/cfg/legacy/adaptive at identical coverage states offline.
-- [ ] Predeclare module pilot sample, budgets and acceptance criteria; freeze tested code.
+- [x] Predeclare module pilot sample, budgets and acceptance criteria; freeze tested code.
 - [ ] Run independent module repeats, retain failures and analyze coverage/token tradeoffs.
 - [ ] Improve if needed using development evidence, then validate held-out modules.
 - [ ] Freeze formal protocol; update project/Vault memory and verified Git handoff.
 
-Status: exact request audit complete; first offline comparison exposed output-closure addback and marker inflation. Fixing these and guard separators before frozen pilot.
+Status: frozen5fb88af passed202tests/4optional skips, Ruff/mypy in cleanworktree.36-run module development pilot running under canonical campaign.
 Primary deliverable: docs/code-elimination-v2-report.md.
 Budget: existing canonical configs/campaign.json, USD200 cumulative maximum.
 Code elimination means actual removal of original statements/regions. Callable selection,

@@ -30,3 +30,17 @@ Adaptive4fallbacks vs91; allcontext token gains small. Postgain20contexts adapti
 removes58.5%heads; source/commonprompt sums about31.8%/12%smaller. This is an offline
 counterfactual, not livegeneration evidence. Tests scoped pass; full suite needs
 cleanfreeze rerun afterconcurrenttrackedfilechange triggered provenanceguard.
+
+Runtime5fb88af clean detached artifacts/worktrees/elimination-dev-v2:
+202passed,4optionalCoverUpintegration skips, Ruff/mypy40sourcefiles pass.
+36-run developmentpilot launched artifacts/module-elimination-dev-v2 with canonical
+mainrepo campaign,concurrency4. Still running; no efficacy conclusion. Verification
+receipt artifacts/module-elimination-dev-v2/verification.json. Never resume using
+maineditable package if itchanges; frozenPYTHONPATH required.
+
+Post-freeze renderer edgecase found for spaced/tabbed/continued else headers.
+Main fixed via tokenize;52contexttests pass. Token audit proves0affected separators
+in threedevelopment SUTs; running5fb88af remains immutable. Separate corrected
+freeze required forheldout. See docs/context-edgecase-review.md.
+Analysis helper scripts record actually imported library paths/hashes so explicit
+frozenPYTHONPATH counterfactuals cannot be mislabeled as currentmain implementation.
