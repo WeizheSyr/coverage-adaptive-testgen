@@ -1,3 +1,16 @@
+# Current: prompt-only ablation preparation; V9 complete
+
+New source_presentation=prompt_only keeps the whole original module verbatim;
+all remaining generation mechanisms match reconstruct. Focused real execution
+checks25passed. Fresh60-run paired development plan guarded, not launched. Read
+memory/2026-09-23_prompt_only_ablation.md and docs/code-elimination-ablation-v1-protocol.md.
+V9 generation+analysis exited0; independent raw1065request/179context audit passes.
+Prospective conservative coverage bounds line[7.500267,17.500267]pp and
+branch[4.977039,14.977039]pp; branch reduction19.793173%, retention1163/1163.
+Known native30 reused only for development. Repair contribution not isolated;
+fresh validation/formal still unlaunched. Historical state entries below are dated
+snapshots, not current launch instructions.
+
 # V9 adaptive candidate30 launched; automatic all-cell analysis active
 
 One verified FIFO4 wrapper session74151 (wrapperPID2898/generatorPID2951 at launch)

@@ -201,3 +201,10 @@ prospective contract, matrix, new branch gate and launcher are separate from old
 four-arm gates. Use scripts/run-paired-adaptive.py with a verified analysis freeze
 and same canonical ledger. Do not fabricate Full/legacy rows or rewrite historical
 native pair references. See memory/2026-09-23_v9_preparation.md for launch status.
+
+Prompt-only ablation source_presentation=prompt_only retains verbatim original
+whole-module Source view at every stage; selected callable remains prompt guidance.
+Only adaptive/shared_full supports this opt-in; default serialization unchanged.
+Use same-runtime fresh arms and report source+anchors+support original-coordinate
+union separately from source-only exposure. Existing Full focuses callable and is
+not whole-module prompt_only. See docs/code-elimination-ablation-v1-protocol.md.

@@ -198,3 +198,84 @@ def test_empty_inventory_contradictions_rejected_even_with_updated_envelope_hash
     save(tmp_path/'checkpoint.json',envelope)
     with pytest.raises(ValueError,match='Empty checkpoint'):
         module.attach_empty_inventory_proof(design,cell,result,{})
+
+
+def fresh_fixture(tmp_path):
+    manifest,design,protocol,cell,_ = fixture(tmp_path)
+    design['scope'] = 'validation'
+    design['mode'] = 'fresh_paired_validation'
+    design['ordered_tasks'] = [{'arm':'native','run_id':cell['native_run_id']},
+                               {'arm':'adaptive','run_id':cell['adaptive_run_id']}]
+    manifest['design'] = save(tmp_path/'fresh-design.json',design)
+    protocol['design'] = manifest['design']
+    case = {'run_id':cell['native_run_id'],'repeat':cell['repeat'],'target_file':cell['target_file'],
+            'adaptive_run_id':cell['adaptive_run_id'],'adaptive_config':protocol['runs'][0],
+            'config':{'project_root':cell['project_root'],'module_files':[cell['target_file']]}}
+    native = {'design':manifest['design'],'comparison_policy':manifest['comparison_policy'],'cases':[case]}
+    manifest['native_protocol'] = save(tmp_path/'fresh-native.json',native)
+    protocol['native_protocol'] = manifest['native_protocol']
+    manifest['adaptive_protocol'] = save(tmp_path/'fresh-adaptive.json',protocol)
+    manifest['native_runtime'] = manifest['adaptive_runtime']
+    receipt = {'runtime':manifest['adaptive_runtime'],'ledger':manifest['canonical_ledger'],
+               'design':manifest['design'],'adaptive_protocol':manifest['adaptive_protocol'],
+               'native_protocol':manifest['native_protocol'],'ordered_tasks':design['ordered_tasks'],
+               'native_environments':{}}
+    manifest['paired_launch_receipt'] = save(tmp_path/'fresh-launch.json',receipt)
+    del manifest['adaptive_launch_receipt']
+    return manifest,design,protocol,native,cell,receipt
+
+
+def test_fresh_validation_uses_actual_shared_receipt_and_canonical_prospective_pair(tmp_path):
+    manifest,design,protocol,native,cell,receipt = fresh_fixture(tmp_path)
+    module.validate_prospective_bindings(manifest,design,protocol)
+    assert module.validate_mixed_launch(manifest,design,protocol,native) == receipt
+    module.validate_fresh_pair(native['cases'][0],cell,protocol['runs'][0])
+    assert 'adaptive_result' not in native['cases'][0]
+    assert 'native_launch_receipt' not in manifest and 'adaptive_launch_receipt' not in manifest
+
+
+@pytest.mark.parametrize('fault', ['duplicate','missing','extra','reorder','wrong_runtime','wrong_ledger','old_protocol'])
+def test_fresh_receipt_cannot_substitute_tasks_or_freeze(tmp_path,fault):
+    manifest,design,protocol,native,_,receipt = fresh_fixture(tmp_path)
+    if fault == 'duplicate':
+        receipt['ordered_tasks'] = [receipt['ordered_tasks'][0]]*2
+    elif fault == 'missing':
+        receipt['ordered_tasks'] = receipt['ordered_tasks'][:1]
+    elif fault == 'extra':
+        receipt['ordered_tasks'] = [*receipt['ordered_tasks'], {'arm':'adaptive','run_id':'other'}]
+    elif fault == 'reorder':
+        receipt['ordered_tasks'] = list(reversed(receipt['ordered_tasks']))
+    elif fault == 'wrong_runtime':
+        receipt['runtime'] = {'commit':'old'}
+    elif fault == 'wrong_ledger':
+        receipt['ledger'] = '/other-ledger'
+    else:
+        receipt['native_protocol'] = {'path':'old','sha256':'old'}
+    manifest['paired_launch_receipt'] = save(tmp_path/'fresh-launch.json',receipt)
+    with pytest.raises(ValueError,match='Mixed launch'):
+        module.validate_mixed_launch(manifest,design,protocol,native)
+
+
+@pytest.mark.parametrize('fault', ['old_result','wrong_id','wrong_repeat','different_config','noncanonical'])
+def test_fresh_case_rejects_historical_or_mismatched_candidate_binding(tmp_path,fault):
+    _,_,protocol,native,cell,_ = fresh_fixture(tmp_path)
+    case = copy.deepcopy(native['cases'][0])
+    if fault == 'old_result':
+        case['adaptive_result'] = {'path':'historical','sha256':'old'}
+    elif fault == 'wrong_id':
+        case['adaptive_run_id'] = 'old'
+    elif fault == 'wrong_repeat':
+        case['repeat'] = 1
+    elif fault == 'different_config':
+        case['adaptive_config']['max_tokens'] = 1
+    else:
+        case['adaptive_config']['criterion_policy'] = 'all_remaining'
+    with pytest.raises(ValueError,match='Fresh native'):
+        module.validate_fresh_pair(case,cell,protocol['runs'][0])
+
+
+def test_fresh_native_must_bind_prospective_policy_and_design(tmp_path):
+    manifest,design,protocol,native,_,_ = fresh_fixture(tmp_path)
+    native['comparison_policy'] = {'path':'old','sha256':'old'}
+    with pytest.raises(ValueError,match='Fresh native protocol'):
+        module.validate_mixed_launch(manifest,design,protocol,native)

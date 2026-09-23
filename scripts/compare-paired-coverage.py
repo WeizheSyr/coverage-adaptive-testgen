@@ -79,6 +79,13 @@ def validate_prospective_bindings(manifest: dict[str, Any], design: dict[str, An
     require(protocol.get('dry_run_only') is False, 'Candidate protocol remains guarded')
     for name in ('design', 'comparison_policy', 'native_protocol'):
         require(protocol.get(name) == manifest[name], 'Candidate protocol does not bind '+name)
+    if design.get('mode') == 'fresh_paired_validation':
+        from adaptive_testgen.generation.engine import RunConfig, config_dict
+        ids = [digest(config_dict(RunConfig(**c)))[:24] for c in protocol['runs']]
+        require(len(ids) == len(set(ids)) and all(c['strategy'] == 'adaptive' for c in protocol['runs'])
+                and set(ids) == {p['adaptive_run_id'] for p in design['pairs']},
+                'Fresh candidate protocol population mismatch')
+        return
     launch = reference(manifest['adaptive_launch_receipt'])
     require(launch['runtime'] == manifest['adaptive_runtime'] and
             launch['manifest_sha256'] == manifest['adaptive_protocol']['sha256'] and
@@ -95,10 +102,58 @@ def validate_prospective_bindings(manifest: dict[str, Any], design: dict[str, An
             'Candidate launch/design population mismatch')
 
 
+def validate_mixed_launch(manifest: dict[str, Any], design: dict[str, Any],
+                          adaptive_protocol: dict[str, Any], native_protocol: dict[str, Any]) -> dict[str, Any]:
+    """One real prospective receipt, without manufacturing per-arm history."""
+    launch = reference(manifest['paired_launch_receipt'])
+    for key in ('adaptive_protocol', 'native_protocol', 'design'):
+        require(launch.get(key) == manifest[key], 'Mixed launch differs from '+key)
+    require(launch['runtime'] == manifest['adaptive_runtime'] == manifest['native_runtime'],
+            'Mixed launch runtime differs between arms')
+    require(Path(launch['ledger']).resolve() == Path(manifest['canonical_ledger']).resolve(),
+            'Mixed launch uses different canonical ledger')
+    require(native_protocol.get('design') == manifest['design']
+            and native_protocol.get('comparison_policy') == manifest['comparison_policy'],
+            'Fresh native protocol does not bind prospective design/policy')
+    from adaptive_testgen.generation.engine import RunConfig, config_dict
+    adaptive_ids = [digest(config_dict(RunConfig(**c)))[:24] for c in adaptive_protocol['runs']]
+    native_ids = [c['run_id'] for c in native_protocol['cases']]
+    tasks = launch['ordered_tasks']
+    require(tasks == design['ordered_tasks'], 'Mixed launch order differs from design')
+    require(len(tasks) == len(adaptive_ids)+len(native_ids)
+            and len({(t['arm'], t['run_id']) for t in tasks}) == len(tasks)
+            and {t['run_id'] for t in tasks if t['arm'] == 'adaptive'} == set(adaptive_ids)
+            and {t['run_id'] for t in tasks if t['arm'] == 'native'} == set(native_ids)
+            and all(t['arm'] in {'adaptive', 'native'} for t in tasks),
+            'Mixed launch missing, extra or duplicate tasks')
+    require(set(adaptive_ids).isdisjoint(native_ids), 'Mixed run ID collision')
+    return launch
+
+
+def validate_fresh_pair(case: dict[str, Any], cell: dict[str, Any], config: dict[str, Any]) -> None:
+    from adaptive_testgen.generation.engine import RunConfig, config_dict
+    expected = config_dict(RunConfig(**case['adaptive_config']))
+    require(expected == case['adaptive_config'] == config
+            and digest(expected)[:24] == case['adaptive_run_id'] == cell['adaptive_run_id'],
+            'Fresh native pairing differs from canonical candidate config/ID')
+    require(expected['strategy'] == 'adaptive' and expected.get('qualname') is None
+            and expected['repeat'] == cell['repeat'] == case['repeat']
+            and expected['project_root'] == cell['project_root'] == case['config']['project_root']
+            and expected['target_file'] == cell['target_file'] == case['target_file']
+            and case['config']['module_files'] == [cell['target_file']],
+            'Fresh native pairing source/scope/repeat differs')
+    require('adaptive_result' not in case, 'Fresh native case cannot bind historical adaptive results')
+
+
 def load_inputs(manifest: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any], dict[str, Any], dict[str, Any], dict[str,str]]:
     design = reference(manifest['design'])
-    require(manifest['scope'] == design['scope'] == 'development'
-            and design['mode'] == 'development_known_native_baseline', 'Only explicit known-native development reuse supported')
+    fresh = design.get('mode') == 'fresh_paired_validation'
+    require(manifest['scope'] == design['scope'] and
+            ((fresh and design['scope'] == 'validation') or
+             (design['mode'] == 'development_known_native_baseline' and design['scope'] == 'development')),
+            'Unsupported paired scope/mode')
+    if fresh:
+        require(not design.get('historical_adaptive_empty_run_ids'), 'Fresh validation cannot exempt historical IDs')
     adaptive_protocol = reference(manifest['adaptive_protocol'])
     native_protocol = reference(manifest['native_protocol'])
     policy = manifest['comparison_policy']
@@ -108,7 +163,8 @@ def load_inputs(manifest: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str
     old_policy = native_protocol['comparison_policy']
     require(file_hash(Path(old_policy['path'])) == old_policy['sha256'], 'Historical native policy changed')
     branch_gate = reference(manifest['adaptive_branch_gate'])
-    launch = reference(manifest['native_launch_receipt'])
+    launch = (validate_mixed_launch(manifest, design, adaptive_protocol, native_protocol) if fresh
+              else reference(manifest['native_launch_receipt']))
     replay_receipt = reference(manifest['canonical_replay_receipt'])
     require(replay_receipt['runtime']==manifest['evaluation_runtime'] and replay_receipt['timeout']==30
             and replay_receipt['stability_repeats']==2, 'Canonical replay invocation differs from shared30s/two-replay policy')
@@ -120,9 +176,10 @@ def load_inputs(manifest: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str
     require((Path(native_protocol['campaign']).parent/Path(campaign['ledger'])).resolve()==Path(manifest['canonical_ledger']).resolve(), 'Different canonical campaign ledger')
     # The launch receipt must attest the actual adapter and all prepared environments.
     require(launch['runtime']==manifest['native_runtime'], 'Native launch adapter freeze mismatch')
-    require(launch['manifest_sha256']==manifest['native_protocol']['sha256']
-            and Path(launch['manifest']).resolve()==Path(manifest['native_protocol']['path']).resolve(),
-            'Native launch not bound to exact prospective protocol')
+    if not fresh:
+        require(launch['manifest_sha256']==manifest['native_protocol']['sha256']
+                and Path(launch['manifest']).resolve()==Path(manifest['native_protocol']['path']).resolve(),
+                'Native launch not bound to exact prospective protocol')
     require(Path(launch['ledger']).resolve()==Path(manifest['canonical_ledger']).resolve(), 'Launch uses different campaign ledger')
     for name in ('adaptive_runtime','native_runtime','evaluation_runtime'):
         require(manifest[name]['dirty'] is False and len(manifest[name]['commit'])==40
@@ -145,14 +202,17 @@ def load_inputs(manifest: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str
     cases = {c['run_id']:c for c in native_protocol['cases']}
     cells = manifest['cells']
     require(set(replay_receipt['results'])==set(cases), 'Replay receipt missing declared native IDs')
-    require(launch['ordered_run_ids']==[c['run_id'] for c in native_protocol['cases']], 'Native order changed')
+    if not fresh:
+        require(launch['ordered_run_ids']==[c['run_id'] for c in native_protocol['cases']], 'Native order changed')
     require(len(cases)==len(native_protocol['cases'])==len(design['pairs'])==len(plans), 'Wrong protocol population')
     validate_design_cells(design, cells)
     require(set(plans)=={c['adaptive_run_id'] for c in cells} and set(cases)=={c['native_run_id'] for c in cells},
             'Comparison mixes missing, extra, or old pilot runs')
     adaptive, native = {}, {}
-    hashes = {str(Path(manifest[name]['path']).resolve()):manifest[name]['sha256'] for name in
-              ('design','adaptive_protocol','native_protocol','adaptive_branch_gate','adaptive_launch_receipt','native_launch_receipt','canonical_replay_receipt','comparison_policy')}
+    reference_names = ['design','adaptive_protocol','native_protocol','adaptive_branch_gate',
+                       'canonical_replay_receipt','comparison_policy']
+    reference_names += ['paired_launch_receipt'] if fresh else ['adaptive_launch_receipt','native_launch_receipt']
+    hashes = {str(Path(manifest[name]['path']).resolve()):manifest[name]['sha256'] for name in reference_names}
     hashes[str(Path(old_policy['path']).resolve())] = old_policy['sha256']
     hashes[str(Path(native_protocol['campaign']).resolve())] = file_hash(Path(native_protocol['campaign']))
     hashes.update(branch_gate['provenance'])
@@ -164,15 +224,18 @@ def load_inputs(manifest: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str
         hashes[str(Path(cell['adaptive_result']['path']).resolve())] = cell['adaptive_result']['sha256']
         case = cases[nrid]
         require(case['repeat']==cell['repeat'], 'Native/new-candidate repeat pairing differs')
-        # Historical native pairing stays immutable; validate its original reference independently.
-        historical = reference(case['adaptive_result'])
-        require(historical['run_id'] == case['adaptive_run_id']
-                and historical['config']['strategy'] == 'adaptive'
-                and historical['config']['repeat'] == cell['repeat']
-                and historical['config']['target_file'] == cell['target_file']
-                and historical['config']['project_root'] == cell['project_root'],
-                'Historical native pairing evidence differs')
-        hashes[str(Path(case['adaptive_result']['path']).resolve())] = case['adaptive_result']['sha256']
+        if fresh:
+            validate_fresh_pair(case, cell, plans[arid])
+        else:
+            # Historical native pairing stays immutable; validate its original reference independently.
+            historical = reference(case['adaptive_result'])
+            require(historical['run_id'] == case['adaptive_run_id']
+                    and historical['config']['strategy'] == 'adaptive'
+                    and historical['config']['repeat'] == cell['repeat']
+                    and historical['config']['target_file'] == cell['target_file']
+                    and historical['config']['project_root'] == cell['project_root'],
+                    'Historical native pairing evidence differs')
+            hashes[str(Path(case['adaptive_result']['path']).resolve())] = case['adaptive_result']['sha256']
         artifact = Path(cell['native_artifact']).resolve()
         require(artifact == Path(case['output']).resolve()/'adaptation-result.json', 'Native output root differs')
         replay_ref = replay_receipt['results'][nrid]

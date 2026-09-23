@@ -34,7 +34,7 @@ from adaptive_testgen.generation.models import (
 from adaptive_testgen.generation.salvage import salvage_candidate
 from adaptive_testgen.runtime.budget import BudgetExhausted
 from adaptive_testgen.runtime.storage import RunStore, atomic_json
-from adaptive_testgen.schema import Coverage, ExecutionResult, Target, stable_hash
+from adaptive_testgen.schema import ContextView, Coverage, ExecutionResult, Target, stable_hash
 
 
 @dataclass
@@ -47,6 +47,7 @@ class RunConfig:
     history: str = "reset"
     dependencies: str = "prefetch"
     support_policy: str = "native"
+    source_presentation: str = "reconstruct"
     criterion_policy: str = "all_remaining"
     max_rounds: int = 20
     max_stagnation: int = 5
@@ -89,6 +90,12 @@ class RunConfig:
             raise ValueError("Unknown history policy")
         if self.dependencies not in {"prefetch", "demand", "hybrid"}:
             raise ValueError("Unknown dependency policy")
+        if self.source_presentation not in {"reconstruct", "prompt_only"}:
+            raise ValueError("Unknown source presentation")
+        if self.source_presentation == "prompt_only" and (
+            self.strategy != "adaptive" or self.support_policy != "shared_full"
+        ):
+            raise ValueError("prompt_only requires adaptive strategy and shared_full support")
         if self.support_policy not in {"native", "shared_full"}:
             raise ValueError("Unknown support policy")
         if min(self.max_rounds, self.max_stagnation, self.max_tool_rounds) < 1:
@@ -108,6 +115,8 @@ def config_dict(config: RunConfig) -> dict[str, Any]:
         value.pop('criterion_policy')
     if value["format_repair_policy"] == "generic":
         value.pop("format_repair_policy")
+    if value["source_presentation"] == "reconstruct":
+        value.pop("source_presentation")
     return value
 
 
@@ -349,13 +358,32 @@ class GenerationRun:
             if not requested <= active_missing:
                 raise ValueError("Focused criteria must remain in the active callable")
             active_missing = requested
-        view = build_context(
-            self.source,
-            active_qualname,
-            active_missing,
-            "full" if self.config.strategy == "llmlingua2" else self.config.strategy,
-            path=self.config.target_file,
-        )
+        if self.config.source_presentation == "prompt_only":
+            # Selection remains guidance; this arm shows every original module byte.
+            reference = build_context(self.source, active_qualname, active_missing, "full",
+                                      path=self.config.target_file)
+            lines = list(range(1, len(self.source.splitlines()) + 1))
+            statements = sorted({node.lineno for node in ast.walk(ast.parse(self.source))
+                                 if isinstance(node, ast.stmt)})
+            view = ContextView(self.source, self.config.strategy, lines,
+                               sha256(self.source.encode()).hexdigest(), metadata={
+                "source_presentation": "prompt_only", "source_scope": "module",
+                "renderer": "verbatim_original_module_v1", "path": self.config.target_file,
+                "qualname": None, "selected_guidance_qualname": active_qualname,
+                "line_map": lines, "original_statement_lines": statements,
+                "retained_statement_lines": statements, "proposal_used": False,
+                "support_context": reference.metadata['support_context'],
+                "support_line_map": reference.metadata['support_line_map'],
+                "support_redundancy": "shared_full support may repeat original module lines",
+            })
+        else:
+            view = build_context(
+                self.source,
+                active_qualname,
+                active_missing,
+                "full" if self.config.strategy == "llmlingua2" else self.config.strategy,
+                path=self.config.target_file,
+            )
         if self.config.support_policy == "shared_full":
             # A controlled code-elimination comparison holds surrounding support
             # fixed. Dependency lookup below also uses the full original target.
@@ -406,6 +434,8 @@ class GenerationRun:
             {"role": "system", "content": instructions},
             {"role": "user", "content": content},
         ], {
+            **({"source_presentation": "prompt_only", "source_scope": "module"}
+               if self.config.source_presentation == "prompt_only" else {}),
             "target_encoding": "compact_v3_anchors" if anchors is not None else "compact_v2",
             "target_anchors": anchors,
             "view": asdict(view),

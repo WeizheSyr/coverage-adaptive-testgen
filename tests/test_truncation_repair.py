@@ -34,6 +34,7 @@ def test_default_config_identity_and_unknown_policy(tmp_path):
     cfg = RunConfig(str(tmp_path), 'm.py')
     historical = asdict(cfg)
     historical.pop('format_repair_policy')
+    historical.pop('source_presentation')
     historical.pop('criterion_policy')
     assert config_dict(cfg) == historical
     assert stable_hash(config_dict(cfg)) == stable_hash(historical)

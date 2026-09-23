@@ -264,6 +264,8 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
         k: config.get(k)
         for k in ("strategy", "history", "dependencies", "compression", "intervention")
     }
+    if config.get("source_presentation", "reconstruct") != "reconstruct":
+        variant["source_presentation"] = config["source_presentation"]
     # Preserve every other setting in protocol identity instead of silently pooling it.
     omitted = {
         "project_root",
@@ -281,6 +283,7 @@ def _row(result: dict[str, Any], path: Path, accounting: dict[str, Any]) -> dict
         "compression_runtime",
         "history_seed",
         "intervention",
+        "source_presentation",
     }
     protocol = {k: v for k, v in config.items() if k not in omitted}
     row: dict[str, Any] = {
@@ -781,6 +784,8 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
         label = "/".join(
             str(summary["variant"].get(k)) for k in ("strategy", "history", "dependencies")
         )
+        if "source_presentation" in summary["variant"]:
+            label += "/" + summary["variant"]["source_presentation"]
         table.append(
             f"| {summary['protocol_id'][:12]} | {label} | {summary['valid_runs']}/{summary['runs']} | "
             f"{percent(summary['line']['macro'])} | {percent(summary['line']['micro'])} | "
@@ -805,6 +810,8 @@ def write_report(report: dict[str, Any], output: str | Path, *, plots: bool = Fa
                 if r["protocol_id"] == protocol and r["variant_id"] == variant
             ]
             label = f"{members[0]['variant']['strategy']}/{members[0]['variant']['history']} {protocol[:6]}"
+            if "source_presentation" in members[0]["variant"]:
+                label += "/" + members[0]["variant"]["source_presentation"]
             for y, kind in enumerate(("line", "branch")):
                 for x, dimension in enumerate(("actual_usd", "wall_seconds")):
                     selected = [

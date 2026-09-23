@@ -1,0 +1,29 @@
+# Prompt-only source-presentation ablation requested and implemented
+
+User requests isolating code elimination from prompt guidance. New opt-in
+source_presentation=prompt_only retains the exact original whole module at every
+stage; active-callable/remaining-target guidance, branch_focus, shared_full support,
+prefetch, reset, repair, passing-test salvage, budgets and original-SUT measurement
+stay common. Historical default config serialization/run IDs remain unchanged.
+Existing Full narrows to active callable and is not this module-wide control.
+
+Prospective guarded design: configs/code-elimination-ablation-v1{,-design}.json,
+6 known development modules x 5 repeats x 2 arms = 60 NEW runs on one common frozen
+runtime. No V8/V9 adaptive reuse. Only config delta is source_presentation. Formal
+same-runtime Full/prompt_only/reconstruct comparison remains planned to separate
+scope focusing from within-callable pruning. No automatic ablation victory gate.
+
+Implementation files: generation/engine.py, evaluation/report.py (opt-in variant),
+tests/test_prompt_only_ablation.py and two historical serialization fixtures;
+new analyzer scripts/analyze-prompt-only-ablation.py with tests. Real replay tests
+cover module/callable selection, rotation, same accepted suite/coverage/stopping,
+verbatim module preservation and completed-run resume without model calls.
+Focused run: 25 passed in20.36s. First attempt exposed an inadequate one-remaining-
+branch test fixture; expanded fixture to exercise actual rotation, no runtime
+policy change. Analyzer/launcher/full frozen verification/preflight pending.
+
+Source+anchors and source+anchors+shared-support must be separately deduplicated
+against original branch coordinates; dependencies may expose additional code and
+are not included in these scoped metrics. Never describe them as complete-payload
+elimination. All invalid outcomes remain NA; valid empty suite remains zero.
+No ablation API has launched. Canonical USD200 campaign/ledger remain unchanged.
