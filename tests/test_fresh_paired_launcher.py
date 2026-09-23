@@ -172,6 +172,9 @@ def test_real_guarded_design_canonical_ids_and_pair_shape():
     manifest = dict(adaptive)
     configs = {launch.digest(config_dict(RunConfig(**c)))[:24]: config_dict(RunConfig(**c))
                for c in adaptive['runs']}
+    # Exercise the guard independently of the real experiment's launch state.
+    for obj in (manifest, adaptive, native):
+        obj['dry_run_only'] = True
     with pytest.raises(ValueError, match='guarded'):
         launch.validate_shape(manifest, design, adaptive, native, configs)
     for obj in (manifest, adaptive, native):

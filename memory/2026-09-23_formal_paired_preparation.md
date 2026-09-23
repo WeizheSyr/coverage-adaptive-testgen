@@ -31,3 +31,32 @@ versionedbudgetrequirements. Thiscontractispreparation, notprotocolsealed.
 Next complete24nativeimports+handwrittenacceptance+canonicalpreflight, generate
 full648identities, migrateformal launcher/sealer+rawanalysis, awaitfresh30
 completeevidence. KeepUSD200canonicalledger; no spending reset orsample shrink.
+
+## Full identities, native compatibility and launcher preparation
+
+Complete648 generated in complete-matrix-v1 using actualnewnativeenv mapping.
+Root first fed the metadataenvelope tobuilder, which correctlyrejectedmissing
+targetkeys; separateprojection+hashreceipt preservesoriginalproof andcreates
+native-builder-mapping.json. Independentall648ID/456control/72pair auditPASS.
+
+Newnativeenv adaptive-coverup-formal-paired-v1 preservesall70basepackages,
+noaddeddeps,pipcheckpass;24isolatedimportspass. All24upstreamhandwritten
+acceptance+canonical2+firstnativepayloadcapacity pass;360evidencehashesroot
+verified. Firstattempt22pass/2youtube60stimeouts preserved; routine fixture
+importmovedtotoplevel forbothfollowups, noSUT/env/acceptancerulechange. Proof
+native-acceptance-combined.json iscompatibility, notgenerationefficacy.
+
+Newrun-formal-paired.py validatesexact648rebuild/controlgraph,rawfreshdecision,
+src49equivalence,preflight,canonicalbudget/revision andfreshoutputIDs before
+provider; sharedFIFO4+paired/formallocks. Newverify-fresh-paired-decision.py
+recomputesbranchCLIonEVERYverification andrawcoverage/usage fromfrozenruntime.
+Independentreviewcaughtself-declaredbranchproof andpreloadedPythonmodulecache
+gaps;bothclosedwithrawrecompute+loadedsourcehashchecksandregressiontests.
+Selectedoldrequests remainexact whileglobaladministrative limitsmaylaterchange.
+
+49focused tests coverlauncher16/decision16/freshlauncher17;Ruff/mypy pass.
+Existingfreshlauncher testmadeguard-independent initsmemoryfixture: actual
+protocolreleaseisnotatestfailure. Noactivefrozenfiles modified. Fullformal
+analysisbundle/sealerremainunimplemented; launchtoolisnotlaunchauthorization.
+Freshverificationcreationnotinvokedwhile30resultsinflight. Latestoperational
+snapshot22complete/4running/4queued; actualprocesshandles74279/98949 live.
