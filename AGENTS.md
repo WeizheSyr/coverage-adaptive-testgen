@@ -18,6 +18,11 @@ Read memory/memory.md before working. Development specification: docs/REDEVELOPM
 
 ## Formal648 analysis and sealing
 
+New formal launches use `configs/campaign-formal-paired-v1.json`: administrative
+20k-call/200M-token ceilings, same canonical ledger and original USD200 limit.
+Verify the migration chain to immutable `configs/campaign.json`; never reset the
+ledger or discard unknown reservations. See memory/2026-09-23_formal_campaign_revision.md.
+
 The new formal path uses `analyze-formal-paired.py`, the raw576 normalizer,
 primary72 paired coverage, and treatment-labelled auxiliary exposure. Existing
 Full is callable-focused; whole-module prompt_only remains a separate treatment.

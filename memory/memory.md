@@ -1,5 +1,10 @@
 # Current: formal analysis integration
 
+Administrative call/token migration APPLIED and verified withsameUSD200ledger:
+newconfigs/campaign-formal-paired-v1.json,20k calls/200Mtokens. All6202requests/
+882runs/45unknown preserved; API0. Read datedformal_campaign_revision note.
+Earlierpreview-only statements below are historical. Finalpreflight andsealpending.
+
 Historical test failure resolved: main PYTHONPATH exposed local egg-info to pip
 freeze; test-only isolation keeps actual production gates. Six-file141tests and
 sealer/launcher/historical60tests pass. New sealer implemented, actualsource+final

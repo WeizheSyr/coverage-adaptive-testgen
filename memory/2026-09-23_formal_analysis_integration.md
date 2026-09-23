@@ -105,3 +105,33 @@ runtime attestation; preflight assembly files created afterwards remain outside
 this collected test scope. Independent benchmark review also passed38
 launcher/sealer/orchestrator tests with no remaining substantive blocker in those
 components. The final preflight assembly and actual seal are still pending.
+
+Integration committed and pushed as
+`0b841a271aaa52ec2bfa7ab9fc711dc396d9f02a`; remote branch SHA independently matched.
+This includes the earlier primary/control commit `a13309e`. Final preflight
+assembler remains an uncommitted owned task under paper_status; do not assume it
+was included in the927-test run or this Git release. All49generation src remain
+unchanged; no paid experiment, limit migration or actual formal seal executed.
+
+## Final preparation candidate
+
+Since the preceding snapshot, administrative migration was applied and verified;
+see memory/2026-09-23_formal_campaign_revision.md. No formal API was called.
+
+The final preflight assembler now has16 tests and independent review. Its initial
+native accepted_count>0 assumption was rejected against real artifacts (native
+accepted_count isNA). It now verifies actual accepted test files/suite and exact
+canonical-to-native origin hashes; all24 real components were checked read-only.
+No historical count or measurement was rewritten.
+
+Secondary statistics now also report direct Adaptive-minus-legacy and
+Full-minus-prompt_only using72 existing pairs each, identical main bootstrap and
+project weights. Original11groups/456edges and unique576-run totals remain
+unchanged.23tests and independent review pass. These fulfill existing protocol
+comparisons; no new primary gate or paid rows.
+
+`docs/formal-paired-v1-protocol.md` is the execution-ready content incorporating
+the already selected statistical rules, complete648 matrix and same-ledger
+revision. Actual status still depends on a successful final seal receipt.
+Next: commit this tooling, clean frozen worktree, full verification and real
+preflight assembly, then construct/check/publish the seal. No actual seal yet.

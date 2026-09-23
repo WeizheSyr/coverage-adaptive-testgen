@@ -37,6 +37,33 @@ GROUPS = {
 }
 
 
+DERIVED = {
+    ('derived_adaptive_minus_legacy', 'core-legacy_backward', 'core-adaptive'),
+    ('derived_full_minus_prompt_only', 'prompt_only', 'core-full'),
+}
+
+
+def derived_pairs(engine: dict[str, Any], strict: bool) -> dict[Any, Any]:
+    """Join existing identities only; never alter declared control edges or rows."""
+    result = {}
+    for group in sorted(DERIVED):
+        arms = []
+        for label in group[1:]:
+            selected = [r for r in engine.values() if r['treatment'] == label]
+            indexed = {(r['project'], r['target_id'], r['repeat']): r['run_id'] for r in selected}
+            require(len(indexed) == len(selected), 'Duplicate derived contrast cell')
+            arms.append(indexed)
+        if not strict and not all(arms):
+            continue  # Generic arithmetic fixtures need not contain formal treatments.
+        require(bool(arms[0]) and set(arms[0]) == set(arms[1]), 'Missing derived contrast pair')
+        if strict:
+            require(len(arms[0]) == 72 and len({k[1] for k in arms[0]}) == 24
+                    and len({k[0] for k in arms[0]}) == 12
+                    and {k[2] for k in arms[0]} == {0, 1, 2}, 'Wrong derived fixed population')
+        result[group] = [(arms[0][key], arms[1][key]) for key in sorted(arms[0])]
+    return result
+
+
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise ValueError(message)
@@ -188,8 +215,9 @@ def compute(expected: dict[str, Any], rows: list[dict[str, Any]], *, bootstrap_r
         require(bootstrap_reps == REPS and seed == SEED, 'Production bootstrap requires 20000 draws and seed 20270901')
         require('target_metadata' in expected, 'Production project order requires target_metadata')
     engine, data, groups = validate(expected, rows, strict_production)
-    output = []
-    for group, edges in sorted(groups.items()):
+    derived = derived_pairs(engine, strict_production)
+    output, derived_output = [], []
+    for group, edges in sorted({**groups, **derived}.items()):
         modules: dict[str, Any] = {}
         for target in sorted({engine[c]['target_id'] for c, _ in edges}):
             pairs = sorted([(c, t) for c, t in edges if engine[c]['target_id'] == target], key=lambda p: engine[p[0]]['repeat'])
@@ -231,7 +259,7 @@ def compute(expected: dict[str, Any], rows: list[dict[str, Any]], *, bootstrap_r
         projects = list(dict.fromkeys(modules[t]['project'] for t in target_order if t in modules))
         if 'target_metadata' in expected:
             require(all(expected['target_metadata'][t]['project'] == m['project'] for t, m in modules.items()), 'Target metadata project mismatch')
-        auxiliary = group[0] not in ('core', 'prompt_only')
+        auxiliary = group[0] not in ('core', 'prompt_only') and group not in DERIVED
         sequence = np.random.SeedSequence(seed, spawn_key=(1,) if auxiliary else ())
         rng = np.random.Generator(np.random.PCG64(sequence))
         draws = rng.integers(0, len(projects), size=(bootstrap_reps, len(projects)), dtype=np.int64)
@@ -249,8 +277,14 @@ def compute(expected: dict[str, Any], rows: list[dict[str, Any]], *, bootstrap_r
         for name in USAGE:
             cv, tv = summed([usage_interval(data[c], name) for c, _ in edges]), summed([usage_interval(data[t], name) for _, t in edges])
             batch[name] = {'control_sum': cv, 'treatment_sum': tv, 'difference_T_minus_C': difference(tv, cv), 'ratio_T_to_C': ratio(tv, cv)}
-        output.append({'analysis': group[0], 'control_label': group[1], 'treatment_label': group[2], 'direction': 'treatment minus control; ratio treatment/control', 'module_count': len(modules), 'project_count': len(projects), 'pair_count': len(edges), 'bootstrap': bootstrap_identity, 'modules': modules, 'metrics': metrics, 'batch_totals': batch})
-    return {'schema_version': 1, 'scope': 'secondary pure arithmetic; verified normalized inputs required; no raw-proof attestation', 'engine_rows': len(rows), 'groups': output,
+        record = {'analysis': group[0], 'control_label': group[1], 'treatment_label': group[2], 'direction': 'treatment minus control; ratio treatment/control', 'module_count': len(modules), 'project_count': len(projects), 'pair_count': len(edges), 'bootstrap': bootstrap_identity, 'modules': modules, 'metrics': metrics, 'batch_totals': batch}
+        if group in DERIVED:
+            record.update(contrast_id=group[0], provenance='derived_shared_existing_controls',
+                          scope='Prospectively specified secondary contrast; no new runs, control edges, or primary test')
+            derived_output.append(record)
+        else:
+            output.append(record)
+    return {'schema_version': 1, 'scope': 'secondary pure arithmetic; verified normalized inputs required; no raw-proof attestation', 'engine_rows': len(rows), 'groups': output, 'derived_contrasts': derived_output,
             'bootstrap': {'generator': 'PCG64', 'seed': seed, 'repetitions': bootstrap_reps, 'cluster': 'whole project including all modules and repeats', 'undefined_draw_policy': 'count and retain; no quantiles if any draw undefined'},
             'weighting': 'repeat mean then applicable module mean within project then equal project; ratio uses repeat sums before module/project averaging; differences are fractions, not percentage points',
             'all_engine_usage': {name: summed([usage_interval(row, name) for row in rows]) for name in USAGE},

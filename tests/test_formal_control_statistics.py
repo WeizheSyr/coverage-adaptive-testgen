@@ -175,3 +175,83 @@ def test_primary_project_order_and_independent_auxiliary_stream():
     # Reversing execution-order rows cannot change population index mapping.
     e['runs'].reverse()
     assert compute(e, list(reversed(r)))['groups'] == list(groups.values())
+
+
+def formal_fixture():
+    plans, rows, edges = {}, {}, []
+    metadata = {f'm{i}': {'project': f'p{i // 2}'} for i in range(24)}
+    # Fixed auxiliary: one module from each of the first eight projects.
+    for (analysis, control, treatment), count in module.GROUPS.items():
+        targets = range(24) if count == 24 else range(0, 16, 2)
+        for i in targets:
+            for repeat in range(3):
+                ids = []
+                for label in (control, treatment):
+                    rid = f'{i}:{repeat}:{label}'
+                    ids.append(rid)
+                    plans[rid] = dict(run_id=rid, runner_kind='engine', treatment=label,
+                                      target_id=f'm{i}', project=f'p{i // 2}', repeat=repeat)
+                    covered = {'core-adaptive': 8, 'core-legacy_backward': 3,
+                               'core-full': 6, 'prompt_only': 4}.get(label, 5)
+                    rows[rid] = dict(run_id=rid, valid=True,
+                        coverage={metric: dict(covered=covered, total=10) for metric in ('line', 'branch')},
+                        usage=dict(calls=1, input_tokens=[2, 4], output_tokens=[1, 1], cost_usd=[.01, .02]))
+                edges.append(dict(analysis=analysis, control_run_id=ids[0], treatment_run_id=ids[1]))
+    native = [dict(run_id=f'n{i}', runner_kind='native_coverup') for i in range(72)]
+    return dict(runs=list(plans.values())+native, controls=edges, target_metadata=metadata), list(rows.values())
+
+
+def test_derived_formal72_directions_weights_shared_stream_and_no_added_usage():
+    expected, rows = formal_fixture()
+    original = copy.deepcopy(expected)
+    result = module.compute(expected, rows)
+    assert expected == original
+    assert len(expected['runs']) == 648 and len(expected['controls']) == 456
+    assert len(result['groups']) == 11 and len(result['derived_contrasts']) == 2
+    core = next(g for g in result['groups'] if g['treatment_label'] == 'core-adaptive')
+    contrasts = {g['contrast_id']: g for g in result['derived_contrasts']}
+    for label, delta in [('derived_adaptive_minus_legacy', .5), ('derived_full_minus_prompt_only', .2)]:
+        item = contrasts[label]
+        assert item['pair_count'] == 72 and item['module_count'] == 24 and item['project_count'] == 12
+        assert item['bootstrap'] == core['bootstrap']
+        assert item['metrics']['line.difference']['project_equal']['interval'] == pytest.approx([delta]*2)
+        assert item['provenance'] == 'derived_shared_existing_controls'
+    assert contrasts['derived_adaptive_minus_legacy']['control_label'] == 'core-legacy_backward'
+    assert contrasts['derived_full_minus_prompt_only']['control_label'] == 'prompt_only'
+    assert result['all_engine_usage']['calls'] == [576, 576]
+
+
+def test_derived_invalid_coverage_propagates_without_losing_usage_or_pair():
+    expected, rows = formal_fixture()
+    bad = next(r for r in rows if r['run_id'] == '0:0:core-legacy_backward')
+    bad['valid'] = False
+    for metric in bad['coverage'].values():
+        metric['covered'] = None
+    result = compute(expected, rows)
+    contrasts = {g['contrast_id']: g for g in result['derived_contrasts']}
+    item = contrasts['derived_adaptive_minus_legacy']
+    assert item['pair_count'] == 72
+    assert item['metrics']['line.difference']['project_equal']['status'] == 'unresolved'
+    assert item['metrics']['line.difference']['cluster_sensitivity']['endpoint_percentiles_2_5_97_5'] is None
+    assert item['metrics']['calls.difference']['project_equal']['status'] == 'defined'
+    assert contrasts['derived_full_minus_prompt_only']['metrics']['line.difference']['project_equal']['status'] == 'defined'
+
+
+def test_derived_rejects_missing_or_duplicate_identity_and_preserves_zero_ratio():
+    expected, rows = formal_fixture()
+    engine = {r['run_id']: r for r in expected['runs'] if r['runner_kind'] == 'engine'}
+    missing = dict(engine)
+    missing.pop('0:0:core-adaptive')
+    with pytest.raises(ValueError, match='Missing derived'):
+        module.derived_pairs(missing, True)
+    duplicate = dict(engine)
+    duplicate['duplicate'] = dict(engine['0:0:core-adaptive'], run_id='duplicate')
+    with pytest.raises(ValueError, match='Duplicate derived'):
+        module.derived_pairs(duplicate, True)
+    for row in rows:
+        if row['run_id'].endswith('prompt_only'):
+            row['usage']['input_tokens'] = [0, 1]
+    result = compute(expected, rows)
+    contrast = next(g for g in result['derived_contrasts'] if g['contrast_id'] == 'derived_full_minus_prompt_only')
+    assert contrast['metrics']['input_tokens.ratio_T_to_C']['project_equal']['status'] == 'unresolved'
+    assert contrast['pair_count'] == 72

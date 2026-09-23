@@ -1,0 +1,18 @@
+{
+  "campaign_id": "saner-redevelopment-20260923",
+  "authorization": "User authorized $200 cumulative for autonomous implementation and verification; gpt-6-luna",
+  "ledger": "../artifacts/api-budget.json",
+  "max_usd": 200.0,
+  "max_calls": 20000,
+  "max_tokens": 200000000,
+  "wall_seconds": 2592000,
+  "model": "gpt-6-luna",
+  "administrative_limit_revision": {
+    "previous_campaign": {
+      "path": "/root/SANER-2027/coverage-adaptive-testgen/configs/campaign.json",
+      "sha256": "9bcc96c1e5fe69105b62d58c007f81f900c6c4c68ccf6efe1e8fef8f95bbda28"
+    },
+    "receipt": "/root/SANER-2027/coverage-adaptive-testgen/artifacts/formal-paired-preparation/campaign-limit-revision-v1/completed.json",
+    "scope": "Call/token ceilings only; same USD authorization, ledger, prices and history"
+  }
+}
