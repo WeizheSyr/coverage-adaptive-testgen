@@ -1,0 +1,14 @@
+name: offline-verification
+on: [push, pull_request]
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: adaptive-testgen-ci
+          auto-activate-base: false
+          miniforge-version: latest
+      - shell: bash -el {0}
+        run: bash scripts/rebuild-env.sh adaptive-testgen-verified

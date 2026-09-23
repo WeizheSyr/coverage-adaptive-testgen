@@ -1,5 +1,9 @@
 # Current status
 
-- 2026-09-23: Created independent Git repository on main with AGENTS.md and this progress record.
-- User configured origin as git@github.com:WeizheSyr/coverage-adaptive-testgen.git and authorized initial commit/push verification. Remote access succeeded; no remote branches existed before the initial commit.
-- No implementation or Conda environment yet. Development follows ../REDEVELOPMENT_PLAN.md, starting with M0/M1 when requested.
+- 2026-09-23: Implementation started on feat/m0-foundation from abfaca0. Full scope remains M0–M6 in docs/REDEVELOPMENT_PLAN.md.
+- Conda adaptive-testgen created (Python 3.11.16); Linux exact Conda and normalized pip locks recorded. Independent adaptive-testgen-rebuild recreated and passed initial schema/runtime/model checks (4 tests).
+- Foundation: package config, schemas, CI/check scripts, third-party provenance and requirement tracking. M0 still requires end-to-end integrated checks/review before tag.
+- User authorized cumulative $200 API implementation/pilot ceiling on gpt-6-luna. No paid generation runs yet; shared durable ledger required.
+- Context, runner, model/budget/checkpoint and benchmark modules are being integrated separately; do not treat uncommitted work as milestones. Root Bubblewrap integration: 18 cases passed. Context: 22 cases passed. Engine replay: 5 cases passed before latest review fixes.
+- Known resolved setup issue: pip freeze included a Conda local build URL; scripts/lock-env.py normalizes version pins. Initial shell write used duplicated relative prefix and created no files; corrected before environment creation.
+- Next: verified commits, remaining runtime/engine crash tests, actual benchmark environments, variants/reporting/pilot and complete requirement audit.
