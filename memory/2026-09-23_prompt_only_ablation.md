@@ -27,3 +27,27 @@ against original branch coordinates; dependencies may expose additional code and
 are not included in these scoped metrics. Never describe them as complete-payload
 elimination. All invalid outcomes remain NA; valid empty suite remains zero.
 No ablation API has launched. Canonical USD200 campaign/ledger remain unchanged.
+
+## Frozen verification completed before launch
+
+Common runtime302a1deb406397a7f681ee23898e858d06d813bb at clean worktree
+artifacts/worktrees/prompt-only-ablation-v1. Full explicit Conda checks passed:
+708tests/4optional historical-artifact skips, Ruff and mypy49. Log/receipt under
+artifacts/verification/prompt-only-ablation-v1. First shell-start attempt failed
+because inherited Windows PATH spaces were unquoted; preserved, corrected and
+full second invocation passed (117.59s). No test failure was suppressed.
+
+Final preflight artifacts/code-elimination-ablation-v1-preflight/frozen-v1/result.json:
+6canonical cells with2empty+2import replays each,12initialpayloads,140historical
+same-state constructions (fixtures only) pass; source/env/universe and non-source
+prompt invariance verified. Budgetheadroom full60 verified against canonicalledger.
+1389files sealed in artifacts/code-elimination-ablation-v1-launch/analysis-freeze.json.
+New launcher check-only precedes any live API. Actual launch state comes from
+receipt.json/started.json/completed.json, not this preparatory note.
+
+Independent review closed rawAPI-vs-ledger andsingle-runtime gaps. Analyzer
+requires --protocol; unknowninput/output/cost bounded. Context-based stage accounting
+uses explicit _context_proxy keys, not falsely precise candidate-stage attribution.
+Watcher checks actual launch+FIFO receipts against protocol/hash/runtime/IDs/ledger.
+V9 conclusion and ablation plan installed+8filehashverified in Obsidian; stage
+artifacts/v9-completed-vault-stage. No historical outcome changed.
