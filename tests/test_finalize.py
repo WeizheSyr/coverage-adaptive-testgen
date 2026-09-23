@@ -11,7 +11,7 @@ from adaptive_testgen.evaluation.finalize import finalize_checkpoint
 from adaptive_testgen.generation.engine import GenerationRun, RunConfig
 from adaptive_testgen.generation.models import ReplayModel
 from adaptive_testgen.runtime.storage import atomic_json
-from adaptive_testgen.schema import Coverage, stable_hash
+from adaptive_testgen.schema import Coverage, ModelReply, stable_hash
 
 FIRST = "from subject import first\ndef test_first():\n    assert first() == 1\n"
 SECOND = "from subject import second\ndef test_second():\n    assert second() == 2\n"
@@ -110,7 +110,7 @@ def test_environment_drift_rejected(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("mutation, expected", [("checksum", "checksum"), ("pending", "Pending")])
 def test_invalid_or_pending_checkpoint_rejected(tmp_path, mutation, expected):
-    checkpoint = setup_run(tmp_path, [FIRST, SECOND])
+    checkpoint = setup_run(tmp_path, [FIRST])
     envelope = json.loads(checkpoint.read_text())
     envelope["state"]["pending"] = {"text": "unprocessed reply"}
     if mutation != "checksum":
@@ -144,3 +144,28 @@ def test_batch_evaluator_drift_is_rejected_before_writing(tmp_path, monkeypatch)
         finalize_checkpoint(tmp_path / "unused-checkpoint.json", tmp_path / "derived",
                             expected_evaluation_provenance={"commit": "frozen"})
     assert not (tmp_path / "derived").exists()
+
+
+def test_completed_tool_limit_retains_pending_without_consuming_it(tmp_path, monkeypatch):
+    call = {"type": "function_call", "name": "get_info", "call_id": "lookup",
+            "arguments": json.dumps({"module": "subject", "symbol": "second"})}
+    checkpoint = setup_run(tmp_path, [FIRST, *[ModelReply("", tool_calls=[call]) for _ in range(5)]])
+    state = json.loads(checkpoint.read_text())["state"]
+    assert state["result"]["stop_reason"] == "tool_limit"
+    assert state["pending"]["tool_calls"] == [call]
+    assert state["result"]["accepted_count"] == 1
+    before = hashes(checkpoint.parent)
+
+    async def forbidden_generation(*args, **kwargs):
+        pytest.fail("Offline finalization must not resume generation")
+
+    monkeypatch.setattr(ReplayModel, "generate", forbidden_generation)
+    result = finalize_checkpoint(checkpoint, tmp_path / "derived")
+    assert hashes(checkpoint.parent) == before
+    assert result["stop_reason"] == "tool_limit" and result["valid"]
+    assert result["accepted_count"] == 1
+    assert result["coverage"] == state["result"]["coverage"]
+    assert result["evaluation_provenance"]["api_calls"] == 0
+    assert json.loads(checkpoint.read_text())["state"]["pending"] == state["pending"]
+    suite = tmp_path / "derived" / result["run_id"] / "accepted_suite.json"
+    assert json.loads(suite.read_text()) == state["suite"]

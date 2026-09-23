@@ -33,7 +33,7 @@ async def test_broker_records_calls_and_disallows_model_or_sampling_changes():
                                      'messages': [{'role': 'user', 'content': 'native prompt'}]})
     assert response['choices'][0]['finish_reason'] == 'stop'
     assert replay.requests[0]['run_id'] == 'coverup-run'
-    assert replay.requests[0]['purpose'] == 'coverup_generation'
+    assert replay.requests[0]['purpose'] == 'coverup_generation:0'
     with pytest.raises(ValueError):
         await broker.request({'model': 'gpt-4o', 'messages': []})
     with pytest.raises(ValueError):
@@ -89,3 +89,33 @@ async def test_validation_failure_is_recorded_without_model_call():
     assert broker.calls[0]['failure_stage'] == 'validation'
     assert broker.calls[0]['error_type'] == 'ValueError'
     assert not replay.requests
+
+
+@pytest.mark.asyncio
+async def test_identical_native_requests_in_accumulating_passes_are_fresh(tmp_path, monkeypatch):
+    import httpx
+
+    from adaptive_testgen.generation.models import OpenAIResponsesModel
+    from adaptive_testgen.runtime.budget import BudgetLedger
+
+    monkeypatch.setenv('OPENAI_API_KEY', 'offline-fake')
+    calls = []
+    def respond(request):
+        calls.append(request)
+        return httpx.Response(200, json={
+            'output': [{'content': [{'type': 'output_text', 'text': f'reply-{len(calls)}'}]}],
+            'usage': {'input_tokens': 10, 'output_tokens': 3}})
+    ledger = BudgetLedger(tmp_path / 'ledger.json', 1)
+    ledger.configure_run('native-run', max_usd=1, max_tokens=10000, max_calls=3, wall_seconds=60)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        model = OpenAIResponsesModel(ledger, tmp_path / 'calls', client=client)
+        broker = Broker(model, 'native-run')
+        request = {'model': 'openai/gpt-6-luna', 'temperature': 0,
+                   'messages': [{'role': 'user', 'content': 'same uncovered segment'}]}
+        first = await broker.request(request)
+        second = await broker.request(request)
+    assert [r['choices'][0]['message']['content'] for r in (first, second)] == ['reply-1', 'reply-2']
+    assert len(calls) == 2
+    rows = list(ledger.snapshot()['requests'].values())
+    assert {r['run_id'] for r in rows} == {'native-run'}
+    assert {r['purpose'] for r in rows} == {'coverup_generation:0', 'coverup_generation:1'}

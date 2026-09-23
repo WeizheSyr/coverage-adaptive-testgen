@@ -75,7 +75,9 @@ def finalize_checkpoint(checkpoint: Path, output_root: Path, *,
     state = envelope["state"]
     if envelope.get("sha256") != stable_hash(state):
         raise ValueError("Checkpoint checksum mismatch")
-    if state.get("pending") is not None:
+    # A committed terminal result may retain an over-limit tool reply. Replay
+    # only the accepted suite; never consume or execute this pending response.
+    if state.get("pending") is not None and state.get("result") is None:
         raise ValueError("Pending responses cannot be finalized without generation recovery")
     config_data = state["config"]
     config = RunConfig(**config_data)

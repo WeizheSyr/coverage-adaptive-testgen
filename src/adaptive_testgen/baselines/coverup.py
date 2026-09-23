@@ -75,6 +75,11 @@ class Broker:
     async def request(self, request: dict[str, Any]) -> dict[str, Any]:
         self.calls.append({'request': request, 'status': 'validating'})
         row = self.calls[-1]
+        # Distinguish fresh native requests, including identical prompts in later passes.
+        # The adapter forbids resuming an existing output directory. Transport retries
+        # remain inside one model.generate operation and retain this same purpose.
+        purpose = f'coverup_generation:{len(self.calls) - 1}'
+        row['purpose'] = purpose
         task = asyncio.current_task()
         assert task is not None
         self.pending.add(task)
@@ -86,7 +91,7 @@ class Broker:
             messages, tools = responses_input(request)
             row['status'] = 'started'
             reply = await self.model.generate(messages, run_id=self.run_id, tools=tools or None,
-                                              purpose='coverup_generation', sampling=False)
+                                              purpose=purpose, sampling=False)
             result = chat_response(reply)
             row.update(status='completed', response=result)
             return result

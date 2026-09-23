@@ -104,3 +104,12 @@ absolute prepared source-receipt.json in the main checkout. The test fixture che
 this prerequisite explicitly; ordinary tests skip the integration suite unless
 `RUN_COVERUP_INTEGRATION=1`. V7 host validation passed all 10 tests in 7.01 seconds;
 the prior seven-test suite also passed in the reconstructed environment.
+
+Each logical broker request has a distinct sequential purpose in core accounting.
+Thus an identical uncovered-segment prompt in a later native pass receives a fresh
+model request rather than the core crash-recovery cache response. Transport retries
+within that request retain its operation identity; all requests share the same run
+ID and canonical per-run budget. The adapter refuses existing output directories,
+so the sequence requires no cross-process resume recovery. The three native passes
+accumulate one suite and are not independent experimental repeats. An offline HTTP
+mock verifies two identical native prompts yield two calls under one run budget.

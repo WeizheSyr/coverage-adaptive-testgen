@@ -14,6 +14,7 @@ requires Bubblewrap with working user namespaces and fails closed if unavailable
 
 ```bash
 conda env create -f environment.yml
+conda run -n adaptive-testgen python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
 conda run -n adaptive-testgen bash scripts/check.sh
 bash scripts/rebuild-env.sh adaptive-testgen-rebuild
 ```
