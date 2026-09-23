@@ -36,7 +36,8 @@ def test_removes_nonreaching_sibling_and_aftertarget_call_keeps_output():
     assert view.fallback_reason is None
     assert set(view.retained_lines) == {1, 2, 5, 7}
     assert "return y" in view.text
-    assert "omitted L3-4" in view.text
+    assert "# L5-5" in view.text
+    assert "omitted" not in view.text
     check_maps(source, view)
     assert context(source, 5).text == view.text
 
@@ -91,7 +92,8 @@ def test_output_closure_restores_needed_definition_but_omits_irrelevant_assignme
     source = "def f(x):\n    x += 1\n    y = x * 2\n    irrelevant = 123\n    return y\n"
     view = context(source, 2)
     assert set(view.retained_lines) == {1, 2, 3, 5}
-    assert "Output evidence only" in view.text
+    assert view.metadata["output_evidence_lines"]
+    assert "Output evidence only" not in view.text
     assert view.metadata["output_evidence_lines"] == [3, 5]
     check_maps(source, view)
 
@@ -210,7 +212,8 @@ def test_join_output_does_not_reintroduce_covered_sibling_definitions():
     view = context(source, 3)
     assert set(view.retained_lines) == {1, 2, 3, 6, 7}
     assert view.metadata["output_added_statement_lines"] == [6, 7]
-    assert "Output evidence only" in view.text
+    assert view.metadata["output_evidence_lines"]
+    assert "Output evidence only" not in view.text
     check_maps(source, view)
 
 
@@ -341,4 +344,30 @@ def test_public_gate_preserves_fallback_precedence_and_special_token_literals():
     assert view.fallback_reason == "module/class reference view"
     assert view.metadata["source_selection_reason"] == "no source token saving"
     assert set(view.retained_lines) == {1, 2}
+    check_maps(source, view)
+
+
+def test_v4_output_and_primary_are_one_ordered_nonduplicated_excerpt():
+    source = "def f(x):\n    if x:\n        return 1\n    y = 2\n    audit()\n    return y\n"
+    view = _build_adaptive_proposal(source, "f", {Target("fixture.py", 2), Target("fixture.py", 4)}, path="fixture.py")
+    mapped = [line for line in view.metadata["line_map"] if line is not None]
+    assert mapped == sorted(set(mapped)) == [1, 2, 3, 4, 6]
+    assert view.metadata["output_evidence_lines"] == [3, 6]
+    assert view.text.count("# L") == 2
+    assert view.text.index("return 1") < view.text.index("y = 2") < view.text.index("return y")
+    assert "omitted" not in view.text
+    assert view.metadata["renderer_version"] == "source_ordered_ranges_v4"
+    assert {2, 4} <= set(view.retained_lines)
+    check_maps(source, view)
+
+
+def test_v4_short_function_savings_pass_same_strict_token_gate():
+    source = ("def f(x):\n    if x < 0:\n"
+              "        log('separate unrelated event separate unrelated event separate unrelated event ')\n"
+              "        return -1\n    return x + 1\n")
+    view = build_adaptive_context(source, "f", {Target("fixture.py", 5)}, path="fixture.py")
+    assert view.metadata["proposal_used"]
+    assert view.retained_lines == [1, 2, 5]
+    assert view.metadata["selected_source_tokens"] < view.metadata["full_source_tokens"]
+    assert len(view.metadata["retained_statement_lines"]) < len(view.metadata["original_statement_lines"])
     check_maps(source, view)

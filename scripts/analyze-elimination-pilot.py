@@ -230,9 +230,16 @@ def run_analysis(protocol_path: Path, results: Path, ledger_path: Path, audit_di
         raise ValueError('Unexpected results in pilot directory')
     ledger_bytes = ledger_path.read_bytes()
     ledger = json.loads(ledger_bytes)
+    result_records = [json.loads(path.read_text()) for path in paths]
+    measurement_schemas = {
+        record.get('measurement_schema')
+        or (record.get('final_execution') or {}).get('details', {}).get('measurement_schema')
+        or 'unrecorded'
+        for record in result_records
+    }
     summary = {'protocol_path': str(protocol_path), 'protocol_sha256': sha256(protocol_path.read_bytes()).hexdigest(),
                'generation_results': str(generation_results), 'measurement_results': str(results),
-               'measurement_schemas': sorted({json.loads(path.read_text()).get('measurement_schema', 'historical') for path in paths}),
+               'measurement_schemas': sorted(measurement_schemas),
                'expected_runs': len(expected), 'observed_results': len(report['runs']),
                'evaluated_context_implementation': str(Path(inspect.getfile(build_context)).resolve()),
                'terminal_tasks': len(terminal), 'partial': terminal != expected,

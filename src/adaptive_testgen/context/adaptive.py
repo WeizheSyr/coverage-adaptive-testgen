@@ -37,21 +37,16 @@ def _render(lines: list[str], selected: set[int], path: str | None) -> tuple[str
     mapping: list[int | None] = []
     numbers = sorted(selected)
     index = 0
-    previous: int | None = None
     while index < len(numbers):
         first = last = numbers[index]
         index += 1
         while index < len(numbers) and numbers[index] == last + 1:
             last = numbers[index]
             index += 1
-        if previous is not None and first > previous + 1:
-            output.append(f"# omitted L{previous + 1}-{first - 1}")
-            mapping.append(None)
         output.append(f"# L{first}-{last}")
         mapping.append(None)
         output.extend(lines[first - 1:last])
         mapping.extend(range(first, last + 1))
-        previous = last
     return "\n".join(output) + ("\n" if output else ""), mapping
 
 
@@ -334,13 +329,12 @@ def _build_adaptive_proposal(source: str, qualname: str | None, missing: set[Tar
         text = "\n".join(lines[n - 1] for n in sorted(original)) + "\n"
         mapping: list[int | None] = list(sorted(original))
     else:
-        text, mapping = _render(lines, retained - output_lines, path)
-        if output_lines:
-            output_text, output_map = _render(lines, output_lines, path)
-            text += "# Output evidence only; bounded local dependencies, other effects may be omitted\n" + output_text
-            mapping += [None, *output_map]
+        # One source-ordered view: output evidence is already part of retained.
+        # Its provenance remains in metadata, without duplicate rendering labels.
+        text, mapping = _render(lines, retained, path)
     support_text, support_map = _render(lines, support, path)
-    metadata: dict[str, Any] = {"algorithm_version": "adaptive_bounded_output_v3", "qualname": qualname,
+    metadata: dict[str, Any] = {"algorithm_version": "adaptive_bounded_output_v3",
+                        "renderer_version": "source_ordered_ranges_v4", "qualname": qualname,
                         "path": path, "line_map": mapping, "support_context": support_text,
                         "support_line_map": support_map, "support_retained_lines": sorted(support),
                         "resolved_targets": resolved, "unresolved_targets": unresolved,

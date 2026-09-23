@@ -9,9 +9,13 @@ and bounded output dependencies/no-expansion source selection verified at4bc4196
 241tests passed,7optional skips. All36v2runs/109acceptedprefixes canonically
 remeasured; full/adaptiveboth100%modulemacroline/branch. V2inputinefficiencyremains.
 V3 design docs/module-elimination-v3-protocol.md declares60developmentruns, USD15
-summed ceilings under the same cumulativeUSD200ledger; runningfromcleanfreeze
+summed ceilings under the same cumulativeUSD200ledger; completed60fromcleanfreeze
 artifacts/worktrees/elimination-dev-v3 into artifacts/module-elimination-dev-v3.
 Neverresumeusingmaineditablecode. Canonicalcampaignabsolute mainconfigrequired.
+V3adaptive59vsfull64requests,knownpooledinput+3.585%(oneunknownusageeach).
+Ownpostgain sent-source tokens -13.66%; noend-to-endefficiencyclaim. See
+artifacts/reports/module-elimination-dev-v3; gatebounds pending. V4compact
+original-orderfragmentrendering underofflineinvestigation; nopaidv4/heldoutyet.
 Historical509module denominator verification below predates canonical-source-v2;
 do not assume it establishes the corrected universe for formal experiments.
 

@@ -81,3 +81,15 @@ artifacts/verification/elimination-dev-v3.json. Canonical36-run replay launched
 to artifacts/module-elimination-dev-v2-canonical-v3; no API/no rawartifactedits.
 Main packageconstraint raisedtoSlipCover>=1.1 (lockedinstalled1.1.0 unchanged)
 becausecanonicalworker usesits configAPI. Frozenruntimeusesverifiedlock.
+
+V3 completed60/60,259actualrequests(253usageknown/6unknown),142sentcontexts/51unused;
+all259exactpayloadjoins. Report artifacts/reports/module-elimination-dev-v3.
+Adaptive59requests/196272knowninput vsfull64/189479 (+3.585%pooledknowninput),
+oneunknownusageeach. Adaptiveownpostgain source macro ratio.863421 (2eligible
+modules), soactualsentlocaleliminationworks; totalAPIefficiencyNOTestablished.
+Canonicalmodulemacroline/branch:adaptive.996989/.99375 vsfull.998710/.998958.
+Gateauditwithunknownusagebounds inprogress. V4offlineidea:oneoriginal-orderexcerpt
+insteadseparateoutputappend/redundantomissionmarkers, preservingexactselected
+statements/dependencies. No v4paidpilotyet; heldoutgenerationNOTlaunched.
+Heldoutcanonical/importpreflightpassedall3inrootcontext; nestedagentfailurekept.
+Strictv2analysisbundle includes2realPNG/PDFplots underreports/module-elimination-dev-v2-strict.
