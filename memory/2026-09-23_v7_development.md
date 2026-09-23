@@ -1,0 +1,27 @@
+# V7 development freeze and prospective pilot
+
+Runtime adca60159f4ee09ad493f8dac06b46e248d7fc25; protocol commit723a95b.
+Changes: criterion-edge optional evidence and common original-coordinate anchors;
+chronology-only audit correction. No original SUT changes. All90 testedsource/test
+hashes equal clean frozenworktree;428tests,no skips,Ruff,mypy pass.
+
+V6 final failed: input1.2163158, source8.2814%; corrected416contexts/784requests.
+Same-state originalhead deletion adaptive6.575%,controlledlegacy11.368%.
+Preserved originalreport and finalstrictbundle/decision. EightVaultnotes installed
+withcurrent-base and38evidence hashes checked; receipt artifacts/v6-final-vault-stage.
+
+V7 historical-state replay source9.8806%/fullpayload1.7561% isoffline only.
+Residual legacy often omitsreturns/rejection/effects; do notcopy blindly tofitgates.
+120runprospective development keeps six exposedmodules, fourarms,fiverepeats,
+unchanged10%source/input<1/coverage−5pp gates. No replacements orinterimselection.
+
+Preflight artifacts/module-elimination-v7-preflight/frozen-v1 passes12executions/
+24initialpayloads, equalV6; noAPI/ledgerwrites. Ledger snapshotactualUSD.995201775,
+reserved.0519785,2442calls,remaining7558calls and90.68693Mtokens;120run caps
+USD30/3360calls/30Mtokens fit. Canonicalmaincampaign only, concurrency1.
+
+Next: rootlaunchreceipt andlivebatch frozenadca601; all120 thenofflineanalysis,
+independentaudit, source+anchor unionexposure/decomposition. Freshvalidation60
+andformal480 remainunlaunched; cannotseal before newmethod validation.
+
+Launched afterindependentreview; session34751. No duplicate/resumefrommain.
