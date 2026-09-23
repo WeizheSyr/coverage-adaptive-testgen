@@ -111,3 +111,8 @@ resolved matches retain exact_unique with explicit match_resolution provenance.
 V7 prospective development protocol/config now prepared, frozen adca601; final
 12execution/24payload preflight passes. Follow memory current header for launch
 state. Unchanged gates and code+anchor union exposure required.
+
+V7 user-requested scheduling amendment: samefrozenadca601/IDs/output resumed
+withconcurrency4 after12serialcompleted,1activeinterrupted atzero pendingAPI.
+See docs/module-elimination-v7-concurrency-amendment.md andtransitionreceipt.
+Disclosemixedschedule; no uniform-walltime claim. Use one sharedlauncher only.

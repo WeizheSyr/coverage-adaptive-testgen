@@ -1,3 +1,16 @@
+# Current V7 scheduling: user-requested concurrency4
+
+After user asked parallel cases, original serialprocess31569 exited130 cleanly
+at verifiedzero pendingAPI point.12completedresults preserved;1activecheckpoint
+resumed;107unstarted. Sameadca601 runtime/120IDs/output/model/canonicalledger.
+Singleparallel CLI session15335; old34751 terminal. Watchers47738/16271 remain.
+Fourcase offlineBubblewrapsmoke passed3normal1timeout+2stable replays, private/tmp,
+canonicaluniverse andsourceunchanged. artifacts/concurrency-smoke-root-v1/proof.json.
+Transition artifacts/v7-concurrency-transition; amendment
+ docs/module-elimination-v7-concurrency-amendment.md (d58b9ce).
+Disclosemixedschedule, resumedwalltime; no uniform-walltime efficacyclaim.
+Do not launchduplicatebatch. Finalall120 analysis/gates unchanged.
+
 # Latest live state: V7 development120 launched
 
 Frozen adca60159f4ee09ad493f8dac06b46e248d7fc25, prospectiveprotocol723a95b.
