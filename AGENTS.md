@@ -18,6 +18,11 @@ Read memory/memory.md before working. Development specification: docs/REDEVELOPM
 
 ## Formal648 analysis and sealing
 
+Formal paired v1 is sealed at `artifacts/formal-paired-protocol-v1-seal/seal.json`
+under clean runtime3c8e431; generation is not started. Read
+`docs/formal-paired-v1-sealed.md` before continuing. Preserve that frozen worktree
+and seal; current main can advance in documentation without changing its runtime.
+
 New formal launches use `configs/campaign-formal-paired-v1.json`: administrative
 20k-call/200M-token ceilings, same canonical ledger and original USD200 limit.
 Verify the migration chain to immutable `configs/campaign.json`; never reset the

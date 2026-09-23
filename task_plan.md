@@ -1,3 +1,13 @@
+# Formal paired protocol sealed; formal generation is next
+
+Actualseal published under artifacts/formal-paired-protocol-v1-seal/seal.json;
+runtime3c8e431. Full948passed/4historicaloptional skips,analysis122passed,
+preflight648/3758evidencefiles. Actual648generation has notstarted.
+Read docs/formal-paired-v1-sealed.md for requirement evidence and continuation.
+Finalsealcheck/independent3897fileauditpassed;Vault7filessynced/hashverified.
+Four-stepgoal complete atfreeze;earlierplansbelowhistoric.
+Formalgeneration/analysis is a separate nextphase.
+
 # Freshvalidation passed; freeze formal protocol next
 
 All30complete/valid; coverage+12.05ppline/+13.09ppbranch,branchsize19.50%,

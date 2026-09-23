@@ -1,4 +1,15 @@
-# Current: formal analysis integration
+# Current: formal paired protocol SEALED, generation NOT launched
+
+Finalseal artifacts/formal-paired-protocol-v1-seal/seal.json published byactual
+sealer84838 EXIT0, runtime3c8e431 cleanfinal-v2. Full948passed/4optional skips;
+analysis122passed0skip; preflight648/3758hashespassed. Read
+memory/2026-09-23_formal_protocol_sealed.md and docs/formal-paired-v1-sealed.md.
+Finalsealcheck39337 passed; independent/root3897file audit passed, ledgerunchanged,
+no generationreceipt/roots. Vault7files installed/hashverified; finalsealedhashes
+recheckedunchanged. Four-stepgoal achieved atprotocolfreeze; formalrun isnextphase.
+Earlierunsealedstatuses historical.
+
+# Previous: formal analysis integration
 
 Administrative call/token migration APPLIED and verified withsameUSD200ledger:
 newconfigs/campaign-formal-paired-v1.json,20k calls/200Mtokens. All6202requests/
