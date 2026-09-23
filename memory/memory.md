@@ -1,3 +1,14 @@
+# Matched native CoverUp30 launched
+
+One frozen38f74ec native launcher session90736 is active, with4 running/26queued
+at first verified heartbeat. Automatic all30 canonical replay/comparison watcher
+session85303 is active. Protocol9eecfd7 pushed and verified; prelaunch analysis
+binds196files. Receipts/logs under artifacts/coverup-matched-v8-launch; live counts
+in artifacts/coverup-matched-v8/batch-progress.json. Do not start a second batch.
+No comparative native outcomes inspected. Same USD200 ledger, prior totalsUSD
+1.50319901actual+.06075125reserved/4190calls,0pending before launch. Coverage
+objective is >nativeCoverUp, not>legacy; branch>=10% remains. Development only.
+
 # Matched native CoverUp30 protocol sealed; launch next
 
 Read memory/2026-09-23_coverup_matched_launch.md. Frozen38f74ec fullcheck548pass/3optionalhistoryskips; finalpreflight passes. Technical guard cleared and analysis bytes bound before API. Native launch receipt/batch-progress determines live state. V8method/evaluationb772 unchanged; no fresh confirmation.

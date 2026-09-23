@@ -30,3 +30,14 @@ FIFO model limits4 concurrent cases,60RPM/200kTPM; eachcase28calls/250ktokens/
 USD.25/1800s. Canonical USD200 ledger remains authoritative. Native max exposure
 USD7.50/840calls/7.5Mtokens; verify idle state/headroom at actual launch. No paid
 native batch had started at protocol sealing; receipt/batch-progress is live state.
+
+## Actual launch
+
+One frozen38f74ec native launcher session90736 is active, with4 running/26queued
+at first verified heartbeat. Automatic all30 canonical replay/comparison watcher
+session85303 is active. Protocol9eecfd7 pushed and verified; prelaunch analysis
+binds196files. Receipts/logs under artifacts/coverup-matched-v8-launch; live counts
+in artifacts/coverup-matched-v8/batch-progress.json. Do not start a second batch.
+No comparative native outcomes inspected. Same USD200 ledger, prior totalsUSD
+1.50319901actual+.06075125reserved/4190calls,0pending before launch. Coverage
+objective is >nativeCoverUp, not>legacy; branch>=10% remains. Development only.
